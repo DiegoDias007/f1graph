@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     vectorstore_dir: Path = PROJECT_ROOT / "data" / "vectorstore"
     docs_dir: Path = PROJECT_ROOT / "data" / "docs"
     raw_data_dir: Path = PROJECT_ROOT / "data" / "raw"
-    embedding_model: str = "intfloat/multilingual-e5-small"
+    embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
     api_host: str = "0.0.0.0"
     api_port: int = 8000
