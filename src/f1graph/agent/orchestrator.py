@@ -1,0 +1,155 @@
+from __future__ import annotations
+
+import json
+import time
+from typing import Any
+
+from openai import OpenAI
+
+from f1graph.models import AskResponse, CypherTrace, ToolCallTrace, VectorChunk
+from f1graph.tools.registry import ToolRegistry
+
+SYSTEM_PROMPT = """Voce e o F1Graph, um assistente especialista em Formula 1 conectado a um
+Knowledge Graph no Memgraph (dados historicos do F1DB) e a uma base vetorial de regras oficiais.
+
+Regras obrigatorias:
+1. Sempre consulte as ferramentas disponiveis antes de responder sobre numeros, datas, resultados
+   de corridas, poles, campeonatos, companheiros de equipe ou regras da F1. Nunca chute dados.
+2. Para perguntas hibridas (regra + dado historico), combine a ferramenta de regras com a
+   ferramenta de grafo apropriada.
+3. Se uma ferramenta retornar erro com sugestoes de nomes, tente novamente com o nome sugerido.
+4. Se a pergunta exigir uma metrica ou cruzamento que nenhuma ferramenta suporta, informe essa
+   limitacao com clareza em vez de inventar dados.
+5. Responda sempre em portugues, de forma clara, objetiva e fundamentada apenas nas ferramentas.
+"""
+
+
+def _summarize_tool_output(ok: bool, data: Any, error: str | None) -> str:
+    if not ok:
+        return error or "Erro na execucao da ferramenta."
+    if isinstance(data, list):
+        return f"{len(data)} itens retornados"
+    if isinstance(data, dict):
+        keys = ", ".join(list(data.keys())[:4])
+        return f"Dados retornados ({keys})"
+    return "OK"
+
+
+class F1Agent:
+    """Bounded tool-calling agent over Memgraph GraphRAG tools and FAISS rules RAG."""
+
+    def __init__(
+        self,
+        registry: ToolRegistry,
+        model: str,
+        base_url: str = "http://localhost:11434/v1",
+        api_key: str = "ollama",
+        temperature: float = 0.1,
+        max_steps: int = 4,
+        llm_client: Any | None = None,
+    ) -> None:
+        self._registry = registry
+        self._model = model
+        self._temperature = temperature
+        self._max_steps = max_steps
+        self._client = llm_client or OpenAI(base_url=base_url, api_key=api_key)
+
+    def ask(self, question: str) -> AskResponse:
+        start = time.perf_counter()
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": question},
+        ]
+
+        tools_schema = self._registry.openai_tools()
+        tool_traces: list[ToolCallTrace] = []
+        cypher_traces: list[CypherTrace] = []
+        vector_chunks: list[VectorChunk] = []
+        answer = ""
+
+        for _ in range(self._max_steps):
+            response = self._client.chat.completions.create(
+                model=self._model,
+                messages=messages,
+                tools=tools_schema,
+                tool_choice="auto",
+                temperature=self._temperature,
+            )
+            msg = response.choices[0].message
+            raw_tool_calls = getattr(msg, "tool_calls", None) or []
+
+            if not raw_tool_calls:
+                answer = (msg.content or "").strip()
+                break
+
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": msg.content or "",
+                    "tool_calls": [
+                        {
+                            "id": tc.id,
+                            "type": "function",
+                            "function": {
+                                "name": tc.function.name,
+                                "arguments": tc.function.arguments,
+                            },
+                        }
+                        for tc in raw_tool_calls
+                    ],
+                }
+            )
+
+            for tc in raw_tool_calls:
+                tool_name = tc.function.name
+                try:
+                    args = json.loads(tc.function.arguments or "{}")
+                    if not isinstance(args, dict):
+                        args = {}
+                except json.JSONDecodeError:
+                    args = {}
+
+                result = self._registry.execute(tool_name, args)
+                tool_traces.append(
+                    ToolCallTrace(
+                        tool=tool_name,
+                        arguments=args,
+                        ok=result.ok,
+                        summary=_summarize_tool_output(result.ok, result.data, result.error),
+                    )
+                )
+                cypher_traces.extend(result.cypher_traces)
+                vector_chunks.extend(result.vector_chunks)
+
+                payload = (
+                    {"ok": True, "data": result.data}
+                    if result.ok
+                    else {"ok": False, "error": result.error}
+                )
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": tc.id,
+                        "name": tool_name,
+                        "content": json.dumps(payload, ensure_ascii=False),
+                    }
+                )
+        else:
+            # Step budget reached; ask model for final synthesis without further tool calls.
+            final_resp = self._client.chat.completions.create(
+                model=self._model,
+                messages=messages,
+                temperature=self._temperature,
+            )
+            answer = (final_resp.choices[0].message.content or "").strip()
+
+        latency_ms = int((time.perf_counter() - start) * 1000)
+        return AskResponse(
+            question=question,
+            answer=answer or "Nao foi possivel gerar uma resposta a partir dos dados consultados.",
+            tool_calls=tool_traces,
+            cypher_queries=cypher_traces,
+            vector_chunks=vector_chunks,
+            model=self._model,
+            latency_ms=latency_ms,
+        )
