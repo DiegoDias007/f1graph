@@ -1,0 +1,158 @@
+import json
+from types import SimpleNamespace
+from typing import Any
+
+from fastapi.testclient import TestClient
+
+from f1graph.agent.orchestrator import F1Agent
+from f1graph.api.app import AppContainer, create_app
+from f1graph.config import Settings
+from f1graph.models import CypherTrace, SchemaSummary, ToolResult, VectorChunk
+from f1graph.tools.registry import ToolRegistry
+
+
+class _FakeMemgraph:
+    def ping(self) -> bool:
+        return True
+
+    def close(self) -> None:
+        pass
+
+
+class _FakeGraphService:
+    def get_schema_summary(self) -> SchemaSummary:
+        return SchemaSummary(
+            nodes={"Piloto": 921, "Corrida": 1172},
+            relationships={"OBTEVE": 27797},
+            seasons_range=(1950, 2026),
+        )
+
+    def resultado_corrida(self, ano: int, gp_ou_circuito: str) -> ToolResult:
+        return ToolResult(
+            ok=True,
+            data={
+                "corrida": {"nome": "Monaco Grand Prix", "ano": ano},
+                "pole_position_oficial": {"piloto": "Charles Leclerc", "equipe": "Ferrari"},
+            },
+            cypher_traces=[
+                CypherTrace(
+                    tool="resultado_corrida",
+                    query="MATCH (r:Corrida {ano: $ano}) RETURN r",
+                    params={"ano": ano},
+                    row_count=1,
+                )
+            ],
+        )
+
+    def __getattr__(self, name: str) -> Any:
+        def _default(**kwargs: Any) -> ToolResult:
+            return ToolResult(ok=True, data={"called": name, "kwargs": kwargs})
+
+        return _default
+
+
+class _FakeRagStore:
+    size = 25
+
+    def search(self, query: str, top_k: int = 3) -> list[VectorChunk]:
+        return [
+            VectorChunk(
+                doc_id="drs_e_ultrapassagem.md",
+                title="DRS",
+                section="Como funciona o DRS",
+                source="FIA Sporting Regulations",
+                content="O DRS reduz o arrasto aerodinamico em retas.",
+                score=0.91,
+            )
+        ]
+
+
+class _FakeCompletions:
+    def __init__(self) -> None:
+        self._turn = 0
+
+    def create(self, **kwargs: Any) -> Any:
+        self._turn += 1
+        if self._turn == 1:
+            tc = SimpleNamespace(
+                id="call_1",
+                function=SimpleNamespace(
+                    name="resultado_corrida",
+                    arguments=json.dumps({"ano": 2024, "gp_ou_circuito": "Monaco"}),
+                ),
+            )
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content="", tool_calls=[tc]))]
+            )
+        return SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(
+                        content=(
+                            "Charles Leclerc fez a pole position no GP de Monaco de 2024 "
+                            "pela Ferrari."
+                        ),
+                        tool_calls=[],
+                    )
+                )
+            ]
+        )
+
+
+def _build_test_app():
+    graph = _FakeGraphService()
+    rag = _FakeRagStore()
+    registry = ToolRegistry(graph=graph, rag=rag)
+    fake_llm = SimpleNamespace(chat=SimpleNamespace(completions=_FakeCompletions()))
+    agent = F1Agent(registry=registry, model="gemma4:12b", llm_client=fake_llm)
+    container = AppContainer(
+        settings=Settings(),
+        memgraph=_FakeMemgraph(),
+        graph=graph,
+        rag=rag,
+        registry=registry,
+        agent=agent,
+    )
+    return create_app(container=container), registry
+
+
+def test_tool_registry_validates_boundary_inputs() -> None:
+    _, registry = _build_test_app()
+    assert len(registry.tool_names()) == 7
+
+    bad = registry.execute("resultado_corrida", {"ano": 1800, "gp_ou_circuito": "Monaco"})
+    assert bad.ok is False
+    assert "Argumentos invalidos" in (bad.error or "")
+
+    unknown = registry.execute("ferramenta_inexistente", {})
+    assert unknown.ok is False
+
+
+def test_api_endpoints_and_agent_trace() -> None:
+    app, _ = _build_test_app()
+    with TestClient(app) as client:
+        health = client.get("/api/health")
+        assert health.status_code == 200
+        assert health.json()["status"] == "ok"
+
+        schema = client.get("/api/schema")
+        assert schema.status_code == 200
+        assert schema.json()["nodes"]["Piloto"] == 921
+
+        examples = client.get("/api/examples")
+        assert examples.status_code == 200
+        assert len(examples.json()) >= 5
+
+        tools = client.get("/api/tools")
+        assert tools.status_code == 200
+        assert len(tools.json()) == 7
+
+        ask = client.post(
+            "/api/ask",
+            json={"question": "Quem fez a pole no GP de Monaco de 2024?"},
+        )
+        assert ask.status_code == 200
+        body = ask.json()
+        assert "Leclerc" in body["answer"]
+        assert body["tool_calls"][0]["tool"] == "resultado_corrida"
+        assert len(body["cypher_queries"]) == 1

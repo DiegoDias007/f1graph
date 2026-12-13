@@ -1,0 +1,40 @@
+from f1graph.graph.resolver import EntityRecord, EntityResolver
+
+
+def _sample_resolver() -> EntityResolver:
+    return EntityResolver(
+        [
+            EntityRecord("Piloto", "ayrton-senna", "Ayrton Senna", ("Ayrton Senna da Silva",)),
+            EntityRecord("Piloto", "bruno-senna", "Bruno Senna"),
+            EntityRecord("Piloto", "max-verstappen", "Max Verstappen"),
+            EntityRecord("Piloto", "jos-verstappen", "Jos Verstappen"),
+            EntityRecord("Equipe", "red-bull", "Red Bull", ("Red Bull Racing",)),
+            EntityRecord("Equipe", "ferrari", "Ferrari", ("Scuderia Ferrari",)),
+            EntityRecord("Circuito", "monaco", "Monaco", ("Circuit de Monaco", "Monte Carlo")),
+            EntityRecord("Circuito", "interlagos", "Interlagos", ("Sao Paulo", "Brazil")),
+            EntityRecord("Motor", "honda", "Honda"),
+        ]
+    )
+
+
+def test_exact_match_beats_alias() -> None:
+    resolver = _sample_resolver()
+    assert resolver.resolve("Jos Verstappen", label="Piloto").entity.id == "jos-verstappen"
+    assert resolver.resolve("Bruno Senna", label="Piloto").entity.id == "bruno-senna"
+
+
+def test_ptbr_aliases_and_shorthand() -> None:
+    resolver = _sample_resolver()
+    assert resolver.resolve("Verstappen", label="Piloto").entity.id == "max-verstappen"
+    assert resolver.resolve("Mônaco", label="Circuito").entity.id == "monaco"
+    assert resolver.resolve("São Paulo", label="Circuito").entity.id == "interlagos"
+    assert resolver.resolve("RBR", label="Equipe").entity.id == "red-bull"
+
+
+def test_fuzzy_typo_and_unknown_suggestions() -> None:
+    resolver = _sample_resolver()
+    assert resolver.resolve("Ayrton Sena", label="Piloto").entity.id == "ayrton-senna"
+
+    miss = resolver.resolve("Piloto Inexistente XYZ", label="Piloto")
+    assert miss.entity is None
+    assert len(miss.suggestions) > 0
