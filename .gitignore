@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+
+# Generated data artifacts (reproducible via scripts/)
+data/raw/
+data/vectorstore/
+
+# OS
+.DS_Store

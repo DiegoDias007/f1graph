@@ -1,0 +1,23 @@
+services:
+  memgraph:
+    image: memgraph/memgraph-mage:3.14.0
+    container_name: f1graph-memgraph
+    ports:
+      - "7687:7687"
+      - "7444:7444"
+    volumes:
+      - f1graph_mg_lib:/var/lib/memgraph
+
+  lab:
+    image: memgraph/lab:3.14.2
+    container_name: f1graph-memgraph-lab
+    ports:
+      - "3000:3000"
+    depends_on:
+      - memgraph
+    environment:
+      - QUICK_CONNECT_MG_HOST=memgraph
+      - QUICK_CONNECT_MG_PORT=7687
+
+volumes:
+  f1graph_mg_lib:
