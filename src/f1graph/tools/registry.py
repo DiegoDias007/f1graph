@@ -72,9 +72,7 @@ class RankingArgs(BaseModel):
 class BuscarRegrasF1Args(BaseModel):
     pergunta: str = Field(
         ...,
-        description=(
-            "Pergunta conceitual sobre regras da F1, DRS, pneus, pontuacao ou circuitos."
-        ),
+        description=("Pergunta conceitual sobre regras da F1, DRS, pneus, pontuacao ou circuitos."),
     )
 
 
