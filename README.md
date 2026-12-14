@@ -40,38 +40,51 @@ O grafo segue a Trilha B (Grafo de Propriedades no Memgraph com consultas em Cyp
 ```mermaid
 flowchart LR
     Piloto -->|OBTEVE| Resultado
+    Piloto -->|OBTEVE_SPRINT| ResultadoSprint
     Resultado -->|NA_CORRIDA| Corrida
     Resultado -->|PELA_EQUIPE| Equipe
     Resultado -->|COM_MOTOR| Motor
+    ResultadoSprint -->|NA_CORRIDA| Corrida
+    ResultadoSprint -->|PELA_EQUIPE| Equipe
+    ResultadoSprint -->|COM_MOTOR| Motor
     Corrida -->|DISPUTADA_EM| Circuito
     Corrida -->|PERTENCE_A| Temporada
+    Corrida -->|EDICAO_DE| GrandePremio
     Piloto -->|CLASSIFICOU_EM| Temporada
     Equipe -->|CLASSIFICOU_EM| Temporada
-    Piloto -->|CORREU_POR| Equipe
-    Piloto -->|COMPANHEIRO_DE| Piloto
+    Equipe -->|SUCEDEU| Equipe
+    Piloto -->|TEVE_PASSAGEM| Passagem
+    Passagem -->|PELA_EQUIPE| Equipe
+    Passagem -->|NA_TEMPORADA| Temporada
+    Passagem -->|COMPANHEIRO_DE| Passagem
 ```
 
 ### Decisoes de modelagem
 
-1. **Reificacao do evento de corrida no no `Resultado`.** Um resultado conecta simultaneamente piloto, equipe, motor e corrida. Em vez de armazenar `equipe_id` como chave estrangeira dentro de uma aresta, o no `Resultado` liga todas essas entidades por arestas reais (`OBTEVE`, `NA_CORRIDA`, `PELA_EQUIPE`, `COM_MOTOR`).
-2. **Classificacao oficial separada do grid de largada.** O no `Resultado` guarda `posicao_classificacao`, `pole_position`, `tempo_classificacao` (Q3/Q2/Q1) e `grid`. Isso diferencia o dono da pole oficial no sabado de quem largou em primeiro no domingo apos punicoes de grid.
-3. **Classificacao oficial de temporada em `CLASSIFICOU_EM`.** Na historia da F1 houve descarte de pontos, meia pontuacao e corridas Sprint, entao somar pontos de corridas nao reproduz sempre a tabela oficial. A aresta `CLASSIFICOU_EM {posicao, pontos, campeao}` registra os campeonatos oficiais de pilotos e construtores por `Temporada`.
-4. **Trechos de carreira por ano com intervalo de etapas.** Um piloto pode trocar de equipe e ter multiplos companheiros na mesma temporada (por exemplo, Max Verstappen em 2016 na Toro Rosso e na Red Bull). Por isso, `CORREU_POR` e `COMPANHEIRO_DE` sao criados por ano e equipe com `{ano, etapa_inicio, etapa_fim, corridas}`, preservando tanto o intervalo quanto eventuais ausencias por lesao ou substituicao.
-5. **Atributos geograficos como propriedades.** Nacionalidade e pais ficam como propriedades nos nos para evitar supernos (como "United Kingdom") conectando grande parte do grafo.
+1. **Reificacao do evento de corrida em `Resultado` e `ResultadoSprint`.** Um resultado conecta simultaneamente piloto, equipe, motor e corrida por arestas reais (`OBTEVE`, `NA_CORRIDA`, `PELA_EQUIPE`, `COM_MOTOR`). Cada resultado registra `categoria_status`, `largou`, `motivo_abandono` e `carro_compartilhado`, evitando que nao-largadas (`DNQ`, `DNS`) contaminem estatisticas.
+2. **Classificacao oficial separada do grid de largada.** O no `Resultado` guarda `posicao_classificacao`, `pole_position` (flag oficial da F1DB), `tempo_classificacao`, `tempo_classificacao_ms` e `grid`. Isso diferencia o dono da pole oficial no sabado de quem largou em primeiro no domingo apos punicoes de grid.
+3. **Classificacao oficial de temporada em `CLASSIFICOU_EM`.** Na historia da F1 houve descarte de pontos, meia pontuacao e corridas Sprint, entao somar pontos de corridas nao reproduz sempre a tabela oficial. A aresta `CLASSIFICOU_EM` registra os campeonatos oficiais de pilotos (`{posicao, pontos, campeao}`) e construtores (`{posicao, pontos, campeao, motor_id}`) por `Temporada`.
+4. **Reificacao de passagens em `Passagem` e companheiros de equipe.** Como um piloto pode trocar de equipe no meio do ano ou retornar a mesma equipe em trechos separados, o vinculo ternario entre piloto, equipe e temporada e modelado no no `Passagem {id, etapa_inicio, etapa_fim, corridas}` conectado por `TEVE_PASSAGEM`, `PELA_EQUIPE` e `NA_TEMPORADA` (derivado apenas de corridas com `largou = true`). A aresta `COMPANHEIRO_DE {etapa_inicio, etapa_fim, corridas}` liga diretamente os nos `Passagem` que dividiram garagem, sem duplicar ano nem nome de equipe em string.
+5. **Desambiguacao entre `GrandePremio` e `Circuito` e linhagem de equipes.** `GrandePremio` e um no proprio conectado por `(:Corrida)-[:EDICAO_DE]->(:GrandePremio)`, distinguindo GPs que mudaram de circuito (como o GP do Brasil em Jacarepagua e Interlagos) e rodadas duplas no mesmo circuito (como 2020 e 2021). A aresta `(:Equipe)-[:SUCEDEU {ano_transicao}]->(:Equipe)` modela a linhagem historica dos construtores.
+6. **Atributos geograficos como propriedades.** Nacionalidade e pais ficam como propriedades nos nos para evitar supernos (como "United Kingdom") conectando grande parte do grafo.
 
 ### Volume atual no Memgraph (`F1DB v2026.23.0`)
 
-| Nos (7 labels) | Quantidade | Relacoes (9 tipos) | Quantidade |
+| Nos (10 labels) | Quantidade | Relacoes (13 tipos) | Quantidade |
 | :--- | ---: | :--- | ---: |
-| `Resultado` | 27.797 | `OBTEVE` | 27.797 |
-| `Corrida` | 1.172 | `NA_CORRIDA` | 27.797 |
-| `Piloto` | 921 | `PELA_EQUIPE` | 27.797 |
-| `Equipe` | 187 | `COM_MOTOR` | 27.797 |
-| `Circuito` | 78 | `COMPANHEIRO_DE` | 7.343 |
-| `Motor` | 78 | `CORREU_POR` | 3.566 |
-| `Temporada` | 77 | `CLASSIFICOU_EM` | 2.404 |
-| | | `DISPUTADA_EM` | 1.172 |
-| | | `PERTENCE_A` | 1.172 |
+| `Resultado` | 27.797 | `PELA_EQUIPE` | 31.782 |
+| `Passagem` | 3.373 | `COM_MOTOR` | 28.409 |
+| `Corrida` | 1.172 | `NA_CORRIDA` | 28.409 |
+| `Piloto` | 921 | `OBTEVE` | 27.797 |
+| `ResultadoSprint` | 612 | `COMPANHEIRO_DE` | 6.613 |
+| `Equipe` | 187 | `TEVE_PASSAGEM` | 3.373 |
+| `Circuito` | 78 | `NA_TEMPORADA` | 3.373 |
+| `Motor` | 78 | `CLASSIFICOU_EM` | 2.404 |
+| `Temporada` | 77 | `PERTENCE_A` | 1.172 |
+| `GrandePremio` | 54 | `DISPUTADA_EM` | 1.172 |
+| | | `EDICAO_DE` | 1.172 |
+| | | `OBTEVE_SPRINT` | 612 |
+| | | `SUCEDEU` | 39 |
 
 ---
 
@@ -83,7 +96,7 @@ flowchart TD
     API --> Agent["Agente Orquestrador (Ollama / OpenAI-compatible)"]
     Agent -->|Tool Calling| Registry["ToolRegistry (validacao Pydantic)"]
     Registry --> Resolver["EntityResolver (fuzzy + apelidos PT-BR)"]
-    Resolver --> GraphTools["6 Ferramentas GraphRAG (Cypher parametrizado)"]
+    Resolver --> GraphTools["7 Ferramentas GraphRAG (Cypher parametrizado)"]
     Registry --> RagTool["buscar_regras_f1 (FAISS + embeddings locais)"]
     GraphTools --> Memgraph["Memgraph (Bolt :7687)"]
     RagTool --> VectorDB["FAISS (data/vectorstore)"]
@@ -101,17 +114,18 @@ A solucao adotada concentra o determinismo na camada Python:
 - O **EntityResolver** resolve apelidos em portugues e erros de digitacao via `rapidfuzz` antes de consultar o grafo.
 - Cada ferramenta de grafo executa **Cypher parametrizado e validado**, devolvendo os dados junto com a consulta Cypher exata executada para auditoria.
 
-### Conjunto de 7 ferramentas
+### Conjunto de 8 ferramentas
 
 | # | Ferramenta | Parametros | Papel |
 | :--- | :--- | :--- | :--- |
-| 1 | `perfil_entidade` | `nome`, `tipo?` | Busca local no grafo (vizinhanca de piloto, equipe, circuito ou motor). |
-| 2 | `resultado_corrida` | `ano`, `gp_ou_circuito` | Podio, pole oficial, quem largou em 1o, melhor tempo de classificacao e top 10. |
+| 1 | `perfil_entidade` | `nome`, `tipo?` | Busca local no grafo (piloto, equipe com linhagem, circuito, motor ou grande premio). |
+| 2 | `resultado_corrida` | `ano`, `gp_ou_circuito` | Podio, pole oficial, quem largou em 1o, melhor tempo, Sprint (quando houver) e top 10. |
 | 3 | `classificacao_temporada` | `ano`, `tipo?` | Tabela final oficial de pilotos e/ou construtores de uma temporada. |
-| 4 | `desempenho_piloto` | `piloto`, `equipe?`, `circuito?`, `ano?` | Estatisticas, corridas e companheiros de equipe de um piloto. |
-| 5 | `comparar_pilotos` | `piloto_a`, `piloto_b`, `ano?` | Confronto direto (`head-to-head`) nas corridas em comum e historico como companheiros. |
-| 6 | `ranking` | `alvo`, `metrica`, `circuito?`, `equipe?`, `ano?` | Top 10 de pilotos, equipes ou motores por vitorias, podios, poles ou titulos. |
-| 7 | `buscar_regras_f1` | `pergunta` | Busca vetorial (FAISS) nos documentos curados de regras e conceitos da F1. |
+| 4 | `grid_temporada` | `ano`, `equipe?` | Lista completa de pilotos e equipes de uma temporada a partir dos nos `Passagem`. |
+| 5 | `desempenho_piloto` | `piloto`, `equipe?`, `circuito?`, `ano?` | Estatisticas, corridas e companheiros de equipe de um piloto. |
+| 6 | `comparar_pilotos` | `piloto_a`, `piloto_b`, `ano?` | Confronto direto (`head-to-head`) nas corridas em comum e historico como companheiros. |
+| 7 | `ranking` | `alvo`, `metrica`, `circuito?`, `equipe?`, `ano?` | Top 10 de pilotos, equipes ou motores por vitorias, podios, poles ou titulos. |
+| 8 | `buscar_regras_f1` | `pergunta` | Busca vetorial (FAISS) nos documentos curados de regras e conceitos da F1. |
 
 ### Stack de modelos locais
 
@@ -137,11 +151,13 @@ A solucao adotada concentra o determinismo na camada Python:
 
 ### Consultas para mostrar no Memgraph Lab (`http://localhost:3000`)
 
-Visualizar as trocas de equipe e companheiros do Verstappen em 2016:
+Visualizar as passagens e companheiros do Verstappen em 2016:
 
 ```cypher
-MATCH (p:Piloto {id: 'max-verstappen'})-[r:CORREU_POR|COMPANHEIRO_DE {ano: 2016}]-(n)
-RETURN p, r, n;
+MATCH (p:Piloto {id: 'max-verstappen'})-[:TEVE_PASSAGEM]->(pa:Passagem)-[:NA_TEMPORADA]->(t:Temporada {ano: 2016})
+MATCH (pa)-[:PELA_EQUIPE]->(e:Equipe)
+OPTIONAL MATCH (pa)-[c:COMPANHEIRO_DE]-(pa2:Passagem)<-[:TEVE_PASSAGEM]-(comp:Piloto)
+RETURN p, pa, t, e, c, pa2, comp;
 ```
 
 Visualizar os resultados e motores do GP de Monaco de 2024:
@@ -234,7 +250,7 @@ Ambas as rotas de perguntas aceitam o campo opcional `history` com uma lista de 
 | `POST` | `/api/explore` | Recebe `tool`, `arguments`, `query_index` a partir de zero e `row`. Retorna nós e relações da exploração complementar, seus parâmetros, Cypher e o indicador `truncated`. |
 | `GET` | `/api/schema` | Contagem atual de nos, relacoes e intervalo de temporadas no Memgraph. |
 | `GET` | `/api/examples` | Lista de perguntas prontas para demonstracao e botoes de sugestao no frontend. |
-| `GET` | `/api/tools` | Esquema JSON das 7 ferramentas expostas ao agente. |
+| `GET` | `/api/tools` | Esquema JSON das 8 ferramentas expostas ao agente. |
 | `GET` | `/api/health` | Status de conectividade do Memgraph, da base vetorial e configuracao do LLM. |
 
 ---
