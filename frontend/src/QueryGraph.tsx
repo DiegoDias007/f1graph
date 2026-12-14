@@ -22,10 +22,19 @@ type Graph = {
 };
 
 function title({ label, properties: p }: Entity) {
-  if (label === "Resultado")
+  if (label === "Resultado" || label === "ResultadoSprint")
     return [
       p.posicao ? "P" + p.posicao : p.status,
       p.pontos != null ? p.pontos + " pts" : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  if (label === "Passagem")
+    return [
+      p.etapa_inicio != null && p.etapa_fim != null
+        ? `Etapas ${p.etapa_inicio}-${p.etapa_fim}`
+        : null,
+      p.corridas != null ? `${p.corridas} corridas` : null,
     ]
       .filter(Boolean)
       .join(" · ");
@@ -56,9 +65,9 @@ function Diagram({
   }
   const columns = [
     ["Piloto"],
-    ["Resultado"],
+    ["Resultado", "ResultadoSprint", "Passagem"],
     ["Corrida", "Equipe", "Motor"],
-    ["Circuito", "Temporada"],
+    ["Circuito", "GrandePremio", "Temporada"],
   ]
     .map((labels) => labels.flatMap((label) => groups.get(label) ?? []))
     .filter((items) => items.length);
