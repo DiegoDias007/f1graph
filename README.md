@@ -1,12 +1,20 @@
 # F1Graph: sistema especialista híbrido em Fórmula 1
 
+> **Disciplina:** Sistemas Baseados em Conhecimento (Projeto Final)\
+> **Nome:** Diego de Carvalho Dias\
+> **Matrícula:** 20230089696
+
 O F1Graph é um sistema especialista em Fórmula 1 que combina um Knowledge Graph no Memgraph (Cypher), ferramentas de GraphRAG parametrizadas, RAG vetorial (FAISS) sobre regras oficiais e um agente com LLM local (Ollama).
 
 Fatos estruturados e históricos (1950 a 2026, via F1DB) ficam no Memgraph para evitar alucinações numéricas e permitir agregações exatas. Regras e conceitos esportivos (FIA, Formula 1 e Pirelli) ficam em uma base vetorial FAISS. O LLM interpreta a pergunta em português, aciona as ferramentas adequadas e redige a resposta ancorada apenas nos dados retornados.
 
 ## Interface web e rastreabilidade
 
-A interface web permite conversar com o agente e inspecionar cada etapa da execução. Ao clicar em **Ver execução**, o inspetor exibe a chamada do modelo, o retorno bruto da ferramenta, os trechos recuperados no FAISS e o Cypher executado no Memgraph.
+A interface web permite conversar com o agente a partir de perguntas livres ou sugestões prontas (grafo, RAG vetorial e híbrido) e inspecionar cada etapa da execução.
+
+![Tela inicial do F1Graph com atalhos para consultas de grafo, RAG vetorial e híbridas](img/tela-inicial.png)
+
+Ao enviar uma pergunta híbrida, o agente combina a busca vetorial com consultas no Memgraph e exibe o botão **Ver execução** para abrir o inspetor com a chamada do modelo, o retorno bruto da ferramenta, os trechos recuperados no FAISS e o Cypher executado.
 
 ![Chat do F1Graph respondendo a uma pergunta híbrida sobre DRS e vitórias em Monza](img/chat-hibrido.png)
 
