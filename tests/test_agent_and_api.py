@@ -123,7 +123,7 @@ def test_tool_registry_validates_boundary_inputs() -> None:
 
     bad = registry.execute("resultado_corrida", {"ano": 1800, "gp_ou_circuito": "Monaco"})
     assert bad.ok is False
-    assert "Argumentos invalidos" in (bad.error or "")
+    assert "Argumentos inválidos" in (bad.error or "")
 
     bad_grid = registry.execute("grid_temporada", {"ano": 1900})
     assert bad_grid.ok is False

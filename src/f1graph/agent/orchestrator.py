@@ -10,26 +10,26 @@ from openai import OpenAI
 from f1graph.models import AskResponse, CypherTrace, ToolCallTrace, Turn, VectorChunk
 from f1graph.tools.registry import ToolRegistry
 
-SYSTEM_PROMPT = """Voce e o F1Graph, um assistente especialista em Formula 1 conectado a um
-Knowledge Graph no Memgraph (dados historicos do F1DB) e a uma base vetorial de regras oficiais.
+SYSTEM_PROMPT = """Você é o F1Graph, um assistente especialista em Fórmula 1 conectado a um
+Knowledge Graph no Memgraph (dados históricos do F1DB) e a uma base vetorial de regras oficiais.
 
-Regras obrigatorias:
-1. Sempre consulte as ferramentas disponiveis antes de responder sobre numeros, datas, resultados
+Regras obrigatórias:
+1. Sempre consulte as ferramentas disponíveis antes de responder sobre números, datas, resultados
    de corridas, poles, campeonatos, companheiros de equipe ou regras da F1. Nunca chute dados.
-2. Para perguntas hibridas (regra + dado historico), combine a ferramenta de regras com a
+2. Para perguntas híbridas (regra + dado histórico), combine a ferramenta de regras com a
    ferramenta de grafo apropriada.
-3. Se uma ferramenta retornar erro com sugestoes de nomes, tente novamente com o nome sugerido.
-4. Se a pergunta exigir uma metrica ou cruzamento que nenhuma ferramenta suporta, informe essa
-   limitacao com clareza em vez de inventar dados.
+3. Se uma ferramenta retornar erro com sugestões de nomes, tente novamente com o nome sugerido.
+4. Se a pergunta exigir uma métrica ou cruzamento que nenhuma ferramenta suporta, informe essa
+   limitação com clareza em vez de inventar dados.
 5. Ao responder com base em `buscar_regras_f1`, cite explicitamente a fonte retornada no trecho
    (por exemplo, Regulamento Esportivo da FIA, Formula 1 Official Guides ou Pirelli).
-6. Responda sempre em portugues, de forma clara, objetiva e fundamentada apenas nas ferramentas.
+6. Responda sempre em português, de forma clara, objetiva e fundamentada apenas nas ferramentas.
 """
 
 
 def _summarize_tool_output(ok: bool, data: Any, error: str | None) -> str:
     if not ok:
-        return error or "Erro na execucao da ferramenta."
+        return error or "Erro na execução da ferramenta."
     if isinstance(data, list):
         return f"{len(data)} itens retornados"
     if isinstance(data, dict):
@@ -183,7 +183,7 @@ class F1Agent:
         latency_ms = int((time.perf_counter() - start) * 1000)
         yield AskResponse(
             question=question,
-            answer=answer or "Nao foi possivel gerar uma resposta a partir dos dados consultados.",
+            answer=answer or "Não foi possível gerar uma resposta a partir dos dados consultados.",
             tool_calls=tool_traces,
             cypher_queries=cypher_traces,
             vector_chunks=vector_chunks,

@@ -11,7 +11,7 @@ from f1graph.rag.store import VectorStore
 
 
 class PerfilEntidadeArgs(BaseModel):
-    nome: str = Field(..., description="Nome do piloto, equipe, circuito, motor ou grande premio.")
+    nome: str = Field(..., description="Nome do piloto, equipe, circuito, motor ou Grande Prêmio.")
     tipo: EntityLabel | None = Field(
         default=None,
         description=(
@@ -23,7 +23,7 @@ class PerfilEntidadeArgs(BaseModel):
 class ResultadoCorridaArgs(BaseModel):
     ano: int = Field(..., ge=1950, le=2030, description="Ano da temporada.")
     gp_ou_circuito: str = Field(
-        ..., description="Nome do GP ou circuito (ex: Monaco, Interlagos, Silverstone, Spa)."
+        ..., description="Nome do GP ou circuito (ex.: Mônaco, Interlagos, Silverstone, Spa)."
     )
 
 
@@ -31,14 +31,14 @@ class ClassificacaoTemporadaArgs(BaseModel):
     ano: int = Field(..., ge=1950, le=2030, description="Ano da temporada.")
     tipo: Literal["pilotos", "equipes", "ambos"] = Field(
         default="ambos",
-        description="Classificacao desejada: pilotos, equipes ou ambos.",
+        description="Classificação desejada: pilotos, equipes ou ambos.",
     )
 
 
 class GridTemporadaArgs(BaseModel):
     ano: int = Field(..., ge=1950, le=2030, description="Ano da temporada.")
     equipe: str | None = Field(
-        default=None, description="Filtrar o grid por uma equipe especifica."
+        default=None, description="Filtrar o grid por uma equipe específica."
     )
 
 
@@ -52,7 +52,7 @@ class DesempenhoPilotoArgs(BaseModel):
         ge=0,
         le=25,
         description=(
-            "Quantidade de corridas individuais recentes a listar (padrao 5; use ate 25 quando "
+            "Quantidade de corridas individuais recentes a listar (padrão 5; use até 25 quando "
             "a pergunta pedir a lista completa de corridas de uma temporada)."
         ),
     )
@@ -62,7 +62,7 @@ class CompararPilotosArgs(BaseModel):
     piloto_a: str = Field(..., description="Nome do primeiro piloto.")
     piloto_b: str = Field(..., description="Nome do segundo piloto.")
     ano: int | None = Field(
-        default=None, ge=1950, le=2030, description="Ano especifico para limitar o confronto."
+        default=None, ge=1950, le=2030, description="Ano específico para limitar o confronto."
     )
 
 
@@ -71,7 +71,7 @@ class RankingArgs(BaseModel):
         ..., description="Quem ranquear: pilotos, equipes ou motores."
     )
     metrica: Literal["vitorias", "podios", "poles", "titulos"] = Field(
-        ..., description="Metrica do ranking: vitorias, podios, poles ou titulos."
+        ..., description="Métrica do ranking: vitorias, podios, poles ou titulos."
     )
     circuito: str | None = Field(default=None, description="Filtrar por circuito.")
     equipe: str | None = Field(default=None, description="Filtrar por equipe.")
@@ -81,7 +81,7 @@ class RankingArgs(BaseModel):
 class BuscarRegrasF1Args(BaseModel):
     pergunta: str = Field(
         ...,
-        description=("Pergunta conceitual sobre regras da F1, DRS, pneus, pontuacao ou circuitos."),
+        description=("Pergunta conceitual sobre regras da F1, DRS, pneus, pontuação ou circuitos."),
     )
 
 
@@ -122,7 +122,7 @@ class ToolRegistry:
                 name="perfil_entidade",
                 description=(
                     "Retorna o perfil completo no grafo de um piloto, equipe, circuito ou motor "
-                    "(titulos, equipes, companheiros, motores e maiores vencedores)."
+                    "(títulos, equipes, companheiros, motores e maiores vencedores)."
                 ),
                 args_model=PerfilEntidadeArgs,
                 handler=lambda a: self._graph.perfil_entidade(**a.model_dump()),
@@ -130,8 +130,8 @@ class ToolRegistry:
             "resultado_corrida": _ToolSpec(
                 name="resultado_corrida",
                 description=(
-                    "Retorna o resultado completo de um Grande Premio especifico: podio, "
-                    "pole position oficial, quem largou em 1o no grid, melhor tempo e top 10."
+                    "Retorna o resultado completo de um Grande Prêmio específico: pódio, "
+                    "pole position oficial, quem largou em 1º no grid, melhor tempo e top 10."
                 ),
                 args_model=ResultadoCorridaArgs,
                 handler=lambda a: self._graph.resultado_corrida(**a.model_dump()),
@@ -158,7 +158,7 @@ class ToolRegistry:
             "desempenho_piloto": _ToolSpec(
                 name="desempenho_piloto",
                 description=(
-                    "Retorna estatisticas, corridas e companheiros de equipe de um piloto, "
+                    "Retorna estatísticas, corridas e companheiros de equipe de um piloto, "
                     "com filtros opcionais de equipe, circuito e ano."
                 ),
                 args_model=DesempenhoPilotoArgs,
@@ -168,7 +168,7 @@ class ToolRegistry:
                 name="comparar_pilotos",
                 description=(
                     "Faz o confronto direto (head-to-head) entre dois pilotos nas corridas em "
-                    "comum: corrida, classificacao, vitorias, podios, poles, pontos e se foram "
+                    "comum: corrida, classificação, vitórias, pódios, poles, pontos e se foram "
                     "companheiros."
                 ),
                 args_model=CompararPilotosArgs,
@@ -177,8 +177,8 @@ class ToolRegistry:
             "ranking": _ToolSpec(
                 name="ranking",
                 description=(
-                    "Retorna o top 10 de pilotos, equipes ou motores por vitorias, podios, "
-                    "poles ou titulos, com filtros opcionais de circuito, equipe e ano."
+                    "Retorna o top 10 de pilotos, equipes ou motores por vitórias, pódios, "
+                    "poles ou títulos, com filtros opcionais de circuito, equipe e ano."
                 ),
                 args_model=RankingArgs,
                 handler=lambda a: self._graph.ranking(**a.model_dump()),
@@ -186,8 +186,8 @@ class ToolRegistry:
             "buscar_regras_f1": _ToolSpec(
                 name="buscar_regras_f1",
                 description=(
-                    "Busca na base vetorial de regras e conceitos da Formula 1: DRS, pneus, "
-                    "sistema de pontuacao, classificacao, Sprint, Safety Car, punicoes e circuitos."
+                    "Busca na base vetorial de regras e conceitos da Fórmula 1: DRS, pneus, "
+                    "sistema de pontuação, classificação, Sprint, Safety Car, punições e circuitos."
                 ),
                 args_model=BuscarRegrasF1Args,
                 handler=self._handle_rag,
@@ -228,11 +228,11 @@ class ToolRegistry:
         if spec is None:
             return ToolResult(
                 ok=False,
-                error=f"Ferramenta desconhecida: '{name}'. Disponiveis: {', '.join(self._specs)}.",
+                error=f"Ferramenta desconhecida: '{name}'. Disponíveis: {', '.join(self._specs)}.",
             )
         try:
             validated = spec.args_model.model_validate(raw_arguments)
         except ValidationError as exc:
-            return ToolResult(ok=False, error=f"Argumentos invalidos para '{name}': {exc}")
+            return ToolResult(ok=False, error=f"Argumentos inválidos para '{name}': {exc}")
 
         return spec.handler(validated)

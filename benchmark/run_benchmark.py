@@ -30,9 +30,9 @@ from f1graph.config import get_settings  # noqa: E402
 DEFAULT_MODELS = ["qwen3.5:4b", "qwen3.5:9b", "gemma4:12b"]
 
 BASELINE_SYSTEM_PROMPT = (
-    "Voce e um assistente especialista em Formula 1. "
-    "Responda em portugues de forma clara, objetiva e direta. "
-    "Se nao souber um dado exato, diga explicitamente que nao tem essa informacao em vez de chutar."
+    "Você é um assistente especialista em Fórmula 1. "
+    "Responda em português de forma clara, objetiva e direta. "
+    "Se não souber um dado exato, diga explicitamente que não tem essa informação em vez de chutar."
 )
 
 
@@ -251,13 +251,13 @@ def main() -> None:
         "--out-dir",
         type=Path,
         default=PROJECT_ROOT / "benchmark" / "results",
-        help="Diretorio de saida dos resultados.",
+        help="Diretório de saída dos resultados.",
     )
     parser.add_argument(
         "--cases",
         nargs="*",
         default=None,
-        help="Subconjunto opcional de IDs de casos para execucao rapida.",
+        help="Subconjunto opcional de IDs de casos para execução rápida.",
     )
     parser.add_argument("--temperature", type=float, default=0.1)
     parser.add_argument("--reasoning-effort", type=str, default="none")

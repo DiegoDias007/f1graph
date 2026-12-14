@@ -28,8 +28,8 @@ from f1graph.tools.registry import ToolRegistry
 
 EXAMPLE_QUESTIONS: list[ExampleQuestion] = [
     ExampleQuestion(
-        category="Classificacao e Corrida",
-        question="Quem fez a pole position e quem venceu o GP de Monaco de 2024?",
+        category="Classificação e Corrida",
+        question="Quem fez a pole position e quem venceu o GP de Mônaco de 2024?",
         expected_tools=["resultado_corrida"],
     ),
     ExampleQuestion(
@@ -55,11 +55,11 @@ EXAMPLE_QUESTIONS: list[ExampleQuestion] = [
     ),
     ExampleQuestion(
         category="Ranking no Grafo",
-        question="Quais pilotos tem mais pole positions em Monaco?",
+        question="Quais pilotos têm mais pole positions em Mônaco?",
         expected_tools=["ranking"],
     ),
     ExampleQuestion(
-        category="Hibrido (RAG Vetorial + Grafo)",
+        category="Híbrido (RAG Vetorial + Grafo)",
         question="Como funciona o DRS e quais pilotos mais venceram em Monza?",
         expected_tools=["buscar_regras_f1", "ranking"],
     ),
@@ -129,7 +129,7 @@ def create_app(container: AppContainer | None = None) -> FastAPI:
     application = FastAPI(
         title="F1Graph API",
         description=(
-            "Backend do sistema especialista hibrido em Formula 1 com Knowledge Graph "
+            "Backend do sistema especialista híbrido em Fórmula 1 com Knowledge Graph "
             "(Memgraph), ferramentas GraphRAG parametrizadas e RAG vetorial."
         ),
         version="0.1.0",

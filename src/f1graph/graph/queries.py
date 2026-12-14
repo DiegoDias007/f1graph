@@ -34,9 +34,9 @@ class GraphQueryService:
     def _not_found(
         self, query: str, label: EntityLabel | None, suggestions: tuple[str, ...]
     ) -> ToolResult:
-        hint = f" Sugestoes: {', '.join(suggestions)}." if suggestions else ""
+        hint = f" Sugestões: {', '.join(suggestions)}." if suggestions else ""
         alvo = label or "entidade"
-        return ToolResult(ok=False, error=f"Nao encontrei {alvo} para '{query}'.{hint}")
+        return ToolResult(ok=False, error=f"Não encontrei {alvo} para '{query}'.{hint}")
 
     def get_schema_summary(self) -> SchemaSummary:
         node_rows = self._client.query(
@@ -413,8 +413,8 @@ class GraphQueryService:
             return ToolResult(
                 ok=False,
                 error=(
-                    f"Nao encontrei '{gp_ou_circuito}' na temporada {ano}. "
-                    f"Corridas disponiveis: {', '.join(options)}."
+                    f"Não encontrei '{gp_ou_circuito}' na temporada {ano}. "
+                    f"Corridas disponíveis: {', '.join(options)}."
                 ),
                 cypher_traces=traces,
             )
@@ -518,7 +518,7 @@ class GraphQueryService:
         if total_corridas == 0:
             return ToolResult(
                 ok=False,
-                error=f"Temporada {ano} nao encontrada no grafo.",
+                error=f"Temporada {ano} não encontrada no grafo.",
                 cypher_traces=traces,
             )
 
@@ -873,7 +873,7 @@ class GraphQueryService:
             if alvo == "motores":
                 return ToolResult(
                     ok=False,
-                    error="Ranking de titulos esta disponivel para 'pilotos' ou 'equipes'.",
+                    error="Ranking de títulos está disponível para 'pilotos' ou 'equipes'.",
                 )
             label = "Piloto" if alvo == "pilotos" else "Equipe"
             params: dict[str, Any] = {}

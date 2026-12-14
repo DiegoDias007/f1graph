@@ -12,7 +12,7 @@ from f1graph.models import AskResponse
 def print_response(resp: AskResponse, show_cypher: bool = True) -> None:
     print("\n=== RESPOSTA ===")
     print(resp.answer)
-    print(f"\n[Modelo: {resp.model} | Latencia: {resp.latency_ms} ms]")
+    print(f"\n[Modelo: {resp.model} | Latência: {resp.latency_ms} ms]")
 
     if resp.tool_calls:
         print("\n=== FERRAMENTAS ACIONADAS ===")
@@ -36,11 +36,11 @@ def print_response(resp: AskResponse, show_cypher: bool = True) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="CLI do sistema especialista F1Graph.")
-    parser.add_argument("question", nargs="?", help="Pergunta unica em linguagem natural.")
+    parser.add_argument("question", nargs="?", help="Pergunta única em linguagem natural.")
     parser.add_argument(
         "--no-cypher",
         action="store_true",
-        help="Oculta as consultas Cypher executadas na saida.",
+        help="Oculta as consultas Cypher executadas na saída.",
     )
     args = parser.parse_args()
 
