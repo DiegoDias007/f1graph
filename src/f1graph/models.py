@@ -10,6 +10,7 @@ class CypherTrace(BaseModel):
     query: str
     params: dict[str, Any] = Field(default_factory=dict)
     row_count: int = 0
+    rows: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class VectorChunk(BaseModel):

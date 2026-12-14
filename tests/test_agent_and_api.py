@@ -211,3 +211,36 @@ def test_vector_metadata_matches_the_executed_search() -> None:
         "top_k": 3,
     }
     assert result.vector_chunks[0].score == 0.91
+
+
+def test_graph_exploration_checks_the_row_and_binds_returned_names() -> None:
+    app, _ = _build_test_app()
+    row = {"nome": "O'Connor", "total": 2}
+    trace = CypherTrace(
+        tool="ranking",
+        query=(
+            "MATCH (p:Piloto)-[:OBTEVE]->(r:Resultado) WHERE r.posicao = 1 "
+            "RETURN p.nome AS nome, count(r) AS total ORDER BY total DESC"
+        ),
+        rows=[row],
+        row_count=1,
+    )
+    payload = {
+        "tool": "ranking",
+        "arguments": {"alvo": "pilotos", "metrica": "vitorias"},
+        "query_index": 0,
+        "row": row,
+    }
+    with TestClient(app) as client:
+        container = app.state.container
+        container.graph.ranking = lambda **_: ToolResult(cypher_traces=[trace])
+        container.memgraph.query = lambda query, params: []
+        response = client.post("/api/explore", json=payload)
+        assert response.is_success
+        body = response.json()
+        assert "r.posicao = 1" in body["query"]
+        assert "p.nome = $row_nome" in body["query"]
+        assert "O'Connor" not in body["query"]
+        assert body["params"]["row_nome"] == "O'Connor"
+        for invalid in [{"row": {"nome": "Outro"}}, {"query_index": 2}, {"tool": "unknown"}]:
+            assert client.post("/api/explore", json=payload | invalid).status_code == 422

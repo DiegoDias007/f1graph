@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from textwrap import dedent
 from typing import Any, Literal
 
 from f1graph.graph.client import MemgraphClient
@@ -20,13 +21,14 @@ class GraphQueryService:
         cypher: str,
         params: dict[str, Any] | None = None,
     ) -> tuple[list[dict[str, Any]], CypherTrace]:
-        clean_cypher = "\n".join(line.rstrip() for line in cypher.strip().splitlines())
+        clean_cypher = "\n".join(line.rstrip() for line in dedent(cypher).strip().splitlines())
         rows = self._client.query(clean_cypher, params or {})
         trace = CypherTrace(
             tool=tool,
             query=clean_cypher,
             params=params or {},
             row_count=len(rows),
+            rows=rows,
         )
         return rows, trace
 

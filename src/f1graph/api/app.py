@@ -13,6 +13,7 @@ from pydantic import TypeAdapter
 from f1graph.agent.orchestrator import F1Agent
 from f1graph.config import Settings, get_settings
 from f1graph.graph.client import MemgraphClient
+from f1graph.graph.explore import Exploration, explore
 from f1graph.graph.queries import GraphQueryService
 from f1graph.graph.resolver import EntityResolver
 from f1graph.models import (
@@ -172,6 +173,14 @@ def create_app(container: AppContainer | None = None) -> FastAPI:
     def list_tools() -> list[dict]:
         c = _get_container()
         return c.registry.openai_tools()
+
+    @application.post("/api/explore")
+    def explore_row(payload: Exploration) -> dict:
+        c = _get_container()
+        try:
+            return explore(payload, c.registry, c.memgraph)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     @application.post("/api/ask", response_model=AskResponse)
     def ask(payload: AskRequest) -> AskResponse:
