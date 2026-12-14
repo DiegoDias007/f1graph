@@ -20,7 +20,9 @@ Regras obrigatorias:
 3. Se uma ferramenta retornar erro com sugestoes de nomes, tente novamente com o nome sugerido.
 4. Se a pergunta exigir uma metrica ou cruzamento que nenhuma ferramenta suporta, informe essa
    limitacao com clareza em vez de inventar dados.
-5. Responda sempre em portugues, de forma clara, objetiva e fundamentada apenas nas ferramentas.
+5. Ao responder com base em `buscar_regras_f1`, cite explicitamente a fonte retornada no trecho
+   (por exemplo, Regulamento Esportivo da FIA, Formula 1 Official Guides ou Pirelli).
+6. Responda sempre em portugues, de forma clara, objetiva e fundamentada apenas nas ferramentas.
 """
 
 
@@ -46,12 +48,16 @@ class F1Agent:
         api_key: str = "ollama",
         temperature: float = 0.1,
         max_steps: int = 4,
+        reasoning_effort: str | None = None,
+        num_ctx: int | None = None,
         llm_client: Any | None = None,
     ) -> None:
         self._registry = registry
         self._model = model
         self._temperature = temperature
         self._max_steps = max_steps
+        self._reasoning_effort = reasoning_effort
+        self._num_ctx = num_ctx
         self._client = llm_client or OpenAI(base_url=base_url, api_key=api_key)
 
     def ask(self, question: str) -> AskResponse:
@@ -67,6 +73,12 @@ class F1Agent:
         vector_chunks: list[VectorChunk] = []
         answer = ""
 
+        extra_kwargs: dict[str, Any] = {}
+        if self._reasoning_effort is not None:
+            extra_kwargs["reasoning_effort"] = self._reasoning_effort
+        if self._num_ctx is not None:
+            extra_kwargs["extra_body"] = {"options": {"num_ctx": self._num_ctx}}
+
         for _ in range(self._max_steps):
             response = self._client.chat.completions.create(
                 model=self._model,
@@ -74,6 +86,7 @@ class F1Agent:
                 tools=tools_schema,
                 tool_choice="auto",
                 temperature=self._temperature,
+                **extra_kwargs,
             )
             msg = response.choices[0].message
             raw_tool_calls = getattr(msg, "tool_calls", None) or []
@@ -116,6 +129,7 @@ class F1Agent:
                         arguments=args,
                         ok=result.ok,
                         summary=_summarize_tool_output(result.ok, result.data, result.error),
+                        data=result.data,
                     )
                 )
                 cypher_traces.extend(result.cypher_traces)
@@ -140,6 +154,7 @@ class F1Agent:
                 model=self._model,
                 messages=messages,
                 temperature=self._temperature,
+                **extra_kwargs,
             )
             answer = (final_resp.choices[0].message.content or "").strip()
 

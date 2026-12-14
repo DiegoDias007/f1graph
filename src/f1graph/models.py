@@ -26,6 +26,7 @@ class ToolCallTrace(BaseModel):
     arguments: dict[str, Any] = Field(default_factory=dict)
     ok: bool = True
     summary: str = ""
+    data: Any = None
 
 
 class ToolResult(BaseModel):

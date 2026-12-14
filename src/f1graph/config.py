@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     llm_api_key: str = "ollama"
     llm_model: str = "gemma4:12b"
     llm_temperature: float = 0.1
+    llm_num_ctx: int | None = 8192
     agent_max_steps: int = 4
 
     vectorstore_dir: Path = PROJECT_ROOT / "data" / "vectorstore"

@@ -93,6 +93,7 @@ def build_container(settings: Settings | None = None) -> AppContainer:
         api_key=cfg.llm_api_key,
         temperature=cfg.llm_temperature,
         max_steps=cfg.agent_max_steps,
+        num_ctx=cfg.llm_num_ctx,
     )
     return AppContainer(
         settings=cfg,

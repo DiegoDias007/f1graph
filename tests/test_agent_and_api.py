@@ -155,4 +155,5 @@ def test_api_endpoints_and_agent_trace() -> None:
         body = ask.json()
         assert "Leclerc" in body["answer"]
         assert body["tool_calls"][0]["tool"] == "resultado_corrida"
+        assert body["tool_calls"][0]["data"]["pole_position_oficial"]["piloto"] == "Charles Leclerc"
         assert len(body["cypher_queries"]) == 1
