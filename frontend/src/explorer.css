@@ -1,0 +1,122 @@
+.result-head,
+.graph-choice,
+.graph-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 10px;
+}
+.inspector-content .result-head .inspector-label {
+  margin: 0;
+}
+.result-head {
+  scroll-margin-top: 16px;
+  margin: 25px 0 13px;
+}
+.graph-choice label {
+  max-width: 100%;
+}
+.graph-choice span {
+  color: #edbd77;
+}
+.row-hint,
+.graph-choice,
+.graph-summary {
+  font-size: 13px;
+  color: #abafbd;
+  margin: 10px 0;
+}
+.records thead {
+  position: sticky;
+  top: 0;
+}
+
+.graph-space {
+  min-height: clamp(360px, 58dvh, 740px);
+}
+.graph {
+  height: clamp(350px, calc(100dvh - 360px), 760px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.graph .react-flow__node.entity {
+  width: 178px;
+  padding: 9px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.graph .entity small {
+  color: #afd1ff;
+}
+.graph .entity.Piloto,
+.graph .entity.Equipe {
+  background: #2d253f;
+  border-color: #8062b0;
+}
+.graph .entity.Circuito,
+.graph .entity.Temporada {
+  background: #17352f;
+  border-color: #398774;
+}
+.graph .entity.Resultado {
+  background: #392627;
+  border-color: #a74c4c;
+}
+.graph .react-flow__edge-text {
+  font-size: 11px;
+}
+
+.inspector .records {
+  background: #121317;
+  max-height: 60dvh;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.records table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.records :is(td, th) {
+  border: 0;
+  padding: 10px 16px;
+  text-align: left;
+}
+.records tbody td {
+  border-top: 1px solid #25262d;
+}
+.records th {
+  font: 500 13px var(--mono);
+  color: #aaacb7;
+  background: #191a1f;
+}
+.records tbody tr:hover {
+  background: #1b1d24;
+}
+.records td:first-child {
+  font-variant-numeric: tabular-nums;
+  color: #9093a0;
+  width: 45px;
+}
+.records td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.records th:last-child {
+  text-align: right;
+}
+.records button {
+  color: #e5e6ec;
+}
+.records button::after {
+  content: "↗";
+  margin-left: 8px;
+  color: #888b99;
+}
+.records tr:hover button::after {
+  color: #fff;
+}

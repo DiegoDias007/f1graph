@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Activity,
   ArrowUp,
   ArrowUpRight,
   BookOpen,
@@ -25,6 +26,9 @@ import "@fontsource-variable/space-grotesk/index.css";
 import "./style.css";
 
 const Answer = lazy(() => import("./Answer"));
+const Trace = lazy(() =>
+  import("./Trace").then((module) => ({ default: module.Trace })),
+);
 const examples = [
   {
     icon: Network,
@@ -59,10 +63,12 @@ function blank(): Chat {
 
 function Assistant({
   turn,
+  open,
   retry,
   busy,
 }: {
   turn: Turn;
+  open: (trigger: HTMLButtonElement) => void;
   retry: () => void;
   busy: boolean;
 }) {
@@ -92,6 +98,10 @@ function Assistant({
         </p>
       )}
       <div className="actions">
+        <button onClick={(e) => open(e.currentTarget)}>
+          <Activity />
+          Ver execução
+        </button>
         {turn.answer && (
           <button
             aria-label="Copiar resposta"
@@ -122,15 +132,18 @@ function App() {
   const [history, setHistory] = useState(load);
   const [chat, setChat] = useState(blank);
   const [sidebar, setSidebar] = useState(innerWidth >= 960);
+  const [selected, select] = useState<number>();
   const [model, setModel] = useState("Modelo local");
   const [range, setRange] = useState("");
   const [draft, setDraft] = useState("");
   const [warning, setWarning] = useState(false);
   const [controller, setController] = useState<AbortController>();
   const input = useRef<HTMLTextAreaElement>(null);
+  const executionTrigger = useRef<HTMLButtonElement | null>(null);
   const feed = useRef<HTMLDivElement>(null);
   const turns = chat.turns;
   const empty = !turns.length;
+  const active = selected === undefined ? undefined : turns[selected];
 
   useEffect(() => {
     fetch("/api/health")
@@ -156,6 +169,12 @@ function App() {
     const last = feed.current?.lastElementChild;
     last?.scrollIntoView({ block: "start" });
   }, [chat.id, turns.length, turns.at(-1)?.answer]);
+  useEffect(() => {
+    if (selected === undefined && executionTrigger.current) {
+      executionTrigger.current.focus({ preventScroll: true });
+      executionTrigger.current = null;
+    }
+  }, [selected]);
   function save(items: Chat[]) {
     setHistory(items);
     try {
@@ -167,6 +186,7 @@ function App() {
   }
   function navigate(next: Chat) {
     setChat(next);
+    select(undefined);
     setDraft("");
     if (innerWidth < 960) setSidebar(false);
     input.current?.focus();
@@ -178,6 +198,7 @@ function App() {
     const abort = new AbortController();
     setController(abort);
     setDraft("");
+    select(undefined);
     let current: Turn = { question, steps: [] };
     function update(turn: Turn) {
       current = turn;
@@ -209,6 +230,7 @@ function App() {
         !document.querySelector('[role="dialog"]')
       ) {
         if (innerWidth < 960 && sidebar) setSidebar(false);
+        else select(undefined);
       }
     }
     window.addEventListener("keydown", escape);
@@ -336,7 +358,7 @@ function App() {
           </nav>
         </>
       )}
-      <main>
+      <main hidden={!!active}>
         <header>
           {!sidebar && (
             <button aria-label="Abrir menu" onClick={() => setSidebar(true)}>
@@ -382,6 +404,10 @@ function App() {
                 <Assistant
                   key={chat.id + i}
                   turn={turn}
+                  open={(button) => {
+                    executionTrigger.current = button;
+                    select(i);
+                  }}
                   retry={() => send(turn.question, i === turns.length - 1)}
                   busy={!!controller}
                 />
@@ -394,6 +420,22 @@ function App() {
           O F1Graph pode cometer erros. Confira as fontes nas respostas.
         </footer>
       </main>
+      {active && (
+        <Suspense
+          fallback={
+            <p className="m-auto" role="status">
+              Abrindo execução…
+            </p>
+          }
+        >
+          <Trace
+            key={chat.id + selected}
+            turn={active}
+            openMenu={sidebar ? undefined : () => setSidebar(true)}
+            close={() => select(undefined)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
