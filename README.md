@@ -1,6 +1,6 @@
 # F1Graph: Sistema Especialista Hibrido em Formula 1
 
-Backend de um sistema especialista em Formula 1 que combina um **Knowledge Graph** no Memgraph (Cypher), ferramentas de **GraphRAG** parametrizadas, **RAG vetorial** (FAISS) sobre regras oficiais e um agente com LLM local (Ollama).
+Sistema especialista em Formula 1 que combina um **Knowledge Graph** no Memgraph (Cypher), ferramentas de **GraphRAG** parametrizadas, **RAG vetorial** (FAISS) sobre regras oficiais e um agente com LLM local (Ollama).
 
 Este README esta organizado na ordem da apresentacao do projeto (15 minutos), cobrindo problema, modelagem do conhecimento, arquitetura, demonstracao ao vivo, execucao reprodutivel e limitacoes.
 
@@ -79,7 +79,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    User["Usuario (CLI, Swagger ou Frontend futuro)"] --> API["FastAPI (/api/ask)"]
+    User["Usuario (chat web, CLI ou Swagger)"] --> API["FastAPI (/api/ask)"]
     API --> Agent["Agente Orquestrador (Ollama / OpenAI-compatible)"]
     Agent -->|Tool Calling| Registry["ToolRegistry (validacao Pydantic)"]
     Registry --> Resolver["EntityResolver (fuzzy + apelidos PT-BR)"]
@@ -186,13 +186,27 @@ uv run python scripts/load_graph.py
 uv run python scripts/build_vectorstore.py
 ```
 
-### 4. Executar o backend FastAPI ou a CLI
+### 4. Executar o chat e a API
 
-Servidor HTTP (documentacao interativa em `http://localhost:8000/docs`):
+Com o Memgraph e o Ollama em execução e os índices carregados, instale o frontend com Node.js 22.12+ e npm. Execute a partir da raiz do repositório.
 
 ```bash
+npm --prefix frontend ci
+npm --prefix frontend run build
 uv run uvicorn f1graph.api.app:app --reload
 ```
+
+Abra [o chat](http://localhost:8000) ou a [documentação da API](http://localhost:8000/docs). A API serve o diretório `frontend/dist` se ele existir na inicialização. Para desenvolver com recarga automática, mantenha a API na porta 8000 e execute `npm --prefix frontend run dev` em outro terminal. O Vite encaminha `/api` para a API.
+
+Selecione **Híbrido** para perguntar sobre DRS e vitórias em Monza. Clique em **Ver execução** para abrir o inspetor no espaço do chat. A barra lateral continua disponível. Escolha a aba de uma chamada para ver os argumentos do modelo.
+
+- Em `buscar_regras_f1`, confira a consulta, o modelo de embeddings, o número de trechos solicitado e as fontes. A similaridade de cosseno mede a proximidade entre a busca e o trecho. Ela não indica a probabilidade de acerto da resposta.
+- Em `ranking`, compare o Cypher e os parâmetros da ferramenta com a chamada do modelo. **Tabela** e **JSON** exibem os registros do banco. O retorno enviado ao modelo aparece no topo, junto à chamada.
+- Clique no nome de um piloto para abrir **Grafo**. A API repete a ferramenta com os argumentos originais, confere a linha na base atual e busca até dez correspondências antes da agregação. O inspetor identifica essa consulta complementar e exibe seu Cypher. O agente não recebe os dados da exploração. Se o resultado tiver mudado, repita a pergunta.
+- Selecione um nó ou uma relação para ver suas propriedades. Em rankings de pilotos, marque **Mostrar equipes** para incluir as equipes na visualização.
+- Use **Resposta final** para conferir o texto gerado ou **Voltar ao chat** para continuar a conversa.
+
+O navegador armazena conversas e evidências localmente até a exclusão ou limpeza dos dados do site. A cada pergunta, o chat envia até quatro trocas anteriores, limitando cada resposta anterior a 4.000 caracteres. O modelo é acionado ao enviar uma pergunta.
 
 Consulta direta pelo terminal (modo interativo ou pergunta unica):
 
@@ -207,11 +221,17 @@ uv run pytest -v
 uv run ruff check src scripts tests
 ```
 
-### Endpoints da API (prontos para integracao com frontend)
+Os testes de interface usam Google Chrome instalado localmente e respostas simuladas da API. Execute `npm --prefix frontend test` após instalar as dependências.
+
+### Endpoints da API
+
+Ambas as rotas de perguntas aceitam o campo opcional `history` com uma lista de pares `question` e `answer` em ordem cronológica.
 
 | Metodo | Rota | Descricao |
 | :--- | :--- | :--- |
 | `POST` | `/api/ask` | Recebe `{"question": "..."}` e retorna `answer`, `tool_calls`, `cypher_queries`, `vector_chunks`, `model` e `latency_ms`. |
+| `POST` | `/api/ask/stream` | Envia eventos SSE em JSON com o campo `type`. O fluxo começa com `start`, emite `tool` e `result` por chamada e termina com `done` ou `error`. O texto completo chega em `done`. |
+| `POST` | `/api/explore` | Recebe `tool`, `arguments`, `query_index` a partir de zero e `row`. Retorna nós e relações da exploração complementar, seus parâmetros, Cypher e o indicador `truncated`. |
 | `GET` | `/api/schema` | Contagem atual de nos, relacoes e intervalo de temporadas no Memgraph. |
 | `GET` | `/api/examples` | Lista de perguntas prontas para demonstracao e botoes de sugestao no frontend. |
 | `GET` | `/api/tools` | Esquema JSON das 7 ferramentas expostas ao agente. |
@@ -223,4 +243,3 @@ uv run ruff check src scripts tests
 
 - **Consultas ad-hoc fora das 7 ferramentas.** Perguntas muito especificas nao previstas nas ferramentas (por exemplo, contagem de abandonos por tipo de falha mecanica em um ano especifico) nao sao atendidas diretamente; o agente informa essa limitacao em vez de inventar dados. Como trabalho futuro, um roteador hibrido pode manter as ferramentas parametrizadas como caminho principal e acionar Text-to-Cypher validado como fallback em modelos maiores.
 - **Avaliacao quantitativa para o artigo SBC.** A proxima etapa experimental e comparar a taxa de acerto entre Text-to-Cypher livre e a arquitetura agêntica parametrizada sobre um conjunto fixo de perguntas em portugues.
-- **Frontend web.** A API REST com CORS e rastreabilidade estruturada (`cypher_queries` e `vector_chunks`) ja esta pronta para receber uma interface web com chat e painel de explicabilidade.
