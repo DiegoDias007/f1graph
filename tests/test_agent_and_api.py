@@ -52,6 +52,7 @@ class _FakeGraphService:
 
 
 class _FakeRagStore:
+    embedding_model = "test-embedder"
     size = 25
 
     def search(self, query: str, top_k: int = 3) -> list[VectorChunk]:
@@ -198,3 +199,15 @@ def test_history_is_scoped_to_each_request() -> None:
             ],
             [current],
         ]
+
+
+def test_vector_metadata_matches_the_executed_search() -> None:
+    _, registry = _build_test_app()
+    result = registry.execute("buscar_regras_f1", {"pergunta": "Como funciona o DRS?"})
+    assert result.search is not None
+    assert result.search.model_dump() == {
+        "query": "Como funciona o DRS?",
+        "embedding_model": "test-embedder",
+        "top_k": 3,
+    }
+    assert result.vector_chunks[0].score == 0.91

@@ -144,6 +144,7 @@ class F1Agent:
                         ok=result.ok,
                         summary=_summarize_tool_output(result.ok, result.data, result.error),
                         data=result.data,
+                        search=result.search,
                     )
                 )
                 cypher_traces.extend(result.cypher_traces)

@@ -6,7 +6,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field, ValidationError
 
 from f1graph.graph.queries import GraphQueryService
-from f1graph.models import EntityLabel, ToolResult
+from f1graph.models import EntityLabel, ToolResult, VectorSearch
 from f1graph.rag.store import VectorStore
 
 
@@ -177,7 +177,10 @@ class ToolRegistry:
 
     def _handle_rag(self, args: BaseModel) -> ToolResult:
         assert isinstance(args, BuscarRegrasF1Args)
-        chunks = self._rag.search(args.pergunta, top_k=3)
+        search = VectorSearch(
+            query=args.pergunta, embedding_model=self._rag.embedding_model, top_k=3
+        )
+        chunks = self._rag.search(search.query, top_k=search.top_k)
         return ToolResult(
             ok=True,
             data=[
@@ -191,6 +194,7 @@ class ToolRegistry:
                 }
                 for c in chunks
             ],
+            search=search,
             vector_chunks=chunks,
         )
 

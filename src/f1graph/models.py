@@ -21,7 +21,14 @@ class VectorChunk(BaseModel):
     score: float
 
 
+class VectorSearch(BaseModel):
+    query: str
+    embedding_model: str
+    top_k: int
+
+
 class ToolCallTrace(BaseModel):
+    search: VectorSearch | None = None
     tool: str
     arguments: dict[str, Any] = Field(default_factory=dict)
     ok: bool = True
@@ -30,6 +37,7 @@ class ToolCallTrace(BaseModel):
 
 
 class ToolResult(BaseModel):
+    search: VectorSearch | None = None
     ok: bool = True
     data: Any = None
     error: str | None = None

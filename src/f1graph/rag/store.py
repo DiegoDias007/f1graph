@@ -25,7 +25,7 @@ class FastEmbedder:
     ) -> None:
         from fastembed import TextEmbedding
 
-        self._model_name = model_name
+        self.model_name = model_name
         self._model = TextEmbedding(model_name=model_name)
         self._use_e5_prefix = "e5" in model_name.lower()
 
@@ -97,6 +97,10 @@ class VectorStore:
         self._index = index
         self._chunks = chunks
         self._embedder = embedder
+
+    @property
+    def embedding_model(self) -> str:
+        return getattr(self._embedder, "model_name", type(self._embedder).__name__)
 
     @property
     def size(self) -> int:
