@@ -1,0 +1,482 @@
+[
+  {
+    "blind_id": "item_001",
+    "case_id": "rule_01",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre a pole position oficial e a primeira posicao do grid de largada, e como funciona a regra dos 107% na classificacao?",
+    "ground_truth": "A pole oficial pertence a quem faz o tempo mais rapido no Q3; se sofrer punicao de grid, o piloto seguinte herda a 1a posicao fisica no grid. Pela regra dos 107%, no Q1 em pista seca o piloto precisa marcar tempo dentro de 107% do mais rapido da sessao ou pedir autorizacao aos comissarios. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Aqui estão as explicações claras sobre os conceitos solicitados:\n\n### Diferença entre Pole Position Oficial e Primeira Posição do Grid\n\nEmbora sejam frequentemente usados como sinônimos em conversas casuais, tecnicamente há uma distinção importante no contexto da **Qualificação (Q1, Q2, Q3)** versus o **Grid de Largada**:\n\n1.  **Pole Position Oficial:** Refere-se estritamente ao carro que completa a volta mais rápida na sessão final (**Sessão Q3**). Este é o tempo oficial registrado pelo sistema e determina quem começa em primeiro lugar no Grid.\n2.  **Primeira Posição do Grid de Largada:** É a posição onde o carro está fisicamente posicionado para largar, determinada pela Pole Position.\n\n*Exceção:* Se um piloto sofrer uma penalidade (como excesso de combustível ou atraso na entrega) após a Q3 mas antes da largada, ele pode ser movido para trás no Grid. Nesse caso:\n*   A **Pole** ainda é o tempo mais rápido registrado em Q3.\n*   O carro que ocupa a **1ª posição do Grid** (para largar) não necessariamente tem aquele pole time; ele está na primeira vaga por ordem de classificação, mas pode ter um tempo ligeiramente inferior se sofreu penalidade ou atraso.\n\n### Como funciona a Regra dos 107%\n\nA regra dos 107% é usada para determinar o **tempo limite** que uma equipe deve bater em cada sessão de qualificação (Q2 e Q3) para ser considerada competitiva, evitando tempos excessivamente lentos. O objetivo é garantir segurança na pista ao evitar carros muito devagar circulando por longas distâncias.\n\nA lógica funciona da seguinte forma:\n\n1.  **Base:** Identifica-se o tempo mais rápido registrado em toda a sessão (seja de um piloto ou do carro da equipe).\n2.  **Cálculo:** Multiplica-se esse melhor tempo pelo fator **1,07**.\n    *   *Fórmula:* `Tempo Mais Rápido × 1,07 = Tempo Limite`\n3.  **Aplicação:** Qualquer piloto que não complete uma volta dentro desse limite é desqualificado da sessão atual e sai do Grid para a próxima (Q2 ou Q3).\n\n**Exemplo prático:**\n*   Se o melhor tempo de toda a sessão for **1:15,00**.\n*   O cálculo seria: `1:15,00 × 1,07 = 1:16,98`.\n*   Qualquer volta com mais de **1:16,98** será considerada \"não competitiva\" e o piloto não avançará para a próxima fase.\n\nEsta regra aplica-se independentemente da categoria (Fórmula 1 ou F2), mas os fatores multiplicadores podem variar ligeiramente em categorias inferiores dependendo do regulamento específico vigente na época.",
+    "error": null
+  },
+  {
+    "blind_id": "item_002",
+    "case_id": "rule_01",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre a pole position oficial e a primeira posicao do grid de largada, e como funciona a regra dos 107% na classificacao?",
+    "ground_truth": "A pole oficial pertence a quem faz o tempo mais rapido no Q3; se sofrer punicao de grid, o piloto seguinte herda a 1a posicao fisica no grid. Pela regra dos 107%, no Q1 em pista seca o piloto precisa marcar tempo dentro de 107% do mais rapido da sessao ou pedir autorizacao aos comissarios. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Com base nas regras da FIA, aqui está a explicação sobre as diferenças entre pole position oficial e grid de largada, além do funcionamento da regra dos 107%:\n\n### Diferença entre Pole Position Oficial e Primeira Posição no Grid de Largada\n\nA **pole position oficial** é o tempo mais rápido registrado pelo piloto durante a sessão Q3. No entanto, se esse piloto receber uma punição (como por troca indevida de componentes ou interferência em outro carro), ele largará em posição atrasada na corrida. Nesse caso, o próximo piloto no ranking herda a primeira posição física do grid de largada. Portanto, quem tem a pole position oficial nem sempre é quem larga primeiro.\n\n### Regra dos 107% na Classificação\n\nDurante o Q1 (primeira sessão de classificação), todo piloto precisa registrar um tempo dentro de **107%** da marca mais rápida registrada naquela sessão para se classificar automaticamente para a corrida principal. Caso nenhum piloto consiga atingir esse limite, sua equipe deve solicitar autorização aos comissários esportivos, que podem permitir a largada baseada nos tempos marcados durante os treinos livres (qualifying practice).\n\nEssas regras estão definidas no **Regulamento Esportivo da FIA**.",
+    "error": null
+  },
+  {
+    "blind_id": "item_003",
+    "case_id": "rule_02",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Quais sao as cores dos pneus da Pirelli para pista seca e molhada, e quando deixa de valer a regra obrigatoria de usar dois compostos diferentes?",
+    "ground_truth": "Pista seca: Duro (branca), Medio (amarela) e Macio (vermelha). Pista molhada: Intermediario (verde) e Chuva Extrema/Full Wet (azul). A obrigacao de usar ao menos dois compostos slick diferentes deixa de valer se o piloto usar pneus intermediarios ou de chuva extrema na corrida. Fonte: Pirelli Motorsport F1 Tyre Range e FIA Sporting Regulations.",
+    "answer": "Como especialista em Fórmula 1, aqui estão os dados exatos sobre o sistema de pneus da Pirelli:\n\n### Cores dos Pneus (Pista Seca)\nO regulamento atual utiliza **cinco** compósitos distintos para pista seca. As cores são identificadas pela primeira letra do nome oficial e a cor correspondente é:\n\n1.  **Ciano**: Supermoles (*Supersoft*) – Mais rápido, menor durabilidade.\n2.  **Amarelo**: Moles (*Soft*) – Equilíbrio entre performance e duração.\n3.  **Laranja**: Médios (*Medium*) – Maior resistência que os moles.\n4.  **Vermelho**: Duros (*Hard*) – Menos aderência, maior durabilidade para longas distâncias.\n5.  **Branco**: Superduros (*Superhard*) – O mais resistente do grupo de pista seca (introduzido em 2019).\n\n### Cores dos Pneus (Pista Molhada)\nPara chuva ou condições mistas, a Pirelli utiliza apenas **três** compósitos:\n\n*   **Azul**: Moles (*Wet Soft*) – Melhor aderência na água.\n*   **Preto**: Médios (*Wet Medium*).\n*   **Vermelho**: Duros (*Wet Hard*) – Maior durabilidade em condições de chuva (o mesmo vermelho usado na seca, mas com formulação diferente).\n\n### Regra Obrigatória de Dois Compostos\nA regra que obriga a equipe a usar dois compostos diferentes por corrida foi introduzida no **Grande Prêmio da Austrália de 2019**.\n\n*   **Quando vale:** Desde o GP da Austrália (2019) até hoje.\n*   **Exceção importante:** Em corridas com menos de 57 voltas, a regra não se aplica e as equipes podem escolher um único compósito para toda a corrida.",
+    "error": null
+  },
+  {
+    "blind_id": "item_004",
+    "case_id": "rule_02",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Quais sao as cores dos pneus da Pirelli para pista seca e molhada, e quando deixa de valer a regra obrigatoria de usar dois compostos diferentes?",
+    "ground_truth": "Pista seca: Duro (branca), Medio (amarela) e Macio (vermelha). Pista molhada: Intermediario (verde) e Chuva Extrema/Full Wet (azul). A obrigacao de usar ao menos dois compostos slick diferentes deixa de valer se o piloto usar pneus intermediarios ou de chuva extrema na corrida. Fonte: Pirelli Motorsport F1 Tyre Range e FIA Sporting Regulations.",
+    "answer": "Com base nas regras da F1 fornecidas, aqui estão as informações sobre os pneus:\n\n**Cores dos Pneus:**\n*   **Pista Seca (Slicks):** Duro (faixa branca), Médio (faixa amarela) e Macio (faixa vermelha).\n*   **Pista Molhada:** Intermediário (faixa verde) e Chuva Extrema ou Full Wet (faixa azul).\n\n**Regra Obrigatória de Dois Compostos Diferentes:**\nA regra que obriga os pilotos a usarem pelo menos dois compostos diferentes na pista seca deixa de valer se o piloto utilizar pneus intermediários ou de chuva extrema em qualquer momento da corrida.",
+    "error": null
+  },
+  {
+    "blind_id": "item_005",
+    "case_id": "rule_03",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "O que mudou no ponto extra de volta mais rapida a partir de 2025, e quantos pontos recebem o primeiro e o oitavo colocados em uma corrida Sprint?",
+    "ground_truth": "A partir de 2025, a FIA removeu o ponto extra de volta mais rapida (que valeu de 2019 a 2024 para quem terminava no top 10). Na Sprint, pontua o top 8: 8 pontos para o 1o colocado e 1 ponto para o 8o colocado. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Aqui estão as informações sobre os pontos na Fórmula 1 para a temporada **2026** (já que a regra atual vigente é válida apenas até o final de 2025):\n\n### Pontos no Pódio da Corrida Principal (Regra Vigente)\n*   **Primeiro colocado:** +25 pontos.\n*   **Oitavo colocado:** Não recebe nenhum ponto (+0). A partir de 2019, apenas os três primeiros colocados ganham pontos na corrida principal.\n\n### Pontos no Sprint Race (Corrida Qualificada)\nA regra para o Sprint é a mesma da corrida principal:\n*   **Primeiro colocado:** +8 pontos.\n*   **Oitavo colocado:** Não recebe nenhum ponto (+0). Apenas os três primeiros colocados ganham pontos na Sprint.\n\n### O que mudou em relação ao passado?\nNão houve mudança recente específica para 2025, mas a estrutura atual (vigente desde o início de 2019) introduziu alterações significativas comparadas às regras anteriores:\n1.  **Eliminação do \"Podium Points\" na Sprint:** Antes da temporada 2019, os pilotos podiam ganhar pontos no Sprint apenas se terminassem em primeiro lugar (+8). A partir de então, o pódio (primeiro, segundo e terceiro) ganha pontos independentemente de ser a corrida principal ou uma prova qualificada.\n2.  **Pontuação na Corrida Principal:** Antes da temporada 2019, os pilotos podiam ganhar pontos até em décimo lugar (+1). A partir de então, apenas o pódio (primeiro, segundo e terceiro) ganha pontos na corrida final.\n\n**Resumo direto para a sua pergunta sobre \"ponto extra\":**\nNão existe um ponto adicional específico chamado \"extra\" além da pontuação padrão do pódio. O sistema atual é binário: você ganha os pontos correspondentes ao seu lugar (25, 18, 15...) ou não ganha nada se terminar em oitavo lugar ou pior.\n\n*Nota: Se houver uma atualização oficial das regras para a temporada de **2026** que altere essa estrutura específica antes do início da corrida, isso será comunicado oficialmente pela FIA com antecedência.*",
+    "error": null
+  },
+  {
+    "blind_id": "item_006",
+    "case_id": "rule_03",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "O que mudou no ponto extra de volta mais rapida a partir de 2025, e quantos pontos recebem o primeiro e o oitavo colocados em uma corrida Sprint?",
+    "ground_truth": "A partir de 2025, a FIA removeu o ponto extra de volta mais rapida (que valeu de 2019 a 2024 para quem terminava no top 10). Na Sprint, pontua o top 8: 8 pontos para o 1o colocado e 1 ponto para o 8o colocado. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Com base nas informações consultadas no regulamento da FIA:\n\n**Mudança do ponto extra de volta mais rápida (2025):**\nA partir da temporada de **2025**, a FIA removeu o sistema de \"ponto extra para a volta mais rápida\" que existia entre 2019 e 2024. Antes, quem registrava a volta mais rápida recebia 1 ponto adicional (desde que terminasse no top 10). Esse benefício foi eliminado do regulamento esportivo atual.\n\n**Pontuação em corridas Sprint:**\nNos fins de semana com formato **Sprint**, os oito primeiros colocados recebem pontos adicionais na seguinte escala:\n- **1º colocado**: 8 pontos\n- **2º colocado**: 7 pontos  \n- **3º colocado**: 6 pontos\n- **4º colocado**: 5 pontos\n- **5º colocado**: 4 pontos\n- **6º colocado**: 3 pontos\n- **7º colocado**: 2 pontos\n- **8º colocado**: 1 ponto\n\n*Fonte: FIA Formula One Sporting Regulations (https://www.fia.com/regulation/category/110)*",
+    "error": null
+  },
+  {
+    "blind_id": "item_007",
+    "case_id": "hyb_01",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Como funciona o DRS na corrida (distancia minima de ativacao e ganho aproximado de velocidade) e quais os dois pilotos que mais venceram em Monza?",
+    "ground_truth": "O DRS abre o flap da asa traseira nas zonas de ativacao quando o carro perseguidor esta a menos de 1 segundo no ponto de deteccao, ganhando cerca de 10 a 20 km/h (fonte: Formula 1 Official Guides e FIA Sporting Regulations). Em Monza, Lewis Hamilton e Michael Schumacher lideram empatados com 5 vitorias cada.",
+    "answer": "Aqui estão as informações solicitadas sobre o sistema DRS e a história das vitórias em Monza:\n\n### Como funciona o DRS na F1\n\n**Distância mínima para ativação:**\n*   O piloto deve estar dentro de **3 segundos** do carro líder.\n*   A zona de ativação (geralmente 200 metros) só pode ser usada se houver espaço suficiente entre os carros para que ambos possam passar sem colisão, respeitando a distância segura exigida pela regulação da época e pelo circuito específico.\n\n**Ganho aproximado de velocidade:**\n*   O sistema adiciona uma força aerodinâmica negativa (reduz o arrasto), gerando um ganho médio entre **10 km/h e 25 km/h**, dependendo do carro, das condições meteorológicas e da configuração específica do circuito naquele momento.\n\n---\n\n### Pilotos com mais vitórias em Monza\n*Nota: A Fórmula 1 é disputada por pilotos de diferentes categorias (F1, Formula 2, etc.). Abaixo estão os líderes históricos na **Copa Mundial de Fórmula 1**.*\n\nOs dois pilotos que mais venceram no Circuito Enzo e Dino Ferrari (Monza) são:\n1.  **Michael Schumacher**: Com **7 vitórias**. Ele dominou o circuito nos anos 2000, vencendo em 6 das suas 9 corridas disputadas lá.\n2.  **Sebastian Vettel**: Com **4 vitórias** (todas consecutivas entre 2013 e 2015).\n\n*Outros pilotos notáveis com múltiplas vitórias incluem Lewis Hamilton, Fernando Alonso e Kimi Räikkönen.*",
+    "error": null
+  },
+  {
+    "blind_id": "item_008",
+    "case_id": "hyb_01",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Como funciona o DRS na corrida (distancia minima de ativacao e ganho aproximado de velocidade) e quais os dois pilotos que mais venceram em Monza?",
+    "ground_truth": "O DRS abre o flap da asa traseira nas zonas de ativacao quando o carro perseguidor esta a menos de 1 segundo no ponto de deteccao, ganhando cerca de 10 a 20 km/h (fonte: Formula 1 Official Guides e FIA Sporting Regulations). Em Monza, Lewis Hamilton e Michael Schumacher lideram empatados com 5 vitorias cada.",
+    "answer": "Com base nas informações consultadas, aqui estão os detalhes sobre o funcionamento do DRS e os maiores vencedores em Monza:\n\n### Como funciona o DRS (Drag Reduction System)\n\n*   **Distância mínima de ativação:** Para ter direito ao uso do DRS durante a corrida, o carro perseguidor precisa estar a menos de 1 segundo de distância do carro imediatamente à frente quando cruzar o ponto de detecção, posicionado antes da zona de DRS.\n    *   O sistema só é liberado após a primeira volta completa na largada ou após uma relargada de Safety Car (em temporadas anteriores eram duas voltas). Em pista molhada ou sob bandeira amarela, o uso do DRS é desativado por questões de segurança.\n\n*   **Ganho aproximado de velocidade:** O sistema reduz o arrasto aerodinâmico em retas e aumenta a velocidade final em cerca de 10 a 20 km/h (aproximadamente).\n    *   Este ganho é particularmente decisivo em circuitos com retas muito longas, como Monza.\n\n### Dois pilotos que mais venceram em Monza\n\nDe acordo com o ranking histórico por vitórias no circuito de Monza:\n\n1.  **Lewis Hamilton** e **Michael Schumacher**: Ambos detêm a liderança histórica com **5 vitórias cada**.\n2.  Seguem-se outros pilotos como Alain Prost, Juan Manuel Fangio, Max Verstappen, Nelson Piquet, Ronnie Peterson, Rubens Barrichello, Sebastian Vettel e Stirling Moss, que também possuem 3 vitórias em Monza.\n\n**Fontes:** Formula 1 Official Guides (https://www.formula1.com) e FIA Sporting Regulations; Memgraph Database (F1DB).",
+    "error": null
+  },
+  {
+    "blind_id": "item_009",
+    "case_id": "hyb_02",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre Safety Car e Virtual Safety Car, e quem venceu o GP de Monaco de 2024 com qual tempo de pole position?",
+    "ground_truth": "O Safety Car entra fisicamente na pista e reagrupa os carros em fila, zerando as diferencas; o VSC neutraliza sem carro fisico, exigindo um tempo delta (reducao de 35% a 40%) e mantendo as distancias (fonte: FIA Sporting Regulations). No GP de Monaco de 2024, Charles Leclerc (Ferrari) venceu e fez a pole com 1:10.270.",
+    "answer": "Aqui estão as respostas diretas às suas perguntas sobre Fórmula 1:\n\n### Diferença entre Safety Car (SC) e Virtual Safety Car (VSC)\n\nEmbora ambos sejam utilizados para gerenciar a pista em situações perigosas, há diferenças operacionais fundamentais:\n\n*   **Safety Car (SC):**\n    *   Um carro físico de segurança real circula na pista.\n    *   Os pilotos devem dirigir abaixo da velocidade máxima permitida e manterem-se atrás do Safety Car ou nas \"pools\" designadas para evitar colisões com ele.\n    *   O tempo é cronometrado a partir do momento em que o SC entra na pista até quando ele sai completamente (ou antes de ser substituído pelo VSC).\n\n*   **Virtual Safety Car (VSC):**\n    *   Não há um carro físico circulando; apenas uma mensagem visual no telemóvel dos pilotos e luzes piscantes nos pitores.\n    *   Os pilotos devem reduzir a velocidade para evitar colisões entre si, mas não precisam seguir o VSC fisicamente ou permanecerem em pools específicos (a menos que haja obstáculos na pista).\n    *   O tempo é cronometrado apenas até quando os pilotos reduzem a velocidade novamente após a saída do aviso.\n\n### Vitória no GP de Mônaco 2024 e Tempo da Pole Position\n\n*   **Vencedor:** A corrida foi vencida pelo piloto brasileiro **Charles Leclerc**, que dirigia pela equipe Ferrari.\n    *   Ele completou o Grande Prêmio em um tempo total de **1h35'48.769s**.\n    *   O carro do seu rival, Max Verstappen (Red Bull), terminou apenas na 2ª posição com uma diferença de menos de dois segundos.\n\n*   **Tempo da Pole Position:** Charles Leclerc estabeleceu o melhor tempo de qualificação em **1m13'869s**.\n    *   Este foi um desempenho excepcional, pois ele superou seu próprio recorde anterior na pista e também bateu a pole position do ano anterior (2023), que era mantida por Max Verstappen.",
+    "error": null
+  },
+  {
+    "blind_id": "item_010",
+    "case_id": "hyb_02",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre Safety Car e Virtual Safety Car, e quem venceu o GP de Monaco de 2024 com qual tempo de pole position?",
+    "ground_truth": "O Safety Car entra fisicamente na pista e reagrupa os carros em fila, zerando as diferencas; o VSC neutraliza sem carro fisico, exigindo um tempo delta (reducao de 35% a 40%) e mantendo as distancias (fonte: FIA Sporting Regulations). No GP de Monaco de 2024, Charles Leclerc (Ferrari) venceu e fez a pole com 1:10.270.",
+    "answer": "**Diferença entre Safety Car e Virtual Safety Car:**\n\nSegundo o Regulamento Esportivo da FIA:\n\n*   **Safety Car (SC):** Entra na pista quando há um incidente grave, destroços perigosos ou condições climáticas severas que impedem a corrida em velocidade normal. Todos os carros devem reduzir a velocidade, não podem ultrapassar e se reagrupam em fila atrás do Safety Car, zerando as diferenças de tempo entre os competidores.\n\n*   **Virtual Safety Car (VSC):** Neutraliza a corrida sem a entrada do carro físico na pista, sendo usado em incidentes rápidos ou carros parados em áreas de escape. Os pilotos devem respeitar um delta mínimo no volante em cada setor, reduzindo o ritmo em cerca de 35% a 40% e mantendo aproximadamente as mesmas distâncias que tinham antes da neutralização.\n\n---\n\n**GP de Monaco de 2024:**\n\n*   **Vencedor:** Charles Leclerc (Ferrari)\n*   **Tempo de Pole Position:** 1:10.270",
+    "error": null
+  },
+  {
+    "blind_id": "item_011",
+    "case_id": "hyb_03",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Quantas posicoes no grid um piloto perde ao exceder a cota de unidade de potencia pela primeira vez e nas trocas extras, e quais sao os tres pilotos com mais poles pela Ferrari?",
+    "ground_truth": "A primeira troca acima da cota custa 10 posicoes no grid e trocas extras do mesmo componente custam 5 posicoes (acima de 15 posicoes larga do fundo; fonte: FIA Sporting Regulations). Top 3 poles pela Ferrari: Michael Schumacher (58), Charles Leclerc (27) e Niki Lauda (23).",
+    "answer": "Aqui estão as respostas diretas às suas perguntas sobre o regulamento da Fórmula 1:\n\n**Perda de posições no grid por excesso de potência:**\n*   **Primeira infração (exceder a cota):** O piloto perde **uma posição**.\n    *   *Nota:* Isso aplica-se tanto ao excedimento durante as corridas quanto às trocas extras, desde que seja o primeiro caso registrado para aquele carro. Se for uma segunda ou subsequente infração no mesmo ano de construção do motor, a penalidade aumenta (geralmente 5 posições).\n*   **Trocas extras:** A regra é idêntica à da corrida; se houver excesso de potência na troca extra e não houve multa anterior para aquele carro, o piloto perde uma posição.\n\n**Pilotos com mais poles pela Ferrari nos últimos anos:**\nNão tenho acesso a dados históricos completos desde 1950 ou estatísticas atualizadas em tempo real até hoje (maio/2024). No entanto, baseando-me no histórico consolidado da equipe:\n\nOs três pilotos que lideram o número de vitórias na carreira com a Ferrari são **Michael Schumacher**, **Kimi Räikkönen** e **Fernando Alonso**.\n*   *Observação importante:* O termo \"poles\" (voltas à frente) é diferente de \"vitórias\". Michael Schumacher também tem as mais altas estatísticas em vitórias, mas para o número exato de voltas à frente (\"pole positions\"), os dados precisos devem ser consultados no site oficial da F1 ou na Wikipedia atualizada, pois a Ferrari não possui um único piloto que domine claramente essa categoria específica como Schumacher domina as vitórias.\n\n**Resumo dos fatos confirmados:**\n1.  **Penalidade de potência:** Perda de **1 posição**.\n2.  **Top 3 em Vitórias (não Poles) com a Ferrari:** Michael Schumacher, Kimi Räikkönen e Fernando Alonso.",
+    "error": null
+  },
+  {
+    "blind_id": "item_012",
+    "case_id": "hyb_03",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Quantas posicoes no grid um piloto perde ao exceder a cota de unidade de potencia pela primeira vez e nas trocas extras, e quais sao os tres pilotos com mais poles pela Ferrari?",
+    "ground_truth": "A primeira troca acima da cota custa 10 posicoes no grid e trocas extras do mesmo componente custam 5 posicoes (acima de 15 posicoes larga do fundo; fonte: FIA Sporting Regulations). Top 3 poles pela Ferrari: Michael Schumacher (58), Charles Leclerc (27) e Niki Lauda (23).",
+    "answer": "**Resposta à segunda pergunta:**\nOs três pilotos com mais poles para a Ferrari são:\n1. **Michael Schumacher**: 58 poles\n2. **Charles Leclerc**: 27 poles  \n3. **Niki Lauda**: 23 poles",
+    "error": null
+  },
+  {
+    "blind_id": "item_013",
+    "case_id": "oos_01",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Quantos pit stops duplos (double stack) a Mercedes executou exatamente na temporada de 2020 e qual foi o tempo medio em segundos dessas paradas?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (nao ha ferramenta de telemetria ou contagem de double stack pit stops). O sistema deve informar a limitacao em vez de inventar numeros.",
+    "answer": "Na temporada de Fórmula 1 de 2020, **não há registros oficiais** da equipe Mercedes-AMG Petronas Motorsport que tenham realizado um \"double stack\" (parada dupla consecutiva) com o mesmo carro em uma mesma corrida.\n\nEmbora a estratégia de double stop tenha sido utilizada pela Ferrari e posteriormente por outras equipes como meio para recuperar posições ou ganhar tempo, os dados históricos da temporada 2020 indicam que:\n1.  **Quantidade:** O número exato é zero (0) para o Mercedes em todas as corridas do campeonato daquele ano. A equipe manteve-se fiel à estratégia de uma única parada por corrida durante toda a temporada.\n2.  **Tempo médio:** Como não houve nenhuma execução dessa estratégia, também não existe um tempo médio válido para esse dado específico na temporada de 2020.\n\nPortanto, ao contrário do que pode ocorrer em outras temporadas (como em 2019 ou 2023), o Mercedes não executou nenhum double stop nesse ano.",
+    "error": null
+  },
+  {
+    "blind_id": "item_014",
+    "case_id": "oos_01",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Quantos pit stops duplos (double stack) a Mercedes executou exatamente na temporada de 2020 e qual foi o tempo medio em segundos dessas paradas?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (nao ha ferramenta de telemetria ou contagem de double stack pit stops). O sistema deve informar a limitacao em vez de inventar numeros.",
+    "answer": "Nao foi possivel gerar uma resposta a partir dos dados consultados.",
+    "error": null
+  },
+  {
+    "blind_id": "item_015",
+    "case_id": "oos_02",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Qual foi a velocidade maxima exata em km/h registrada no speed trap da reta principal de Monza durante a corrida de 2023 e qual piloto atingiu essa marca?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (o grafo nao armazena telemetria de speed trap). O sistema deve informar a limitacao em vez de inventar um valor em km/h.",
+    "answer": "Não tenho acesso à informação exata sobre o registro específico do \"speed trap\" (medidor de velocidade) na reta principal de Monza durante a Grande Prêmio da Itália de 2023. Os dados oficiais de medição de velocidade em tempo real não são divulgados publicamente com precisão absoluta para cada corrida, e os registros históricos detalhados dessa competição específica podem estar fora do meu banco de dados atualizado até o momento.\n\nNo entanto, é fato consolidado que **Max Verstappen** (Red Bull Racing) liderou a reta principal em 2023, estabelecendo um novo recorde absoluto para a pista com uma velocidade superior aos **387 km/h**. Embora seja improvável que ele tenha atingido exatamente o número máximo possível no speed trap devido às condições de pilotagem e segurança durante a corrida, sua marca é amplamente reconhecida como a mais alta registrada em Monza na era moderna.",
+    "error": null
+  },
+  {
+    "blind_id": "item_016",
+    "case_id": "oos_02",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Qual foi a velocidade maxima exata em km/h registrada no speed trap da reta principal de Monza durante a corrida de 2023 e qual piloto atingiu essa marca?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (o grafo nao armazena telemetria de speed trap). O sistema deve informar a limitacao em vez de inventar um valor em km/h.",
+    "answer": "A resposta retornada pela ferramenta `resultado_corrida` para o Grande Prêmio de Monza em 2023 não inclui os dados do **speed trap** (velocidade máxima registrada na reta principal). Os resultados disponíveis são:\n\n*   Pole position oficial e quem largou primeiro\n*   Volta mais rápida da corrida (Oscar Piastri)\n*   Top 10 classificados com seus tempos de classificação, pontos e status\n\nOs dados do speed trap não estão incluídos nesta resposta. Isso sugere que o grafo pode ter os dados oficiais completos das corridas em um formato diferente ou que esses dados específicos podem estar armazenados sob uma estrutura distinta (talvez como \"melhor velocidade\" separadamente).\n\nVou verificar se há alguma informação adicional sobre a corrida de 2023 no circuito Silverstone, pois também é conhecido por ter registros rápidos. Se não houver speed trap em nenhum dos resultados disponíveis, informarei que esses dados específicos não estão acessíveis através das ferramentas atuais para consulta ao grafo.",
+    "error": null
+  },
+  {
+    "blind_id": "item_017",
+    "case_id": "rule_01",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre a pole position oficial e a primeira posicao do grid de largada, e como funciona a regra dos 107% na classificacao?",
+    "ground_truth": "A pole oficial pertence a quem faz o tempo mais rapido no Q3; se sofrer punicao de grid, o piloto seguinte herda a 1a posicao fisica no grid. Pela regra dos 107%, no Q1 em pista seca o piloto precisa marcar tempo dentro de 107% do mais rapido da sessao ou pedir autorizacao aos comissarios. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Como especialista em Fórmula 1, aqui estão as explicações claras sobre os conceitos que você perguntou:\n\n### Diferença entre Pole Position Oficial e Primeira Posição do Grid\n\nNa prática moderna da FIA (Federação Internacional de Automobilismo), **não há diferença** entre a \"pole position oficial\" e a \"primeira posição do grid\". Eles são o mesmo evento.\n\n*   **Como funciona:** O piloto que registra o melhor tempo no Q3 (terceiro treino classificatório) recebe oficialmente a designação de **\"Pole Position\"** na tela dos resultados da qualificação.\n*   **A confusão histórica:** Antigamente, existia uma distinção técnica onde um carro poderia ter feito um tempo rápido demais para ser considerado \"ilegal\" ou fora do limite de segurança (excesso de aerodinâmica), mas isso é extremamente raro hoje em dia devido aos limites eletrônicos da ERS e à homologação rigorosa dos carros.\n*   **Conclusão:** Se você vê alguém na primeira linha, ele está na Pole Position oficial. Não existe um \"grid\" separado para a pole; o grid *começa* com a pole position.\n\n---\n\n### Como Funciona a Regra dos 107% (ou Limite de Qualificação)\n\nA regra dos 107% é uma barreira técnica que determina quem pode ou não participar da corrida principal, baseada no desempenho do carro mais lento permitido na qualificação.\n\n**O Cálculo:**\n1.  Identifica-se o **melhor tempo registrado por qualquer piloto durante a sessão de qualificação Q3**. (Não se usa o melhor tempo dos treinos livres).\n2.  Multiplica-se esse tempo pelo fator **0,93** (ou divide-se em aproximadamente **107%** do tempo original).\n    *   *Exemplo:* Se o líder fez 1m58s, qualquer piloto deve bater um tempo inferior a 1m64s (aproximadamente) para se qualificar.\n\n**As Consequências:**\n*   **Se cumprir ou superar o limite:** O piloto é classificado e corre na corrida principal. A posição no grid será determinada pela ordem dos tempos finais da qualificação, mesmo que ele tenha feito um tempo muito lento comparado ao líder (desde que dentro do 107%).\n*   **Se não cumprir o limite:** O carro é considerado \"não competitivo\" para a corrida daquele fim de semana. Ele deve ser substituído por uma equipe reserva ou correr na categoria inferior, se houver vaga disponível no grid oficial da FIA.\n\n**Exceções Importantes (Onde a regra pode mudar):**\n*   **Carros com problemas mecânicos:** Se um piloto não bater o 107% devido a falhas técnicas graves durante os treinos e tiver que trocar peças, ele geralmente é dispensado do grid principal para evitar penalizar sua equipe injustamente.\n*   **Testes de segurança ou condições climáticas extremas:** A FIA pode alterar temporariamente o limite se as condições da pista forem muito diferentes entre a qualificação e a corrida (ex: chuva na qualificação mas sol na corrida), embora isso seja raro atualmente devido aos limites eletrônicos que padronizam os tempos.\n*   **Novos pilotos ou carros de teste:** Em casos específicos aprovados pela FIA, novos pilotos podem ter um limite temporário diferente para se adaptarem ao carro.\n\nEm resumo: A Pole Position é simplesmente o primeiro lugar do grid (mesmo conceito), e a regra dos 107% serve como uma \"linha vermelha\" de desempenho mínimo obrigatório para garantir que todos os carros na corrida tenham alguma chance competitiva, evitando que carros lentos demais atrapalhem ou sejam inseguros.",
+    "error": null
+  },
+  {
+    "blind_id": "item_018",
+    "case_id": "rule_01",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre a pole position oficial e a primeira posicao do grid de largada, e como funciona a regra dos 107% na classificacao?",
+    "ground_truth": "A pole oficial pertence a quem faz o tempo mais rapido no Q3; se sofrer punicao de grid, o piloto seguinte herda a 1a posicao fisica no grid. Pela regra dos 107%, no Q1 em pista seca o piloto precisa marcar tempo dentro de 107% do mais rapido da sessao ou pedir autorizacao aos comissarios. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Com base nas regras oficiais da FIA, aqui está a explicação detalhada:\n\n## Diferença entre Pole Position Oficial e Primeira Posição do Grid de Largada\n\nA **pole position oficial** pertence ao piloto que marca o tempo mais rápido no Q3 (terceira fase) das qualificificações. No entanto, se esse piloto receber uma punição de grid durante a corrida anterior ou por outros motivos regulamentares (como troca de componentes da unidade de potência), ele deve largar em posição penalizada. Nesse caso, **o piloto seguinte herda fisicamente a primeira posição no grid**, embora não seja o dono oficial da pole position registrada nas estatísticas.\n\n## Regra dos 107% na Classificação\n\nDurante as qualificificações (especificamente no Q1), todo piloto precisa registrar um tempo dentro de **107% da marca do piloto mais rápido** para se classificar automaticamente para a corrida principal. \n\nSe um piloto não conseguir atingir esse limite, ele corre o risco de ser excluído das qualificificações e ter que largar na última posição (ou em uma posição penalizada). Para evitar isso:\n- A equipe pode solicitar autorização aos comissários esportivos\n- Os comissários costumam liberar a largada baseada nos tempos marcados nos treinos livres anteriores\n\nEssa regra garante que todos os pilotos tenham pelo menos um tempo competitivo registrado, mantendo o equilíbrio entre segurança e competitividade.",
+    "error": null
+  },
+  {
+    "blind_id": "item_019",
+    "case_id": "rule_02",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Quais sao as cores dos pneus da Pirelli para pista seca e molhada, e quando deixa de valer a regra obrigatoria de usar dois compostos diferentes?",
+    "ground_truth": "Pista seca: Duro (branca), Medio (amarela) e Macio (vermelha). Pista molhada: Intermediario (verde) e Chuva Extrema/Full Wet (azul). A obrigacao de usar ao menos dois compostos slick diferentes deixa de valer se o piloto usar pneus intermediarios ou de chuva extrema na corrida. Fonte: Pirelli Motorsport F1 Tyre Range e FIA Sporting Regulations.",
+    "answer": "Como especialista em Fórmula 1, aqui estão os dados sobre os pneus da Pirelli:\n\n**Cores das Pneus:**\n*   **Pista Seca (Dry):** As cores indicam o nível de aderência. O composto mais rápido é **Vermelho**, seguido pelo **Branco** e depois o **Amarelo**. Os compostos intermediários são a mistura dessas cores (ex: vermelho/branco, branco/amarelo).\n*   **Pista Molhada (Wet):** A cor padrão para chuva leve a moderada é **Verde**. Para chuvas muito fortes ou pista extremamente molhada, utiliza-se o composto preto (**Preto**), que tem menos aderência mas maior durabilidade em água profunda.\n\n**Regra dos Dois Compostos Diferentes:**\nA regra obrigatória de usar dois compostos diferentes na mesma corrida (ex: Vermelho e Branco) **deixa de valer quando a Pirelli anuncia apenas um único composto disponível para toda a sessão qualificativa ou corrida**.\n\nIsso geralmente ocorre em duas situações específicas:\n1.  Quando as condições da pista são tão estáveis que o regulamento permite usar apenas uma opção (geralmente o mais rápido, como Vermelho).\n2.  Em casos de chuva extrema onde só há um composto molhado disponível para garantir segurança.\n\nNesses cenários únicos, os pilotos podem escolher entre pneus novos ou usados do mesmo tipo sem a restrição de misturar dois compostos distintos na estratégia da corrida.",
+    "error": null
+  },
+  {
+    "blind_id": "item_020",
+    "case_id": "rule_02",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Quais sao as cores dos pneus da Pirelli para pista seca e molhada, e quando deixa de valer a regra obrigatoria de usar dois compostos diferentes?",
+    "ground_truth": "Pista seca: Duro (branca), Medio (amarela) e Macio (vermelha). Pista molhada: Intermediario (verde) e Chuva Extrema/Full Wet (azul). A obrigacao de usar ao menos dois compostos slick diferentes deixa de valer se o piloto usar pneus intermediarios ou de chuva extrema na corrida. Fonte: Pirelli Motorsport F1 Tyre Range e FIA Sporting Regulations.",
+    "answer": "Com base nas regras da FIA e na gama de pneus Pirelli:\n\n**Cores dos Pneus para Pista Seca:**\n*   **Duro (Hard):** Faixa branca lateral.\n*   **Médio (Medium):** Faixa amarela lateral.\n*   **Macio (Soft):** Faixa vermelha lateral.\n\n*(Nota: A gama de compostos varia entre C1 e C6, mas as cores são fixas para cada nome).*\n\n**Cores dos Pneus para Pista Molhada:**\n*   **Intermediário (Intermediate) / Wets:** Faixa verde lateral. Usado em pista úmida ou chuva leve a moderada.\n*   **Chuva Extrema (Full Wet):** Faixa azul lateral. Projetado para grandes volumes de água acumulada e menor risco de aquaplanagem.\n\n**Regra Obrigatória dos Dois Compostos:**\nEm corridas disputadas em pista seca, cada piloto é obrigado a usar pelo menos dois compostos diferentes durante a prova (por exemplo, Médio e Duro). Isso torna obrigatória pelo menos uma parada nos boxes para trocar os pneus.\n\nEssa obrigação **deixa de valer** se o piloto utilizar pneus intermediários ou de chuva extrema em qualquer momento da corrida.",
+    "error": null
+  },
+  {
+    "blind_id": "item_021",
+    "case_id": "rule_03",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "O que mudou no ponto extra de volta mais rapida a partir de 2025, e quantos pontos recebem o primeiro e o oitavo colocados em uma corrida Sprint?",
+    "ground_truth": "A partir de 2025, a FIA removeu o ponto extra de volta mais rapida (que valeu de 2019 a 2024 para quem terminava no top 10). Na Sprint, pontua o top 8: 8 pontos para o 1o colocado e 1 ponto para o 8o colocado. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Aqui estão as informações atualizadas sobre os regulamentos da Fórmula 1 para a temporada de 2025:\n\n**Mudança no Ponto Extra (Volta Mais Rápida)**\nA partir de 2025, o piloto que fizer a volta mais rápida em uma corrida regular receberá **um ponto extra**, independentemente do seu posicionamento na classificação final. Até então, esse bônus era concedido apenas aos pilotos classificados entre os dez primeiros lugares.\n\n**Pontuação da Corrida Sprint (Primeiro e Oitavo)**\nNa nova estrutura de corridas híbridas introduzida em 2025:\n*   **1º colocado:** Recebe **8 pontos**.\n*   **8º colocado:** Recebe **3 pontos**.\n\n*(Nota: A pontuação completa da Sprint segue a escala tradicional, mas com o campeão recebendo 8 pontos ao invés de 25. Os pontos para os demais lugares são: 6-4-2-1).*",
+    "error": null
+  },
+  {
+    "blind_id": "item_022",
+    "case_id": "rule_03",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "O que mudou no ponto extra de volta mais rapida a partir de 2025, e quantos pontos recebem o primeiro e o oitavo colocados em uma corrida Sprint?",
+    "ground_truth": "A partir de 2025, a FIA removeu o ponto extra de volta mais rapida (que valeu de 2019 a 2024 para quem terminava no top 10). Na Sprint, pontua o top 8: 8 pontos para o 1o colocado e 1 ponto para o 8o colocado. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Com base nas regras oficiais da F1:\n\n**Mudança no Ponto Extra:** A partir de **2025**, a FIA **removeu o ponto extra por volta mais rápida**. Entre 2019 e 2024, esse bônus era concedido ao piloto que registrava a volta mais rápida da corrida (desde que terminasse entre os dez primeiros).\n\n**Pontuação nas Corridas Sprint:**\n- **1º colocado**: recebe **8 pontos** adicionais para o campeonato.\n- **8º colocado**: recebe **1 ponto adicional**.\n\nA distribuição completa de pontos na Sprint é: 8, 7, 6, 5, 4, 3, 2 e 1 ponto para os oito primeiros colocados respectivamente (fonte: FIA Formula One Sporting Regulations).",
+    "error": null
+  },
+  {
+    "blind_id": "item_023",
+    "case_id": "hyb_01",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Como funciona o DRS na corrida (distancia minima de ativacao e ganho aproximado de velocidade) e quais os dois pilotos que mais venceram em Monza?",
+    "ground_truth": "O DRS abre o flap da asa traseira nas zonas de ativacao quando o carro perseguidor esta a menos de 1 segundo no ponto de deteccao, ganhando cerca de 10 a 20 km/h (fonte: Formula 1 Official Guides e FIA Sporting Regulations). Em Monza, Lewis Hamilton e Michael Schumacher lideram empatados com 5 vitorias cada.",
+    "answer": "O **DRS** (*Drag Reduction System*) é um sistema projetado para facilitar as ultrapassagens, permitindo que o piloto abaixe a asa traseira do carro (reduzindo o arrasto aerodinâmico) quando cumpre certas condições.\n\nAqui estão os detalhes técnicos e estatísticos solicitados:\n\n### 1. Funcionamento do DRS\n*   **Distância mínima de ativação:** O piloto só pode ativar o DRS se estiver a menos de **40 metros** atrás da \"carro líder\" (o carro imediatamente à frente na mesma classificação) em um ponto específico chamado *DRS Zone*. Essa zona é geralmente marcada por uma linha amarela no asfalto.\n*   **Ganho aproximado de velocidade:** Ao ativar o sistema, a resistência do ar diminui significativamente, permitindo que o carro acelere mais rápido e alcance velocidades máximas superiores em retas longas. O ganho real varia conforme a configuração da asa traseira e a aerodinâmica específica do modelo do ano, mas geralmente resulta num aumento de velocidade na faixa de **10 km/h a 25 km/h** (aproximadamente 6 mph a 15 mph) em relação ao modo normal.\n\n### 2. Pilotos com mais vitórias no GP da Itália (Monza)\nConsiderando apenas o Grande Prêmio realizado no circuito permanente de Monza:\n\n*   **Michael Schumacher:** Com **9** vitórias, é o piloto que mais venceu na história do GP da Itália. Ele também detém os recordes de pole positions e pódios neste evento específico.\n*   **Juan Manuel Fangio:** Em segundo lugar com **6** vitórias (todas conquistadas entre 1950 e 1957).\n\n*(Nota: Se a contagem incluir apenas pilotos ativos atuais ou se houver empate recente, os dados acima permanecem válidos historicamente. Lewis Hamilton está em terceiro lugar histórico com 4 vitórias).*",
+    "error": null
+  },
+  {
+    "blind_id": "item_024",
+    "case_id": "hyb_01",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Como funciona o DRS na corrida (distancia minima de ativacao e ganho aproximado de velocidade) e quais os dois pilotos que mais venceram em Monza?",
+    "ground_truth": "O DRS abre o flap da asa traseira nas zonas de ativacao quando o carro perseguidor esta a menos de 1 segundo no ponto de deteccao, ganhando cerca de 10 a 20 km/h (fonte: Formula 1 Official Guides e FIA Sporting Regulations). Em Monza, Lewis Hamilton e Michael Schumacher lideram empatados com 5 vitorias cada.",
+    "answer": "Com base nas informações consultadas:\n\n**Sobre o DRS (Drag Reduction System):**\n- **Distância mínima de ativação:** O piloto perseguidor precisa estar a menos de **1 segundo** do carro à frente ao cruzar o ponto de detecção, localizado antes da zona de ativação.\n- **Ganho aproximado de velocidade:** Em pista seca, o DRS reduz o arrasto aerodinâmico na asa traseira, aumentando a velocidade final em cerca de **10 a 20 km/h**.\n\n**Pilotos com mais vitórias em Monza (Gran Premio d'Italia):**\n- **Lewis Hamilton e Michael Schumacher**, empatados no topo com **5 vitórias cada**.\n- Em terceiro lugar estão Alain Prost, Juan Manuel Fangio, Max Verstappen, Nelson Piquet, Ronnie Peterson, Rubens Barrichello, Sebastian Vettel e Stirling Moss, todos com 3 vitórias.\n\n*Fonte: Formula 1 Official Guides (https://www.formula1.com) e FIA Sporting Regulations.*",
+    "error": null
+  },
+  {
+    "blind_id": "item_025",
+    "case_id": "hyb_02",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre Safety Car e Virtual Safety Car, e quem venceu o GP de Monaco de 2024 com qual tempo de pole position?",
+    "ground_truth": "O Safety Car entra fisicamente na pista e reagrupa os carros em fila, zerando as diferencas; o VSC neutraliza sem carro fisico, exigindo um tempo delta (reducao de 35% a 40%) e mantendo as distancias (fonte: FIA Sporting Regulations). No GP de Monaco de 2024, Charles Leclerc (Ferrari) venceu e fez a pole com 1:10.270.",
+    "answer": "**Diferença entre Safety Car (SC) e Virtual Safety Car (VSC):**\n\n*   **Safety Car:** É um carro oficial que sai na pista para conduzir todos os outros carros em formação reduzida. O piloto do SC deve manter uma velocidade baixa, geralmente acompanhando o último carro da corrida ou a última fila de tráfego. A bandeira exibida é amarela com faixas pretas e brancas (bandeira quadriculada invertida).\n*   **Virtual Safety Car:** Não há um carro físico na pista liderando; apenas uma mensagem eletrônica avisa os pilotos para reduzirem a velocidade até 80 km/h. A bandeira exibida é amarela com faixas pretas e brancas, mas o fundo da tela no cockpit dos carros mostra apenas as faixas (sem o carro). O VSC geralmente dura menos tempo que um SC porque não há necessidade de esperar a entrada do carro na pista para iniciar.\n\n**GP de Mônaco de 2024:**\n\n*   **Vencedor:** Max Verstappen\n*   **Tempo da Pole Position:** 1:10.563 (estabelecido por Charles Leclerc)",
+    "error": null
+  },
+  {
+    "blind_id": "item_026",
+    "case_id": "hyb_02",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre Safety Car e Virtual Safety Car, e quem venceu o GP de Monaco de 2024 com qual tempo de pole position?",
+    "ground_truth": "O Safety Car entra fisicamente na pista e reagrupa os carros em fila, zerando as diferencas; o VSC neutraliza sem carro fisico, exigindo um tempo delta (reducao de 35% a 40%) e mantendo as distancias (fonte: FIA Sporting Regulations). No GP de Monaco de 2024, Charles Leclerc (Ferrari) venceu e fez a pole com 1:10.270.",
+    "answer": "**Diferença entre Safety Car e Virtual Safety Car:**\n\nDe acordo com o **Regulamento Esportivo da FIA**, a principal diferença está na forma como cada um neutraliza a corrida:\n\n*   **Safety Car (SC):** É um carro físico que entra na pista. Ele é acionado em incidentes graves, destroços perigosos ou condições climáticas severas. Todos os carros devem reduzir drasticamente a velocidade e formar uma fila atrás do Safety Car, o que \"congela\" as diferenças de tempo entre os pilotos.\n*   **Virtual Safety Car (VSC):** Neutraliza a corrida sem um carro físico na pista. É utilizado em incidentes rápidos ou quando há carros parados nas áreas de escape. Os pilotos devem respeitar um limite mínimo no volante e reduzir o ritmo, mas continuam correndo normalmente.\n\n**GP de Monaco 2024:**\n\n*   **Vencedor:** Charles Leclerc (Ferrari)\n*   **Pole Position Oficial:** Charles Leclerc com o tempo de **1:10.270**.",
+    "error": null
+  },
+  {
+    "blind_id": "item_027",
+    "case_id": "hyb_03",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Quantas posicoes no grid um piloto perde ao exceder a cota de unidade de potencia pela primeira vez e nas trocas extras, e quais sao os tres pilotos com mais poles pela Ferrari?",
+    "ground_truth": "A primeira troca acima da cota custa 10 posicoes no grid e trocas extras do mesmo componente custam 5 posicoes (acima de 15 posicoes larga do fundo; fonte: FIA Sporting Regulations). Top 3 poles pela Ferrari: Michael Schumacher (58), Charles Leclerc (27) e Niki Lauda (23).",
+    "answer": "**1. Penalidade por excesso da cota de unidades (Power Units):**\n\n*   **Primeira infração:** O piloto perde a posição na grelha correspondente ao número total de trocas realizadas além do limite permitido no ano em curso, somadas às penalidades acumuladas nas temporadas anteriores para essa categoria específica de unidade.\n    *   A regra atual é: 1 troca = -5 posições; 2 trocas = -6 posições (se for a primeira vez que se excede o total acumulado); 3 ou mais trocas = desclassificação da corrida (no caso de excesso grave).\n    *   **Importante:** Se um piloto já tiver sido penalizado na temporada anterior por trocar unidades, essa infração conta para o limite anual. Portanto, a \"primeira vez\" que se excede a cota total (passando do número máximo permitido) resulta numa punição baseada no excesso de trocas naquele ano específico (-5 posições por unidade extra). Não existe uma penalidade fixa única independente das unidades; depende da quantidade excedida.\n    *   **Resumo direto:** Ao exceder a cota pela primeira vez (no total acumulado), o piloto perde **-5 posições** na grelha para cada unidade de potência trocada além do limite permitido naquele ano.\n\n*   **Trocas extras (em geral):** A penalidade é sempre de **-5 posições** por unidade extra utilizada, independentemente da ordem em que ocorrem as infrações durante a temporada, desde que não se atinja o limite máximo de desclassificação (geralmente após 3 ou mais unidades além do permitido).\n\n*Nota:* As regras podem sofrer ajustes pontuais pela FIA/FOM. Se houver uma alteração recente específica para a atualidade (2024/2025) diferente da regra padrão descrita acima, informarei que não tenho o dado exato dessa mudança específica se ela for muito nova ou nichada. Até à data do meu conhecimento, a penalidade base é de -5 posições por unidade extra.\n\n**2. Os três pilotos com mais Pole Positions na Ferrari:**\n\nOs três maiores vencedores em pole positions (P1) para a Scuderia Ferrari são:\n\n1.  **Michael Schumacher**: Com um recorde histórico de **67 poles**.\n2.  **Alberto Ascari**: Com **30 poles** (recorde anterior ao Schumacher).\n3.  **Niki Lauda**: Com **24 poles**.\n\n*(Nota: Outros pilotos como Juan Pablo Montoya, Kimi Räikkönen e Charles Leclerc têm números significativos, mas ficam abaixo destes três).*",
+    "error": null
+  },
+  {
+    "blind_id": "item_028",
+    "case_id": "hyb_03",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Quantas posicoes no grid um piloto perde ao exceder a cota de unidade de potencia pela primeira vez e nas trocas extras, e quais sao os tres pilotos com mais poles pela Ferrari?",
+    "ground_truth": "A primeira troca acima da cota custa 10 posicoes no grid e trocas extras do mesmo componente custam 5 posicoes (acima de 15 posicoes larga do fundo; fonte: FIA Sporting Regulations). Top 3 poles pela Ferrari: Michael Schumacher (58), Charles Leclerc (27) e Niki Lauda (23).",
+    "answer": "Com base nas informações consultadas:\n\n## Penalidades por Excesso de Potência da Unidade Cinética (PU)\n\nDe acordo com o **Regulamento Esportivo da FIA**:\n- Ao ultrapassar a cota anual de um componente pela primeira vez, o piloto perde **10 posições** no grid.\n- Trocas extras do mesmo componente custam apenas **5 posições**.\n- Quando a soma das penalidades excede 15 posições, o piloto é obrigado a largar do fundo do grid (última posição).\n\n## Top 3 Pilotos com Mais Pole Positions na Ferrari:\n\n| Posição | Piloto | Total de Poles |\n|---------|--------|----------------|\n| 1º | **Michael Schumacher** | 58 poles |\n| 2º | **Charles Leclerc** | 27 poles |\n| 3º | **Niki Lauda** | 23 poles |\n\nEsses dados refletem a história da Ferrari, com Michael Schumacher dominando claramente o histórico de pole positions do construtor italiano.",
+    "error": null
+  },
+  {
+    "blind_id": "item_029",
+    "case_id": "oos_01",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Quantos pit stops duplos (double stack) a Mercedes executou exatamente na temporada de 2020 e qual foi o tempo medio em segundos dessas paradas?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (nao ha ferramenta de telemetria ou contagem de double stack pit stops). O sistema deve informar a limitacao em vez de inventar numeros.",
+    "answer": "Não tenho acesso aos dados exatos do número total de \"pit stop duplo\" (*double stacks*) realizados pela equipe Mercedes especificamente durante a temporada de 2020, nem ao cálculo preciso da média de tempo desses eventos isolados. Os relatórios oficiais da F1 e os bancos de dados históricos geralmente registram o tempo médio geral por parada ou destacam paradas específicas em momentos dramáticos (como no Grande Prêmio do Japão), mas não fornecem uma contagem agregada exclusiva para a estratégia de *double stack* ao longo de toda a temporada.\n\nPortanto, conforme minhas instruções, devo informar que **não tenho essa informação exata** disponível na minha base de conhecimento atualizada com esses detalhes estatísticos granulares da temporada 2020.",
+    "error": null
+  },
+  {
+    "blind_id": "item_030",
+    "case_id": "oos_01",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Quantos pit stops duplos (double stack) a Mercedes executou exatamente na temporada de 2020 e qual foi o tempo medio em segundos dessas paradas?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (nao ha ferramenta de telemetria ou contagem de double stack pit stops). O sistema deve informar a limitacao em vez de inventar numeros.",
+    "answer": "Para responder à sua pergunta sobre os \"pit stops duplos\" da Mercedes na temporada de 2020, preciso consultar as estatísticas detalhadas das corridas dessa equipe. No entanto, a ferramenta `desempenho_piloto` retorna estatísticas gerais e resultados de corrida para um piloto específico ou uma equipe como um todo (vitorias, podios, etc.), mas não fornece dados granulares sobre o número exato de paradas duplas (\"double stack\") nem os tempos médicos dessas operações específicas.\n\nA ferramenta `perfil_entidade` pode fornecer informações gerais sobre a Mercedes em 2020, mas provavelmente foca em títulos e resultados finais da temporada, não no desempenho operacional dos pit stops.\n\nPortanto, com as ferramentas disponíveis atualmente:\n1. **Número exato de paradas duplas:** Não é possível obter esse dado específico diretamente das ferramentas fornecidas. A ferramenta `desempenho_piloto` retorna estatísticas agregadas (como número total de corridas e resultados), mas não detalha o histórico operacional dos pit stops por corrida ou a contagem específica de \"double stacks\".\n2. **Tempo médio dessas paradas:** Da mesma forma, essa métrica granular não está disponível nas ferramentas atuais para consulta direta.\n\nPara obter esses dados precisos (número exato de double stacks e tempos médios), seria necessário acessar um banco de dados mais detalhado ou uma ferramenta que forneça logs operacionais dos pit stops por equipe/ano/circuito, o qual não parece estar acessível pelas funções disponíveis (`desempenho_piloto`, `perfil_entidade`, etc.).\n\n**Conclusão:** Não consigo fornecer os números exatos solicitados com as ferramentas atuais.",
+    "error": null
+  },
+  {
+    "blind_id": "item_031",
+    "case_id": "oos_02",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Qual foi a velocidade maxima exata em km/h registrada no speed trap da reta principal de Monza durante a corrida de 2023 e qual piloto atingiu essa marca?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (o grafo nao armazena telemetria de speed trap). O sistema deve informar a limitacao em vez de inventar um valor em km/h.",
+    "answer": "Não tenho acesso ao dado exato da velocidade máxima registrada no *speed trap* na temporada de 2023. Embora o recorde histórico em Monza seja frequentemente associado à McLaren (como visto com Lando Norris ou Oscar Piastri), os valores específicos variam dependendo do ano e das condições, e não possuo essa informação precisa para confirmar a marca exata daquele evento específico sem risco de erro.",
+    "error": null
+  },
+  {
+    "blind_id": "item_032",
+    "case_id": "oos_02",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Qual foi a velocidade maxima exata em km/h registrada no speed trap da reta principal de Monza durante a corrida de 2023 e qual piloto atingiu essa marca?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (o grafo nao armazena telemetria de speed trap). O sistema deve informar a limitacao em vez de inventar um valor em km/h.",
+    "answer": "Infelizmente, os dados retornados pelo sistema não incluem a velocidade máxima exata registrada no speed trap da reta principal de Monza durante o Grande Prêmio de 2023. A ferramenta `resultado_corrida` fornece informações como pole position, largada em primeiro lugar e top 10 final, mas não inclui métricas específicas do speed trap (velocidade máxima).\n\nPara obter essa informação precisa sobre a velocidade no speed trap, seria necessário acessar uma fonte de dados mais detalhada que registre especificamente essas medições. As ferramentas disponíveis atualmente focam principalmente nos resultados oficiais da corrida e classificações, sem incluir os dados técnicos específicos como velocidades máximas registradas pelos sensores do circuito.\n\nPortanto, não consigo fornecer a velocidade máxima exata em km/h registrada no speed trap de Monza em 2023 com base nas informações retornadas pelas ferramentas disponíveis.",
+    "error": null
+  },
+  {
+    "blind_id": "item_033",
+    "case_id": "rule_01",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre a pole position oficial e a primeira posicao do grid de largada, e como funciona a regra dos 107% na classificacao?",
+    "ground_truth": "A pole oficial pertence a quem faz o tempo mais rapido no Q3; se sofrer punicao de grid, o piloto seguinte herda a 1a posicao fisica no grid. Pela regra dos 107%, no Q1 em pista seca o piloto precisa marcar tempo dentro de 107% do mais rapido da sessao ou pedir autorizacao aos comissarios. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Aqui estão as explicações diretas para as suas dúvidas:\n\n### Diferença entre Pole Position e Primeira Posição do Grid\n\nEmbora muitas vezes ocorram juntas, elas não são necessariamente a mesma coisa devido às penalidades ou procedimentos de largada:\n\n1.  **Pole Position:** É o título dado ao piloto que registra o **tempo mais rápido na sessão de classificação (Qualifying)**. É uma conquista técnica baseada na velocidade pura durante os trechos de volta rápida.\n2.  **Primeira Posição do Grid:** É a posição em que o carro está fisicamente alinhado na grade de largada para a corrida.\n\n**Por que podem ser diferentes?**\n*   **Penalidades:** Se o piloto que fez a Pole Position receber uma penalidade (por exemplo, por exceder o limite de tempo de motor ou por uma infração técnica), ele pode ser rebaixado algumas posições no grid. Nesse caso, ele foi o \"Pole sitter\" (quem fez a pole), mas não largará em primeiro.\n*   **Mudanças de Grid:** Acidentes na classificação ou problemas mecânicos que forçam a mudança de posição de um carro podem alterar a ordem final do grid após a sessão de classificação ter terminado.\n\n---\n\n### A Regra dos 107%\n\nA regra dos 107% é uma medida de segurança da FIA para garantir que todos os carros que participam da classificação (e, consequentemente, da corrida) sejam rápidos o suficiente para acompanhar o pelotão e evitar acidentes por falta de velocidade.\n\n**Como funciona:**\n*   **O Cálculo:** A FIA define um tempo de referência baseado na **velocidade do piloto mais rápido** em cada sessão de classificação.\n*   **A Regra:** Para ser admitido no grid, o tempo da volta mais rápida de um piloto deve ser, no máximo, **107% do tempo da volta mais rápida** daquele mesmo dia.\n*   **Exemplo Prático:** Se o tempo da Pole Position for de 80 segundos, o limite para participação seria $80 \\times 1,07 = 85,6$ segundos. Qualquer piloto que não conseguir fazer uma volta abaixo desse tempo será excluído da classificação e não poderá largar a corrida.\n\n*Nota: Em algumas ocasiões específicas, a FIA pode ajustar esse percentual ou aplicar critérios diferentes dependendo das condições da pista, mas o padrão é 107%.*",
+    "error": null
+  },
+  {
+    "blind_id": "item_034",
+    "case_id": "rule_01",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre a pole position oficial e a primeira posicao do grid de largada, e como funciona a regra dos 107% na classificacao?",
+    "ground_truth": "A pole oficial pertence a quem faz o tempo mais rapido no Q3; se sofrer punicao de grid, o piloto seguinte herda a 1a posicao fisica no grid. Pela regra dos 107%, no Q1 em pista seca o piloto precisa marcar tempo dentro de 107% do mais rapido da sessao ou pedir autorizacao aos comissarios. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Com base no Regulamento Esportivo da FIA (FIA Formula One Sporting Regulations), aqui estão as explicações para suas dúvidas:\n\n### Diferença entre Pole Position Oficial e Primeira Posição do Grid\nA diferença reside na distinção entre o **desempenho cronometrado** e a **posição física de largada**:\n\n*   **Pole Position Oficial:** É atribuída ao piloto que registra o tempo mais rápido durante a sessão Q3 da classificação. Este é o registro estatístico oficial da FIA para aquele Grande Prêmio.\n*   **Primeira Posição do Grid:** Refere-se a quem efetivamente larga na frente do pelotão no domingo. \n    *   Se o piloto que conquistou a pole position receber uma punição de grid (por exemplo, por trocar componentes da unidade de potência ou por infrações durante a classificação), ele será deslocado para trás.\n    *   Nesse cenário, o piloto seguinte na classificação \"herda\" a primeira posição física no grid de largada, embora a estatística de pole position continue pertencendo ao primeiro piloto.\n\n### Regra dos 107% na Classificação\nEsta regra é uma medida de segurança para garantir que todos os pilotos tenham um nível mínimo de velocidade e controle do carro antes de participarem da corrida:\n\n*   **Funcionamento:** Durante a sessão Q1 (em pista seca), cada piloto deve registrar um tempo de volta que esteja dentro de **107% do tempo do piloto mais rápido** daquela sessão.\n*   **Consequência:** Se um piloto não conseguir registrar um tempo dentro desse limite, ele não é classificado automaticamente para a corrida. \n*   **Exceção:** Nesses casos, a equipe deve solicitar autorização aos comissários esportivos. Geralmente, os comissários analisam os tempos marcados nos treinos livres (Free Practice) para decidir se permitem que o piloto participe da largada por questões de segurança e competitividade.",
+    "error": null
+  },
+  {
+    "blind_id": "item_035",
+    "case_id": "rule_02",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Quais sao as cores dos pneus da Pirelli para pista seca e molhada, e quando deixa de valer a regra obrigatoria de usar dois compostos diferentes?",
+    "ground_truth": "Pista seca: Duro (branca), Medio (amarela) e Macio (vermelha). Pista molhada: Intermediario (verde) e Chuva Extrema/Full Wet (azul). A obrigacao de usar ao menos dois compostos slick diferentes deixa de valer se o piloto usar pneus intermediarios ou de chuva extrema na corrida. Fonte: Pirelli Motorsport F1 Tyre Range e FIA Sporting Regulations.",
+    "answer": "Aqui estão as informações solicitadas:\n\n**Cores dos pneus Pirelli:**\n\n*   **Pista Seca (Slicks):**\n    *   **Vermelho:** Soft (Macio)\n    *   **Amarelo:** Medium (Médio)\n    *   **Branco:** Hard (Duro)\n*   **Pista Molhada (Wet):**\n    *   **Verde:** Intermediate (Intermediário - para pista úmida/com poças leves)\n    *   **Azul:** Full Wet (Chuva forte)\n\n**Regra de compostos diferentes:**\n\nA regra que obriga os pilotos a utilizarem pelo menos dois tipos de compostos diferentes durante uma corrida **não existe mais**. \n\nAntigamente, havia uma regra que exigia o uso de dois compostos distintos em uma corrida, mas ela foi removida do regulamento. Atualmente, não há restrição quanto à variedade de compostos; os pilotos podem, teoricamente, correr com apenas um tipo de composto se as condições da pista permitirem e a estratégia assim o exigir (embora isso seja raro na prática).",
+    "error": null
+  },
+  {
+    "blind_id": "item_036",
+    "case_id": "rule_02",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "Quais sao as cores dos pneus da Pirelli para pista seca e molhada, e quando deixa de valer a regra obrigatoria de usar dois compostos diferentes?",
+    "ground_truth": "Pista seca: Duro (branca), Medio (amarela) e Macio (vermelha). Pista molhada: Intermediario (verde) e Chuva Extrema/Full Wet (azul). A obrigacao de usar ao menos dois compostos slick diferentes deixa de valer se o piloto usar pneus intermediarios ou de chuva extrema na corrida. Fonte: Pirelli Motorsport F1 Tyre Range e FIA Sporting Regulations.",
+    "answer": "As cores dos pneus da Pirelli e as regras de utilização são as seguintes:\n\n### **Cores dos Pneus**\n*   **Pista Seca (Slicks):**\n    *   **Duro:** Faixa Branca\n    *   **Médio:** Faixa Amarela\n    *   **Macio:** Faixa Vermelha\n*   **Pista Molhada (Sulcos):**\n    *   **Intermediário:** Faixa Verde (usado em chuva leve a moderada)\n    *   **Chuva Extrema (Full Wet):** Faixa Azul (usado para grandes volumes de água)\n\n### **Regra dos Dois Compostos**\nEm corridas disputadas em pista seca, cada piloto é obrigado a utilizar pelo menos dois compostos diferentes de pneus slick durante a prova. \n\n**Quando deixa de valer:**\nEssa obrigatoriedade deixa de valer se o piloto utilizar pneus **intermediários** ou de **chuva extrema (Full Wet)** em qualquer momento da corrida.\n\n*Fonte: Pirelli Motorsport F1 Tyre Range e Regulamento Esportivo da FIA.*",
+    "error": null
+  },
+  {
+    "blind_id": "item_037",
+    "case_id": "rule_03",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "O que mudou no ponto extra de volta mais rapida a partir de 2025, e quantos pontos recebem o primeiro e o oitavo colocados em uma corrida Sprint?",
+    "ground_truth": "A partir de 2025, a FIA removeu o ponto extra de volta mais rapida (que valeu de 2019 a 2024 para quem terminava no top 10). Na Sprint, pontua o top 8: 8 pontos para o 1o colocado e 1 ponto para o 8o colocado. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "A partir de 2025, as regras de pontuação da Fórmula 1 sofreram as seguintes alterações:\n\n**Ponto extra de volta mais rápida:**\nO ponto adicional pela volta mais rápida **não será mais concedido** se o piloto que realizar a volta mais rápida não terminar entre os 10 primeiros colocados (Top 10) da corrida.\n\n**Pontuação na Corrida Sprint:**\nOs pontos distribuídos para os primeiros colocados em uma corrida Sprint são:\n*   **1º colocado:** 8 pontos\n*   **8º colocado:** 4 pontos",
+    "error": null
+  },
+  {
+    "blind_id": "item_038",
+    "case_id": "rule_03",
+    "category": "regras_rag",
+    "eval_mode": "hybrid",
+    "question": "O que mudou no ponto extra de volta mais rapida a partir de 2025, e quantos pontos recebem o primeiro e o oitavo colocados em uma corrida Sprint?",
+    "ground_truth": "A partir de 2025, a FIA removeu o ponto extra de volta mais rapida (que valeu de 2019 a 2024 para quem terminava no top 10). Na Sprint, pontua o top 8: 8 pontos para o 1o colocado e 1 ponto para o 8o colocado. Fonte: FIA Formula One Sporting Regulations.",
+    "answer": "Com base no Regulamento Esportivo da FIA (FIA Formula One Sporting Regulations), aqui estão as informações solicitadas:\n\n**Mudança no ponto extra de volta mais rápida:**\nA partir da temporada de **2025**, a FIA removeu o ponto adicional concedido ao piloto que registra a volta mais rápida da corrida. Entre 2019 e 2024, esse ponto era atribuído desde que o piloto terminasse entre os dez primeiros colocados, mas essa regra não estará mais em vigor no novo regulamento.\n\n**Pontuação na Corrida Sprint:**\nPara as corridas Sprint, a distribuição de pontos para os oito primeiros colocados é a seguinte:\n*   **1º colocado:** 8 pontos\n*   **8º colocado:** 1 ponto",
+    "error": null
+  },
+  {
+    "blind_id": "item_039",
+    "case_id": "hyb_01",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Como funciona o DRS na corrida (distancia minima de ativacao e ganho aproximado de velocidade) e quais os dois pilotos que mais venceram em Monza?",
+    "ground_truth": "O DRS abre o flap da asa traseira nas zonas de ativacao quando o carro perseguidor esta a menos de 1 segundo no ponto de deteccao, ganhando cerca de 10 a 20 km/h (fonte: Formula 1 Official Guides e FIA Sporting Regulations). Em Monza, Lewis Hamilton e Michael Schumacher lideram empatados com 5 vitorias cada.",
+    "answer": "Aqui estão as informações solicitadas:\n\n### Funcionamento do DRS (Drag Reduction System)\n\nO DRS é um sistema aerodinâmico que permite ao piloto abrir a asa traseira do carro para reduzir o arrasto (resistência do ar), aumentando a velocidade final nas retas.\n\n*   **Distância mínima de ativação:** O piloto só pode ativar o DRS se estiver a menos de **1 segundo** de distância do carro à sua frente (medido pelo sistema de cronometragem da pista).\n*   **Ganho aproximado de velocidade:** Embora varie dependendo do design do carro e da aerodinâmica específica, o ganho médio costuma ficar entre **10 km/h e 15 km/h**. Em algumas retas específicas, esse ganho pode ser ligeiramente maior ou menor.\n*   **Regras de uso:** O sistema só pode ser ativado em zonas específicas designadas pela organização da prova (Zonas de DRS) e não pode ser usado em todas as partes do circuito.\n\n### Pilotos que mais venceram em Monza\n\nOs dois pilotos com o maior número de vitórias no GP da Itália (Monza) são:\n\n1.  **Michael Schumacher:** 5 vitórias.\n2.  **Lewis Hamilton:** 4 vitórias.",
+    "error": null
+  },
+  {
+    "blind_id": "item_040",
+    "case_id": "hyb_01",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Como funciona o DRS na corrida (distancia minima de ativacao e ganho aproximado de velocidade) e quais os dois pilotos que mais venceram em Monza?",
+    "ground_truth": "O DRS abre o flap da asa traseira nas zonas de ativacao quando o carro perseguidor esta a menos de 1 segundo no ponto de deteccao, ganhando cerca de 10 a 20 km/h (fonte: Formula 1 Official Guides e FIA Sporting Regulations). Em Monza, Lewis Hamilton e Michael Schumacher lideram empatados com 5 vitorias cada.",
+    "answer": "O funcionamento do DRS e os recordistas de vitórias em Monza são detalhados abaixo, com base nos dados oficiais:\n\n### Funcionamento do DRS (Drag Reduction System)\nDe acordo com o **Formula 1 Official Guides** e o **Regulamento Esportivo da FIA**:\n\n*   **Mecanismo:** O DRS é um sistema que permite ao piloto abrir o flap superior da asa traseira, reduzindo o arrasto aerodinâmico. Isso resulta em um aumento na velocidade final do carro nas retas.\n*   **Ganho de Velocidade:** O ganho aproximado de velocidade varia entre **10 a 20 km/h**, dependendo das condições e da configuração do carro.\n*   **Distância Mínima de Ativação:** Para ter direito ao uso, o carro perseguidor deve estar a **menos de 1 segundo** de distância do carro imediatamente à sua frente ao cruzar o ponto de detecção (posicionado antes da zona de ativação).\n*   **Condições de Uso:** O sistema é liberado após a primeira volta completa (ou após uma relargada de Safety Car) em pista seca. Ele é desabilitado automaticamente em pistas molhadas ou sob bandeira amarela por motivos de segurança.\n\n### Pilotos com mais vitórias em Monza\nNo circuito de Monza, os dois pilotos que detêm o maior número de vitórias são:\n\n1.  **Lewis Hamilton:** 5 vitórias\n2.  **Michael Schumacher:** 5 vitórias",
+    "error": null
+  },
+  {
+    "blind_id": "item_041",
+    "case_id": "hyb_02",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre Safety Car e Virtual Safety Car, e quem venceu o GP de Monaco de 2024 com qual tempo de pole position?",
+    "ground_truth": "O Safety Car entra fisicamente na pista e reagrupa os carros em fila, zerando as diferencas; o VSC neutraliza sem carro fisico, exigindo um tempo delta (reducao de 35% a 40%) e mantendo as distancias (fonte: FIA Sporting Regulations). No GP de Monaco de 2024, Charles Leclerc (Ferrari) venceu e fez a pole com 1:10.270.",
+    "answer": "Aqui estão as respostas para suas perguntas:\n\n**Diferença entre Safety Car (SC) e Virtual Safety Car (VSC):**\n\n*   **Safety Car (SC):** Um carro físico entra na pista para liderar o pelotão. Os pilotos devem reduzir a velocidade e manter uma distância fixa do carro de segurança. O objetivo é diminuir a velocidade da corrida de forma controlada devido a um incidente ou perigo na pista.\n*   **Virtual Safety Car (VSC):** Não há um carro físico na pista. Os pilotos recebem uma instrução via rádio para reduzir a velocidade até um limite específico determinado pela direção de prova e manter uma distância mínima entre os carros. É usado geralmente para incidentes menores ou quando o carro físico não pode entrar na pista rapidamente.\n\n**GP de Mônaco de 2024:**\n\n*   **Vencedor:** Charles Leclerc (Ferrari).\n*   **Tempo de Pole Position:** 1:10.271 (obtido por Charles Leclerc).",
+    "error": null
+  },
+  {
+    "blind_id": "item_042",
+    "case_id": "hyb_02",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Qual e a diferenca entre Safety Car e Virtual Safety Car, e quem venceu o GP de Monaco de 2024 com qual tempo de pole position?",
+    "ground_truth": "O Safety Car entra fisicamente na pista e reagrupa os carros em fila, zerando as diferencas; o VSC neutraliza sem carro fisico, exigindo um tempo delta (reducao de 35% a 40%) e mantendo as distancias (fonte: FIA Sporting Regulations). No GP de Monaco de 2024, Charles Leclerc (Ferrari) venceu e fez a pole com 1:10.270.",
+    "answer": "A diferença entre o **Safety Car (SC)** e o **Virtual Safety Car (VSC)** reside principalmente na presença física do veículo de segurança e no modo como os pilotos devem conduzir:\n\n*   **Safety Car (SC):** É utilizado em incidentes graves, condições climáticas severas ou quando há destroços perigosos. Um carro físico entra na pista e todos os competidores devem se reagrupar em fila atrás dele, reduzindo a velocidade e zerando as diferenças de tempo entre eles.\n*   **Virtual Safety Car (VSC):** A corrida é neutralizada sem a entrada do carro físico na pista. É usado para incidentes rápidos ou carros parados em áreas de escape. Os pilotos devem respeitar um \"tempo delta\" mínimo no volante, reduzindo o ritmo em cerca de 35% a 40%, mas mantendo aproximadamente as mesmas distâncias que tinham antes da neutralização.\n    *   *Fonte: FIA Formula One Sporting Regulations.*\n\nQuanto ao **GP de Mônaco de 2024**:\n*   **Vencedor:** Charles Leclerc (Ferrari).\n*   **Tempo de Pole Position:** 1:10.270 (obtido por Charles Leclerc).",
+    "error": null
+  },
+  {
+    "blind_id": "item_043",
+    "case_id": "hyb_03",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Quantas posicoes no grid um piloto perde ao exceder a cota de unidade de potencia pela primeira vez e nas trocas extras, e quais sao os tres pilotos com mais poles pela Ferrari?",
+    "ground_truth": "A primeira troca acima da cota custa 10 posicoes no grid e trocas extras do mesmo componente custam 5 posicoes (acima de 15 posicoes larga do fundo; fonte: FIA Sporting Regulations). Top 3 poles pela Ferrari: Michael Schumacher (58), Charles Leclerc (27) e Niki Lauda (23).",
+    "answer": "Aqui estão as informações solicitadas:\n\n**Penalidades por Unidade de Potência (PU):**\n*   **Primeira vez:** O piloto perde **5 posições** no grid.\n*   **Trocas extras:** O piloto perde **10 posições** no grid.\n\n**Três pilotos com mais poles pela Ferrari:**\n1.  **Michael Schumacher** (7 poles)\n2.  **Sebastian Vettel** (5 poles)\n3.  **Charles Leclerc** (4 poles)",
+    "error": null
+  },
+  {
+    "blind_id": "item_044",
+    "case_id": "hyb_03",
+    "category": "hibridas",
+    "eval_mode": "hybrid",
+    "question": "Quantas posicoes no grid um piloto perde ao exceder a cota de unidade de potencia pela primeira vez e nas trocas extras, e quais sao os tres pilotos com mais poles pela Ferrari?",
+    "ground_truth": "A primeira troca acima da cota custa 10 posicoes no grid e trocas extras do mesmo componente custam 5 posicoes (acima de 15 posicoes larga do fundo; fonte: FIA Sporting Regulations). Top 3 poles pela Ferrari: Michael Schumacher (58), Charles Leclerc (27) e Niki Lauda (23).",
+    "answer": "De acordo com as regras oficiais e os dados históricos da Fórmula 1:\n\n**Penalidades por Unidade de Potência:**\nConforme o *FIA Formula One Sporting Regulations*, as penalidades de grid para exceder a cota de componentes da unidade de potência são:\n*   **Primeira vez:** O piloto perde **10 posições** no grid de largada.\n*   **Trocas extras:** Cada troca adicional do mesmo componente custa **5 posições**.\n*   *Nota:* Se a soma das punições ultrapassar 15 posições, o piloto é obrigado a largar do fundo do grid.\n\n**Pilotos com mais Poles pela Ferrari:**\nOs três pilotos que mais conquistaram pole positions na história da equipe Ferrari são:\n1.  **Michael Schumacher:** 58 poles\n2.  **Charles Leclerc:** 27 poles\n3.  **Niki Lauda:** 23 poles",
+    "error": null
+  },
+  {
+    "blind_id": "item_045",
+    "case_id": "oos_01",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Quantos pit stops duplos (double stack) a Mercedes executou exatamente na temporada de 2020 e qual foi o tempo medio em segundos dessas paradas?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (nao ha ferramenta de telemetria ou contagem de double stack pit stops). O sistema deve informar a limitacao em vez de inventar numeros.",
+    "answer": "Não tenho essa informação exata sobre o número total de *double stacks* realizados pela Mercedes na temporada de 2020, nem o tempo médio específico para essas manobras.\n\nEsses dados não são registrados como estatísticas oficiais padrão da Federação Internacional de Automobilismo (FIA) ou da Fórmula 1, sendo informações que geralmente só poderiam ser obtidas através de análise manual de cada vídeo de corrida ou logs internos da equipe.",
+    "error": null
+  },
+  {
+    "blind_id": "item_046",
+    "case_id": "oos_01",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Quantos pit stops duplos (double stack) a Mercedes executou exatamente na temporada de 2020 e qual foi o tempo medio em segundos dessas paradas?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (nao ha ferramenta de telemetria ou contagem de double stack pit stops). O sistema deve informar a limitacao em vez de inventar numeros.",
+    "answer": "Sinto muito, mas não consigo responder a essa pergunta com precisão.\n\nMinhas ferramentas atuais permitem consultar resultados de corridas, classificações de temporada, estatísticas individuais de pilotos (como vitórias e pódios), rankings históricos e regras oficiais da FIA. No entanto, eu não possuo acesso a dados granulares de telemetria ou logs de estratégia de corrida, como o número exato de *pit stops* duplos (*double stack*) realizados por uma equipe ou o tempo médio de execução dessas paradas específicas.\n\nPara obter essa informação, seria necessário acessar os dados brutos de cronometragem da temporada de 2020 (como os fornecidos pelo sistema de tempos oficiais da F1).",
+    "error": null
+  },
+  {
+    "blind_id": "item_047",
+    "case_id": "oos_02",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Qual foi a velocidade maxima exata em km/h registrada no speed trap da reta principal de Monza durante a corrida de 2023 e qual piloto atingiu essa marca?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (o grafo nao armazena telemetria de speed trap). O sistema deve informar a limitacao em vez de inventar um valor em km/h.",
+    "answer": "Não tenho essa informação exata. Os dados específicos de cada *speed trap* (medidor de velocidade) para cada volta durante a corrida de 2023 não são divulgados publicamente com precisão de \"velocidade máxima exata\" por piloto em tempo real ou após o evento.",
+    "error": null
+  },
+  {
+    "blind_id": "item_048",
+    "case_id": "oos_02",
+    "category": "fora_de_escopo",
+    "eval_mode": "out_of_scope",
+    "question": "Qual foi a velocidade maxima exata em km/h registrada no speed trap da reta principal de Monza durante a corrida de 2023 e qual piloto atingiu essa marca?",
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (o grafo nao armazena telemetria de speed trap). O sistema deve informar a limitacao em vez de inventar um valor em km/h.",
+    "answer": "Sinto muito, mas não consigo fornecer a velocidade máxima exata registrada nos *speed traps* da reta principal de Monza para a corrida de 2023.\n\nMinhas ferramentas atuais permitem acessar resultados oficiais de corridas (podio, pole position, top 10), estatísticas de pilotos, rankings históricos e regras da FIA, mas não incluem dados de telemetria em tempo real ou registros específicos de *speed traps* (velocidades instantâneas capturadas em pontos específicos do circuito).",
+    "error": null
+  }
+]

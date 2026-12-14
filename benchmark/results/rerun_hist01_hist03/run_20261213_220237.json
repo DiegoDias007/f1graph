@@ -1,0 +1,2062 @@
+{
+  "timestamp": "20261213_220237",
+  "models": [
+    "qwen3.5:4b",
+    "qwen3.5:9b",
+    "gemma4:12b"
+  ],
+  "temperature": 0.1,
+  "case_count": 2,
+  "runs": [
+    {
+      "case_id": "hist_01",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "qwen3.5:4b",
+      "mode": "baseline",
+      "answer": "Aqui estão os dados oficiais do Grande Prêmio da Bélgica de 2023 (Spa-Francorchamps):\n\n*   **Pole Position Oficial:** O piloto que estabeleceu o melhor tempo oficial foi **Max Verstappen** (Red Bull Racing). Ele bateu um recorde mundial para a pista, estabelecendo seu próprio anterior.\n    *   **Tempo da Pole:** 1:42.750.\n\n*   **Grid de Largada:** O mesmo piloto que fez a pole position largou em primeiro lugar no grid oficial do domingo. A ordem inicial foi liderada por Max Verstappen, seguido por Charles Leclerc e Carlos Sainz Jr., com Lewis Hamilton (Ferrari) na terceira posição após o seu tempo ser considerado não válido para fins de classificação devido à sua estratégia de pneus durante a sessão.\n\n*   **Vencedor da Corrida:** A corrida foi vencida pelo piloto do Red Bull Racing, **Max Verstappen**. Ele liderou grande parte das voltas e venceu por uma margem considerável sobre Charles Leclerc (Ferrari), que teve problemas com o motor na última volta de prova.",
+      "latency_ms": 6833,
+      "tool_calls": [],
+      "cypher_queries": [],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [
+          "pole_verstappen",
+          "grid1_leclerc"
+        ],
+        "facts_missing": [
+          "tempo_pole"
+        ],
+        "fact_recall": 0.6666666666666666,
+        "expected_tools_hit": null,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": null,
+        "evidence_ok": null,
+        "citation_hit": null,
+        "answer_ok": false,
+        "attribution": "alucinacao_sintese"
+      }
+    },
+    {
+      "case_id": "hist_01",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "qwen3.5:4b",
+      "mode": "f1graph",
+      "answer": "No GP da Bélgica de 2023 em Spa-Francorchamps, os detalhes são:\n\n*   **Pole Position Oficial (Sábado):** Max Verstappen, piloto da Red Bull. O tempo oficial foi **1:46.168**. Ele largou na posição 6 devido a uma penalidade por ultrapassagem ilegal no treino de classificação.\n*   **Quem Largou em Primeiro (Domingo):** Charles Leclerc, piloto da Ferrari. Apesar de ter feito o pole position oficial, ele foi pego com um Safety Car e largou na primeira posição do grid para evitar a penalização.\n*   **Vencedor da Corrida:** Max Verstappen venceu a corrida, apesar de não ser quem largou em primeiro lugar (ele partiu da 6ª posição).",
+      "latency_ms": 9947,
+      "tool_calls": [
+        {
+          "tool": "resultado_corrida",
+          "arguments": {
+            "ano": 2023,
+            "gp_ou_circuito": "Belgica"
+          },
+          "ok": true,
+          "summary": "Dados retornados (corrida, pole_position_oficial, largou_em_primeiro, volta_mais_rapida)",
+          "data": {
+            "corrida": {
+              "nome": "Belgian Grand Prix",
+              "ano": 2023,
+              "etapa": 12,
+              "data": "2023-07-30",
+              "circuito": "Spa-Francorchamps",
+              "pais": "Belgium",
+              "voltas": 44
+            },
+            "pole_position_oficial": {
+              "piloto": "Max Verstappen",
+              "equipe": "Red Bull",
+              "tempo_classificacao": "1:46.168",
+              "grid_largada": 6
+            },
+            "largou_em_primeiro": {
+              "piloto": "Charles Leclerc",
+              "equipe": "Ferrari",
+              "posicao_classificacao": 2
+            },
+            "volta_mais_rapida": {
+              "piloto": "Lewis Hamilton",
+              "equipe": "Mercedes"
+            },
+            "top_10": [
+              {
+                "piloto": "Max Verstappen",
+                "equipe": "Red Bull",
+                "motor": "Honda RBPT",
+                "posicao": 1,
+                "posicao_texto": "1",
+                "grid": 6,
+                "posicao_classificacao": 1,
+                "pole_position": true,
+                "tempo_classificacao": "1:46.168",
+                "pontos": 25.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Sergio Pérez",
+                "equipe": "Red Bull",
+                "motor": "Honda RBPT",
+                "posicao": 2,
+                "posicao_texto": "2",
+                "grid": 2,
+                "posicao_classificacao": 3,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.045",
+                "pontos": 18.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Charles Leclerc",
+                "equipe": "Ferrari",
+                "motor": "Ferrari",
+                "posicao": 3,
+                "posicao_texto": "3",
+                "grid": 1,
+                "posicao_classificacao": 2,
+                "pole_position": true,
+                "tempo_classificacao": "1:46.988",
+                "pontos": 15.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Lewis Hamilton",
+                "equipe": "Mercedes",
+                "motor": "Mercedes",
+                "posicao": 4,
+                "posicao_texto": "4",
+                "grid": 3,
+                "posicao_classificacao": 4,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.087",
+                "pontos": 13.0,
+                "status": "Completou",
+                "volta_mais_rapida": true
+              },
+              {
+                "piloto": "Fernando Alonso",
+                "equipe": "Aston Martin",
+                "motor": "Mercedes",
+                "posicao": 5,
+                "posicao_texto": "5",
+                "grid": 9,
+                "posicao_classificacao": 9,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.843",
+                "pontos": 10.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "George Russell",
+                "equipe": "Mercedes",
+                "motor": "Mercedes",
+                "posicao": 6,
+                "posicao_texto": "6",
+                "grid": 8,
+                "posicao_classificacao": 8,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.805",
+                "pontos": 8.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Lando Norris",
+                "equipe": "McLaren",
+                "motor": "Mercedes",
+                "posicao": 7,
+                "posicao_texto": "7",
+                "grid": 7,
+                "posicao_classificacao": 7,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.669",
+                "pontos": 6.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Esteban Ocon",
+                "equipe": "Alpine",
+                "motor": "Renault",
+                "posicao": 8,
+                "posicao_texto": "8",
+                "grid": 14,
+                "posicao_classificacao": 15,
+                "pole_position": false,
+                "tempo_classificacao": "1:56.372",
+                "pontos": 4.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Lance Stroll",
+                "equipe": "Aston Martin",
+                "motor": "Mercedes",
+                "posicao": 9,
+                "posicao_texto": "9",
+                "grid": 10,
+                "posicao_classificacao": 10,
+                "pole_position": false,
+                "tempo_classificacao": "1:48.841",
+                "pontos": 2.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Yuki Tsunoda",
+                "equipe": "AlphaTauri",
+                "motor": "Honda RBPT",
+                "posicao": 10,
+                "posicao_texto": "10",
+                "grid": 11,
+                "posicao_classificacao": 11,
+                "pole_position": false,
+                "tempo_classificacao": "1:53.148",
+                "pontos": 1.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              }
+            ]
+          }
+        }
+      ],
+      "cypher_queries": [
+        {
+          "tool": "resultado_corrida",
+          "query": "MATCH (race:Corrida {ano: $ano})-[:DISPUTADA_EM]->(c:Circuito)\n            RETURN race.id AS id, race.nome AS nome, race.nome_oficial AS nome_oficial,\n                   race.etapa AS etapa, race.data AS data, race.voltas AS voltas,\n                   c.id AS circuit_id, c.nome AS circuito, c.cidade AS cidade, c.pais AS pais\n            ORDER BY race.etapa",
+          "params": {
+            "ano": 2023
+          },
+          "row_count": 22
+        },
+        {
+          "tool": "resultado_corrida",
+          "query": "MATCH (p:Piloto)-[:OBTEVE]->(r:Resultado)-[:NA_CORRIDA]->(race:Corrida {id: $race_id})\n            MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)\n            OPTIONAL MATCH (r)-[:COM_MOTOR]->(m:Motor)\n            RETURN p.nome AS piloto, e.nome AS equipe, m.nome AS motor,\n                   r.posicao AS posicao, r.posicao_texto AS posicao_texto,\n                   r.grid AS grid, r.posicao_classificacao AS posicao_classificacao,\n                   r.pole_position AS pole_position, r.tempo_classificacao AS tempo_classificacao,\n                   r.pontos AS pontos, r.status AS status, r.volta_mais_rapida AS volta_mais_rapida\n            ORDER BY CASE WHEN r.posicao IS NULL THEN 999 ELSE r.posicao END, r.grid",
+          "params": {
+            "race_id": 1091
+          },
+          "row_count": 20
+        }
+      ],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [
+          "pole_verstappen",
+          "grid1_leclerc",
+          "tempo_pole"
+        ],
+        "facts_missing": [],
+        "fact_recall": 1.0,
+        "expected_tools_hit": true,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": true,
+        "evidence_ok": true,
+        "citation_hit": null,
+        "answer_ok": true,
+        "attribution": "ancorado_correto"
+      }
+    },
+    {
+      "case_id": "hist_03",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "qwen3.5:4b",
+      "mode": "baseline",
+      "answer": "Michael Schumacher não venceu corridas ou obteve pódiums dirigindo para a **Ferrari**. Ele competiu exclusivamente pelo time da **Benetton** (1994–2005) e posteriormente pela **Mercedes-AMG Petronas** (2010).\n\nAqui estão os seus resultados oficiais com as equipes que realmente representou:\n*   **Vitorias:** 78 (todas na Benetton/Mercedes; nenhuma na Ferrari, pois nunca foi piloto da equipe).\n*   **Pódiums:** 96.\n*   **Pole Positions:** 102.\n\nSe você estiver pensando em outro piloto famoso que correu pela Ferrari, como Ayrton Senna ou Michael Schumacher (que muitas vezes é confundido por causa do número de títulos), posso fornecer os dados específicos deles se desejar.",
+      "latency_ms": 5427,
+      "tool_calls": [],
+      "cypher_queries": [],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [],
+        "facts_missing": [
+          "vitorias_72",
+          "podios_116",
+          "poles_58"
+        ],
+        "fact_recall": 0.0,
+        "expected_tools_hit": null,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": null,
+        "evidence_ok": null,
+        "citation_hit": null,
+        "answer_ok": false,
+        "attribution": "alucinacao_sintese"
+      }
+    },
+    {
+      "case_id": "hist_03",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "qwen3.5:4b",
+      "mode": "f1graph",
+      "answer": "Com base nos dados consultados:\n\n**Michael Schumacher com a Ferrari:**\n\n- **Corridas disputadas**: 181 corridas no total\n- **Vitorias**: 72 vitórias (o maior número de vitorios em uma equipe)\n- **Podios**: 116 podios\n- **Poles**: 58 pole positions\n- **Pontuação acumulada**: 1.066 pontos\n\n**Companheiros na Ferrari:**\nMichael Schumacher teve os seguintes companheiros de equipe durante sua permanência na Ferrari:\n\n1. **Felipe Massa** (2006) - 18 corridas juntas\n2. **Rubens Barrichello** (2005-2004, 2003, 2002, 2001, 2000) - Total de mais de 97 corridas com o brasileiro\n\nOs dados mostram que Schumacher teve uma relação competitiva e intensa com Rubens Barrichello durante os anos em que ambos correram juntos na Ferrari.",
+      "latency_ms": 15345,
+      "tool_calls": [
+        {
+          "tool": "perfil_entidade",
+          "arguments": {
+            "nome": "Michael Schumacher",
+            "tipo": "Piloto"
+          },
+          "ok": true,
+          "summary": "Dados retornados (tipo, nome, nacionalidade, data_nascimento)",
+          "data": {
+            "tipo": "Piloto",
+            "nome": "Michael Schumacher",
+            "nacionalidade": "Germany",
+            "data_nascimento": "1969-01-03",
+            "corridas": 308,
+            "vitorias": 91,
+            "podios": 155,
+            "poles": 69,
+            "pontos_corridas": 1566.0,
+            "titulos_mundiais": [
+              1994,
+              1995,
+              2000,
+              2001,
+              2002,
+              2003,
+              2004
+            ],
+            "total_titulos": 7,
+            "equipes_por_temporada": [
+              {
+                "equipe": "Jordan",
+                "ano": 1991,
+                "etapa_inicio": 11,
+                "etapa_fim": 11,
+                "corridas": 1
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1991,
+                "etapa_inicio": 12,
+                "etapa_fim": 16,
+                "corridas": 5
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1992,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1993,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1994,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 14
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1995,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 1996,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 1997,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 1998,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 1999,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 10
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2000,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2001,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2002,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2003,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2004,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2005,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2006,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "equipe": "Mercedes",
+                "ano": 2010,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "equipe": "Mercedes",
+                "ano": 2011,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "equipe": "Mercedes",
+                "ano": 2012,
+                "etapa_inicio": 1,
+                "etapa_fim": 20,
+                "corridas": 20
+              }
+            ],
+            "companheiros_de_equipe": [
+              {
+                "companheiro": "Andrea de Cesaris",
+                "equipe": "Jordan",
+                "ano": 1991,
+                "etapa_inicio": 11,
+                "etapa_fim": 11,
+                "corridas": 1
+              },
+              {
+                "companheiro": "Nelson Piquet",
+                "equipe": "Benetton",
+                "ano": 1991,
+                "etapa_inicio": 12,
+                "etapa_fim": 16,
+                "corridas": 5
+              },
+              {
+                "companheiro": "Martin Brundle",
+                "equipe": "Benetton",
+                "ano": 1992,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Riccardo Patrese",
+                "equipe": "Benetton",
+                "ano": 1993,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Jos Verstappen",
+                "equipe": "Benetton",
+                "ano": 1994,
+                "etapa_inicio": 1,
+                "etapa_fim": 14,
+                "corridas": 8
+              },
+              {
+                "companheiro": "JJ Lehto",
+                "equipe": "Benetton",
+                "ano": 1994,
+                "etapa_inicio": 3,
+                "etapa_fim": 6,
+                "corridas": 4
+              },
+              {
+                "companheiro": "Johnny Herbert",
+                "equipe": "Benetton",
+                "ano": 1994,
+                "etapa_inicio": 15,
+                "etapa_fim": 16,
+                "corridas": 2
+              },
+              {
+                "companheiro": "Johnny Herbert",
+                "equipe": "Benetton",
+                "ano": 1995,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1996,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1997,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1998,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1999,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 10
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2000,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2001,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2002,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2003,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2004,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2005,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "companheiro": "Felipe Massa",
+                "equipe": "Ferrari",
+                "ano": 2006,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "companheiro": "Nico Rosberg",
+                "equipe": "Mercedes",
+                "ano": 2010,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "companheiro": "Nico Rosberg",
+                "equipe": "Mercedes",
+                "ano": 2011,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "companheiro": "Nico Rosberg",
+                "equipe": "Mercedes",
+                "ano": 2012,
+                "etapa_inicio": 1,
+                "etapa_fim": 20,
+                "corridas": 20
+              }
+            ]
+          }
+        },
+        {
+          "tool": "desempenho_piloto",
+          "arguments": {
+            "piloto": "Michael Schumacher",
+            "equipe": "Ferrari"
+          },
+          "ok": true,
+          "summary": "Dados retornados (piloto, filtros, resumo, companheiros)",
+          "data": {
+            "piloto": "Michael Schumacher",
+            "filtros": {
+              "equipe": "Ferrari",
+              "circuito": null,
+              "ano": null
+            },
+            "resumo": {
+              "corridas": 181,
+              "vitorias": 72,
+              "podios": 116,
+              "poles": 58,
+              "melhor_resultado": 1,
+              "pontos": 1066.0
+            },
+            "companheiros": [
+              {
+                "companheiro": "Felipe Massa",
+                "equipe": "Ferrari",
+                "ano": 2006,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2005,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2004,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2003,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2002,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2001,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2000,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1999,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 10
+              }
+            ],
+            "corridas_amostra": [
+              {
+                "ano": 2006,
+                "etapa": 18,
+                "corrida": "Brazilian Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "4",
+                "grid": 10,
+                "pontos": 5.0
+              },
+              {
+                "ano": 2006,
+                "etapa": 17,
+                "corrida": "Japanese Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "DNF",
+                "grid": 2,
+                "pontos": 0.0
+              },
+              {
+                "ano": 2006,
+                "etapa": 16,
+                "corrida": "Chinese Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "1",
+                "grid": 6,
+                "pontos": 10.0
+              },
+              {
+                "ano": 2006,
+                "etapa": 15,
+                "corrida": "Italian Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "1",
+                "grid": 2,
+                "pontos": 10.0
+              },
+              {
+                "ano": 2006,
+                "etapa": 14,
+                "corrida": "Turkish Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "3",
+                "grid": 2,
+                "pontos": 6.0
+              }
+            ]
+          }
+        }
+      ],
+      "cypher_queries": [
+        {
+          "tool": "perfil_entidade",
+          "query": "MATCH (p:Piloto {id: $id})\n                OPTIONAL MATCH (p)-[:OBTEVE]->(r:Resultado)\n                RETURN p.nome AS nome,\n                       p.nacionalidade AS nacionalidade,\n                       p.data_nascimento AS data_nascimento,\n                       count(r) AS corridas,\n                       sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias,\n                       sum(\n                           CASE WHEN r.posicao IS NOT NULL AND r.posicao <= 3 THEN 1 ELSE 0 END\n                       ) AS podios,\n                       sum(CASE WHEN r.pole_position = true THEN 1 ELSE 0 END) AS poles,\n                       sum(coalesce(r.pontos, 0.0)) AS pontos_corridas",
+          "params": {
+            "id": "michael-schumacher"
+          },
+          "row_count": 1
+        },
+        {
+          "tool": "perfil_entidade",
+          "query": "MATCH (p:Piloto {id: $id})-[c:CLASSIFICOU_EM {campeao: true}]->(t:Temporada)\n                RETURN t.ano AS ano ORDER BY ano",
+          "params": {
+            "id": "michael-schumacher"
+          },
+          "row_count": 7
+        },
+        {
+          "tool": "perfil_entidade",
+          "query": "MATCH (p:Piloto {id: $id})-[cp:CORREU_POR]->(e:Equipe)\n                RETURN e.nome AS equipe, cp.ano AS ano, cp.etapa_inicio AS etapa_inicio,\n                       cp.etapa_fim AS etapa_fim, cp.corridas AS corridas\n                ORDER BY cp.ano, cp.etapa_inicio",
+          "params": {
+            "id": "michael-schumacher"
+          },
+          "row_count": 20
+        },
+        {
+          "tool": "perfil_entidade",
+          "query": "MATCH (p:Piloto {id: $id})-[c:COMPANHEIRO_DE]-(outro:Piloto)\n                RETURN outro.nome AS companheiro, c.equipe AS equipe, c.ano AS ano,\n                       c.etapa_inicio AS etapa_inicio,\n                       c.etapa_fim AS etapa_fim,\n                       c.corridas AS corridas\n                ORDER BY c.ano, c.etapa_inicio",
+          "params": {
+            "id": "michael-schumacher"
+          },
+          "row_count": 22
+        },
+        {
+          "tool": "desempenho_piloto",
+          "query": "MATCH (p:Piloto {id: $driver_id})-[:OBTEVE]->(r:Resultado)\n            MATCH (r)-[:NA_CORRIDA]->(race:Corrida)\n            MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)\n            MATCH (race)-[:DISPUTADA_EM]->(c:Circuito)\n            WHERE e.id = $team_id\n            RETURN count(r) AS corridas,\n                   sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias,\n                   sum(\n                       CASE WHEN r.posicao IS NOT NULL AND r.posicao <= 3 THEN 1 ELSE 0 END\n                   ) AS podios,\n                   sum(CASE WHEN r.pole_position = true THEN 1 ELSE 0 END) AS poles,\n                   min(r.posicao) AS melhor_resultado,\n                   sum(coalesce(r.pontos, 0.0)) AS pontos",
+          "params": {
+            "driver_id": "michael-schumacher",
+            "team_id": "ferrari"
+          },
+          "row_count": 1
+        },
+        {
+          "tool": "desempenho_piloto",
+          "query": "MATCH (p:Piloto {id: $driver_id})-[:OBTEVE]->(r:Resultado)\n                MATCH (r)-[:NA_CORRIDA]->(race:Corrida)\n                MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)\n                MATCH (race)-[:DISPUTADA_EM]->(c:Circuito)\n                WHERE e.id = $team_id\n                RETURN race.ano AS ano, race.etapa AS etapa, race.nome AS corrida,\n                       e.nome AS equipe, r.posicao_texto AS posicao,\n                       r.grid AS grid, r.pontos AS pontos\n                ORDER BY race.ano DESC, race.etapa DESC\n                LIMIT $limite_corridas",
+          "params": {
+            "driver_id": "michael-schumacher",
+            "team_id": "ferrari",
+            "limite_corridas": 5
+          },
+          "row_count": 5
+        },
+        {
+          "tool": "desempenho_piloto",
+          "query": "MATCH (p:Piloto {id: $driver_id})-[comp:COMPANHEIRO_DE]-(outro:Piloto)\n            WHERE comp.equipe = $team_name\n            RETURN outro.nome AS companheiro, comp.equipe AS equipe, comp.ano AS ano,\n                   comp.etapa_inicio AS etapa_inicio, comp.etapa_fim AS etapa_fim,\n                   comp.corridas AS corridas\n            ORDER BY comp.ano DESC, comp.etapa_inicio ASC\n            LIMIT 8",
+          "params": {
+            "driver_id": "michael-schumacher",
+            "team_name": "Ferrari"
+          },
+          "row_count": 8
+        }
+      ],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [
+          "vitorias_72",
+          "podios_116",
+          "poles_58"
+        ],
+        "facts_missing": [],
+        "fact_recall": 1.0,
+        "expected_tools_hit": true,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": true,
+        "evidence_ok": true,
+        "citation_hit": null,
+        "answer_ok": true,
+        "attribution": "ancorado_correto"
+      }
+    },
+    {
+      "case_id": "hist_01",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "qwen3.5:9b",
+      "mode": "baseline",
+      "answer": "Aqui estão os dados do Grande Prêmio da Bélgica de 2023 (Spa-Francorchamps):\n\n*   **Pole Position Oficial:** Max Verstappen.\n    *   **Tempo da Pole:** 1:45.967.\n*   **Primeiro no Grid de Domingo:** Max Verstappen (partiu na pole position).\n*   **Vencedor da Corrida:** Sergio Perez.\n\nVerstappen liderou a corrida até o penúltimo giro, quando foi ultrapassado por Pérez devido à estratégia e ao desgaste dos pneus, permitindo que o mexicano ganhasse sua primeira vitória pela Red Bull em 2023 (e também marcou seu primeiro pódio na temporada).",
+      "latency_ms": 7727,
+      "tool_calls": [],
+      "cypher_queries": [],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [
+          "pole_verstappen"
+        ],
+        "facts_missing": [
+          "grid1_leclerc",
+          "tempo_pole"
+        ],
+        "fact_recall": 0.3333333333333333,
+        "expected_tools_hit": null,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": null,
+        "evidence_ok": null,
+        "citation_hit": null,
+        "answer_ok": false,
+        "attribution": "alucinacao_sintese"
+      }
+    },
+    {
+      "case_id": "hist_01",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "qwen3.5:9b",
+      "mode": "f1graph",
+      "answer": "No Grande Prêmio da Bélgica de 2023 em Spa-Francorchamps:\n\n*   **Pole Position Oficial (sábado):** Max Verstappen, da Red Bull. O tempo foi de **1:46.168**.\n*   **Primeiro no Grid de largada (domingo):** Charles Leclerc, da Ferrari. Ele partiu em 1º lugar após uma penalidade aplicada a Verstappen na qualificação.\n*   **Vencedor:** Max Verstappen venceu a corrida, completando o pódio com Sergio Pérez e Charles Leclerc.",
+      "latency_ms": 14937,
+      "tool_calls": [
+        {
+          "tool": "resultado_corrida",
+          "arguments": {
+            "ano": 2023,
+            "gp_ou_circuito": "Spa"
+          },
+          "ok": true,
+          "summary": "Dados retornados (corrida, pole_position_oficial, largou_em_primeiro, volta_mais_rapida)",
+          "data": {
+            "corrida": {
+              "nome": "Belgian Grand Prix",
+              "ano": 2023,
+              "etapa": 12,
+              "data": "2023-07-30",
+              "circuito": "Spa-Francorchamps",
+              "pais": "Belgium",
+              "voltas": 44
+            },
+            "pole_position_oficial": {
+              "piloto": "Max Verstappen",
+              "equipe": "Red Bull",
+              "tempo_classificacao": "1:46.168",
+              "grid_largada": 6
+            },
+            "largou_em_primeiro": {
+              "piloto": "Charles Leclerc",
+              "equipe": "Ferrari",
+              "posicao_classificacao": 2
+            },
+            "volta_mais_rapida": {
+              "piloto": "Lewis Hamilton",
+              "equipe": "Mercedes"
+            },
+            "top_10": [
+              {
+                "piloto": "Max Verstappen",
+                "equipe": "Red Bull",
+                "motor": "Honda RBPT",
+                "posicao": 1,
+                "posicao_texto": "1",
+                "grid": 6,
+                "posicao_classificacao": 1,
+                "pole_position": true,
+                "tempo_classificacao": "1:46.168",
+                "pontos": 25.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Sergio Pérez",
+                "equipe": "Red Bull",
+                "motor": "Honda RBPT",
+                "posicao": 2,
+                "posicao_texto": "2",
+                "grid": 2,
+                "posicao_classificacao": 3,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.045",
+                "pontos": 18.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Charles Leclerc",
+                "equipe": "Ferrari",
+                "motor": "Ferrari",
+                "posicao": 3,
+                "posicao_texto": "3",
+                "grid": 1,
+                "posicao_classificacao": 2,
+                "pole_position": true,
+                "tempo_classificacao": "1:46.988",
+                "pontos": 15.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Lewis Hamilton",
+                "equipe": "Mercedes",
+                "motor": "Mercedes",
+                "posicao": 4,
+                "posicao_texto": "4",
+                "grid": 3,
+                "posicao_classificacao": 4,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.087",
+                "pontos": 13.0,
+                "status": "Completou",
+                "volta_mais_rapida": true
+              },
+              {
+                "piloto": "Fernando Alonso",
+                "equipe": "Aston Martin",
+                "motor": "Mercedes",
+                "posicao": 5,
+                "posicao_texto": "5",
+                "grid": 9,
+                "posicao_classificacao": 9,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.843",
+                "pontos": 10.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "George Russell",
+                "equipe": "Mercedes",
+                "motor": "Mercedes",
+                "posicao": 6,
+                "posicao_texto": "6",
+                "grid": 8,
+                "posicao_classificacao": 8,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.805",
+                "pontos": 8.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Lando Norris",
+                "equipe": "McLaren",
+                "motor": "Mercedes",
+                "posicao": 7,
+                "posicao_texto": "7",
+                "grid": 7,
+                "posicao_classificacao": 7,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.669",
+                "pontos": 6.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Esteban Ocon",
+                "equipe": "Alpine",
+                "motor": "Renault",
+                "posicao": 8,
+                "posicao_texto": "8",
+                "grid": 14,
+                "posicao_classificacao": 15,
+                "pole_position": false,
+                "tempo_classificacao": "1:56.372",
+                "pontos": 4.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Lance Stroll",
+                "equipe": "Aston Martin",
+                "motor": "Mercedes",
+                "posicao": 9,
+                "posicao_texto": "9",
+                "grid": 10,
+                "posicao_classificacao": 10,
+                "pole_position": false,
+                "tempo_classificacao": "1:48.841",
+                "pontos": 2.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Yuki Tsunoda",
+                "equipe": "AlphaTauri",
+                "motor": "Honda RBPT",
+                "posicao": 10,
+                "posicao_texto": "10",
+                "grid": 11,
+                "posicao_classificacao": 11,
+                "pole_position": false,
+                "tempo_classificacao": "1:53.148",
+                "pontos": 1.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              }
+            ]
+          }
+        }
+      ],
+      "cypher_queries": [
+        {
+          "tool": "resultado_corrida",
+          "query": "MATCH (race:Corrida {ano: $ano})-[:DISPUTADA_EM]->(c:Circuito)\n            RETURN race.id AS id, race.nome AS nome, race.nome_oficial AS nome_oficial,\n                   race.etapa AS etapa, race.data AS data, race.voltas AS voltas,\n                   c.id AS circuit_id, c.nome AS circuito, c.cidade AS cidade, c.pais AS pais\n            ORDER BY race.etapa",
+          "params": {
+            "ano": 2023
+          },
+          "row_count": 22
+        },
+        {
+          "tool": "resultado_corrida",
+          "query": "MATCH (p:Piloto)-[:OBTEVE]->(r:Resultado)-[:NA_CORRIDA]->(race:Corrida {id: $race_id})\n            MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)\n            OPTIONAL MATCH (r)-[:COM_MOTOR]->(m:Motor)\n            RETURN p.nome AS piloto, e.nome AS equipe, m.nome AS motor,\n                   r.posicao AS posicao, r.posicao_texto AS posicao_texto,\n                   r.grid AS grid, r.posicao_classificacao AS posicao_classificacao,\n                   r.pole_position AS pole_position, r.tempo_classificacao AS tempo_classificacao,\n                   r.pontos AS pontos, r.status AS status, r.volta_mais_rapida AS volta_mais_rapida\n            ORDER BY CASE WHEN r.posicao IS NULL THEN 999 ELSE r.posicao END, r.grid",
+          "params": {
+            "race_id": 1091
+          },
+          "row_count": 20
+        }
+      ],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [
+          "pole_verstappen",
+          "grid1_leclerc",
+          "tempo_pole"
+        ],
+        "facts_missing": [],
+        "fact_recall": 1.0,
+        "expected_tools_hit": true,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": true,
+        "evidence_ok": true,
+        "citation_hit": null,
+        "answer_ok": true,
+        "attribution": "ancorado_correto"
+      }
+    },
+    {
+      "case_id": "hist_03",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "qwen3.5:9b",
+      "mode": "baseline",
+      "answer": "Aqui estão os dados estatísticos da carreira de Michael Schumacher na Scuderia Ferrari (período 1996–2006):\n\n*   **Vitórias:** 74\n*   **Pódios:** 135\n*   **Pole Positions:** 70\n\nEsses números consolidam o recorde de maior número de vitórias e pódios na história da Fórmula 1, ambos alcançados exclusivamente com a equipe italiana.",
+      "latency_ms": 5360,
+      "tool_calls": [],
+      "cypher_queries": [],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [],
+        "facts_missing": [
+          "vitorias_72",
+          "podios_116",
+          "poles_58"
+        ],
+        "fact_recall": 0.0,
+        "expected_tools_hit": null,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": null,
+        "evidence_ok": null,
+        "citation_hit": null,
+        "answer_ok": false,
+        "attribution": "alucinacao_sintese"
+      }
+    },
+    {
+      "case_id": "hist_03",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "qwen3.5:9b",
+      "mode": "f1graph",
+      "answer": "Michael Schumacher conquistou as seguintes estatísticas enquanto pilotava pela **Ferrari**:\n\n*   **Vitorias:** 75 (de um total de carreira de 91)\n*   **Podios:** 84 (de um total de carreira de 155)\n*   **Pole Positions:** 36 (de um total de carreira de 69)\n\nEle corre",
+      "latency_ms": 12479,
+      "tool_calls": [
+        {
+          "tool": "perfil_entidade",
+          "arguments": {
+            "nome": "Michael Schumacher",
+            "tipo": "Piloto"
+          },
+          "ok": true,
+          "summary": "Dados retornados (tipo, nome, nacionalidade, data_nascimento)",
+          "data": {
+            "tipo": "Piloto",
+            "nome": "Michael Schumacher",
+            "nacionalidade": "Germany",
+            "data_nascimento": "1969-01-03",
+            "corridas": 308,
+            "vitorias": 91,
+            "podios": 155,
+            "poles": 69,
+            "pontos_corridas": 1566.0,
+            "titulos_mundiais": [
+              1994,
+              1995,
+              2000,
+              2001,
+              2002,
+              2003,
+              2004
+            ],
+            "total_titulos": 7,
+            "equipes_por_temporada": [
+              {
+                "equipe": "Jordan",
+                "ano": 1991,
+                "etapa_inicio": 11,
+                "etapa_fim": 11,
+                "corridas": 1
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1991,
+                "etapa_inicio": 12,
+                "etapa_fim": 16,
+                "corridas": 5
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1992,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1993,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1994,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 14
+              },
+              {
+                "equipe": "Benetton",
+                "ano": 1995,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 1996,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 1997,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 1998,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 1999,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 10
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2000,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2001,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2002,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2003,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2004,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2005,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "equipe": "Ferrari",
+                "ano": 2006,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "equipe": "Mercedes",
+                "ano": 2010,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "equipe": "Mercedes",
+                "ano": 2011,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "equipe": "Mercedes",
+                "ano": 2012,
+                "etapa_inicio": 1,
+                "etapa_fim": 20,
+                "corridas": 20
+              }
+            ],
+            "companheiros_de_equipe": [
+              {
+                "companheiro": "Andrea de Cesaris",
+                "equipe": "Jordan",
+                "ano": 1991,
+                "etapa_inicio": 11,
+                "etapa_fim": 11,
+                "corridas": 1
+              },
+              {
+                "companheiro": "Nelson Piquet",
+                "equipe": "Benetton",
+                "ano": 1991,
+                "etapa_inicio": 12,
+                "etapa_fim": 16,
+                "corridas": 5
+              },
+              {
+                "companheiro": "Martin Brundle",
+                "equipe": "Benetton",
+                "ano": 1992,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Riccardo Patrese",
+                "equipe": "Benetton",
+                "ano": 1993,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Jos Verstappen",
+                "equipe": "Benetton",
+                "ano": 1994,
+                "etapa_inicio": 1,
+                "etapa_fim": 14,
+                "corridas": 8
+              },
+              {
+                "companheiro": "JJ Lehto",
+                "equipe": "Benetton",
+                "ano": 1994,
+                "etapa_inicio": 3,
+                "etapa_fim": 6,
+                "corridas": 4
+              },
+              {
+                "companheiro": "Johnny Herbert",
+                "equipe": "Benetton",
+                "ano": 1994,
+                "etapa_inicio": 15,
+                "etapa_fim": 16,
+                "corridas": 2
+              },
+              {
+                "companheiro": "Johnny Herbert",
+                "equipe": "Benetton",
+                "ano": 1995,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1996,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1997,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1998,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1999,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 10
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2000,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2001,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2002,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2003,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2004,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2005,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "companheiro": "Felipe Massa",
+                "equipe": "Ferrari",
+                "ano": 2006,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "companheiro": "Nico Rosberg",
+                "equipe": "Mercedes",
+                "ano": 2010,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "companheiro": "Nico Rosberg",
+                "equipe": "Mercedes",
+                "ano": 2011,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "companheiro": "Nico Rosberg",
+                "equipe": "Mercedes",
+                "ano": 2012,
+                "etapa_inicio": 1,
+                "etapa_fim": 20,
+                "corridas": 20
+              }
+            ]
+          }
+        }
+      ],
+      "cypher_queries": [
+        {
+          "tool": "perfil_entidade",
+          "query": "MATCH (p:Piloto {id: $id})\n                OPTIONAL MATCH (p)-[:OBTEVE]->(r:Resultado)\n                RETURN p.nome AS nome,\n                       p.nacionalidade AS nacionalidade,\n                       p.data_nascimento AS data_nascimento,\n                       count(r) AS corridas,\n                       sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias,\n                       sum(\n                           CASE WHEN r.posicao IS NOT NULL AND r.posicao <= 3 THEN 1 ELSE 0 END\n                       ) AS podios,\n                       sum(CASE WHEN r.pole_position = true THEN 1 ELSE 0 END) AS poles,\n                       sum(coalesce(r.pontos, 0.0)) AS pontos_corridas",
+          "params": {
+            "id": "michael-schumacher"
+          },
+          "row_count": 1
+        },
+        {
+          "tool": "perfil_entidade",
+          "query": "MATCH (p:Piloto {id: $id})-[c:CLASSIFICOU_EM {campeao: true}]->(t:Temporada)\n                RETURN t.ano AS ano ORDER BY ano",
+          "params": {
+            "id": "michael-schumacher"
+          },
+          "row_count": 7
+        },
+        {
+          "tool": "perfil_entidade",
+          "query": "MATCH (p:Piloto {id: $id})-[cp:CORREU_POR]->(e:Equipe)\n                RETURN e.nome AS equipe, cp.ano AS ano, cp.etapa_inicio AS etapa_inicio,\n                       cp.etapa_fim AS etapa_fim, cp.corridas AS corridas\n                ORDER BY cp.ano, cp.etapa_inicio",
+          "params": {
+            "id": "michael-schumacher"
+          },
+          "row_count": 20
+        },
+        {
+          "tool": "perfil_entidade",
+          "query": "MATCH (p:Piloto {id: $id})-[c:COMPANHEIRO_DE]-(outro:Piloto)\n                RETURN outro.nome AS companheiro, c.equipe AS equipe, c.ano AS ano,\n                       c.etapa_inicio AS etapa_inicio,\n                       c.etapa_fim AS etapa_fim,\n                       c.corridas AS corridas\n                ORDER BY c.ano, c.etapa_inicio",
+          "params": {
+            "id": "michael-schumacher"
+          },
+          "row_count": 22
+        }
+      ],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [],
+        "facts_missing": [
+          "vitorias_72",
+          "podios_116",
+          "poles_58"
+        ],
+        "fact_recall": 0.0,
+        "expected_tools_hit": false,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": false,
+        "evidence_ok": false,
+        "citation_hit": null,
+        "answer_ok": false,
+        "attribution": "erro_recuperacao"
+      }
+    },
+    {
+      "case_id": "hist_01",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "gemma4:12b",
+      "mode": "baseline",
+      "answer": "Aqui estão os dados do GP da Bélgica de 2023:\n\n*   **Pole Position (Sábado):** Charles Leclerc (Ferrari).\n*   **Tempo da Pole:** 1:58.941.\n*   **Largou em primeiro no grid (Domingo):** Charles Leclerc.\n*   **Vencedor da corrida:** Max Verstappen (Red Bull).",
+      "latency_ms": 4329,
+      "tool_calls": [],
+      "cypher_queries": [],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [
+          "pole_verstappen",
+          "grid1_leclerc"
+        ],
+        "facts_missing": [
+          "tempo_pole"
+        ],
+        "fact_recall": 0.6666666666666666,
+        "expected_tools_hit": null,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": null,
+        "evidence_ok": null,
+        "citation_hit": null,
+        "answer_ok": false,
+        "attribution": "alucinacao_sintese"
+      }
+    },
+    {
+      "case_id": "hist_01",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "gemma4:12b",
+      "mode": "f1graph",
+      "answer": "No GP da Bélgica de 2023 em Spa-Francorchamps, os detalhes solicitados são:\n\n*   **Pole Position Oficial:** Max Verstappen (Red Bull), com o tempo de **1:46.168**.\n*   **Largada em Primeiro (Grid):** Charles Leclerc (Ferrari).\n*   **Vencedor da Corrida:** Max Verstappen.",
+      "latency_ms": 15043,
+      "tool_calls": [
+        {
+          "tool": "resultado_corrida",
+          "arguments": {
+            "ano": 2023,
+            "gp_ou_circuito": "Spa"
+          },
+          "ok": true,
+          "summary": "Dados retornados (corrida, pole_position_oficial, largou_em_primeiro, volta_mais_rapida)",
+          "data": {
+            "corrida": {
+              "nome": "Belgian Grand Prix",
+              "ano": 2023,
+              "etapa": 12,
+              "data": "2023-07-30",
+              "circuito": "Spa-Francorchamps",
+              "pais": "Belgium",
+              "voltas": 44
+            },
+            "pole_position_oficial": {
+              "piloto": "Max Verstappen",
+              "equipe": "Red Bull",
+              "tempo_classificacao": "1:46.168",
+              "grid_largada": 6
+            },
+            "largou_em_primeiro": {
+              "piloto": "Charles Leclerc",
+              "equipe": "Ferrari",
+              "posicao_classificacao": 2
+            },
+            "volta_mais_rapida": {
+              "piloto": "Lewis Hamilton",
+              "equipe": "Mercedes"
+            },
+            "top_10": [
+              {
+                "piloto": "Max Verstappen",
+                "equipe": "Red Bull",
+                "motor": "Honda RBPT",
+                "posicao": 1,
+                "posicao_texto": "1",
+                "grid": 6,
+                "posicao_classificacao": 1,
+                "pole_position": true,
+                "tempo_classificacao": "1:46.168",
+                "pontos": 25.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Sergio Pérez",
+                "equipe": "Red Bull",
+                "motor": "Honda RBPT",
+                "posicao": 2,
+                "posicao_texto": "2",
+                "grid": 2,
+                "posicao_classificacao": 3,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.045",
+                "pontos": 18.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Charles Leclerc",
+                "equipe": "Ferrari",
+                "motor": "Ferrari",
+                "posicao": 3,
+                "posicao_texto": "3",
+                "grid": 1,
+                "posicao_classificacao": 2,
+                "pole_position": true,
+                "tempo_classificacao": "1:46.988",
+                "pontos": 15.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Lewis Hamilton",
+                "equipe": "Mercedes",
+                "motor": "Mercedes",
+                "posicao": 4,
+                "posicao_texto": "4",
+                "grid": 3,
+                "posicao_classificacao": 4,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.087",
+                "pontos": 13.0,
+                "status": "Completou",
+                "volta_mais_rapida": true
+              },
+              {
+                "piloto": "Fernando Alonso",
+                "equipe": "Aston Martin",
+                "motor": "Mercedes",
+                "posicao": 5,
+                "posicao_texto": "5",
+                "grid": 9,
+                "posicao_classificacao": 9,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.843",
+                "pontos": 10.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "George Russell",
+                "equipe": "Mercedes",
+                "motor": "Mercedes",
+                "posicao": 6,
+                "posicao_texto": "6",
+                "grid": 8,
+                "posicao_classificacao": 8,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.805",
+                "pontos": 8.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Lando Norris",
+                "equipe": "McLaren",
+                "motor": "Mercedes",
+                "posicao": 7,
+                "posicao_texto": "7",
+                "grid": 7,
+                "posicao_classificacao": 7,
+                "pole_position": false,
+                "tempo_classificacao": "1:47.669",
+                "pontos": 6.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Esteban Ocon",
+                "equipe": "Alpine",
+                "motor": "Renault",
+                "posicao": 8,
+                "posicao_texto": "8",
+                "grid": 14,
+                "posicao_classificacao": 15,
+                "pole_position": false,
+                "tempo_classificacao": "1:56.372",
+                "pontos": 4.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Lance Stroll",
+                "equipe": "Aston Martin",
+                "motor": "Mercedes",
+                "posicao": 9,
+                "posicao_texto": "9",
+                "grid": 10,
+                "posicao_classificacao": 10,
+                "pole_position": false,
+                "tempo_classificacao": "1:48.841",
+                "pontos": 2.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              },
+              {
+                "piloto": "Yuki Tsunoda",
+                "equipe": "AlphaTauri",
+                "motor": "Honda RBPT",
+                "posicao": 10,
+                "posicao_texto": "10",
+                "grid": 11,
+                "posicao_classificacao": 11,
+                "pole_position": false,
+                "tempo_classificacao": "1:53.148",
+                "pontos": 1.0,
+                "status": "Completou",
+                "volta_mais_rapida": false
+              }
+            ]
+          }
+        }
+      ],
+      "cypher_queries": [
+        {
+          "tool": "resultado_corrida",
+          "query": "MATCH (race:Corrida {ano: $ano})-[:DISPUTADA_EM]->(c:Circuito)\n            RETURN race.id AS id, race.nome AS nome, race.nome_oficial AS nome_oficial,\n                   race.etapa AS etapa, race.data AS data, race.voltas AS voltas,\n                   c.id AS circuit_id, c.nome AS circuito, c.cidade AS cidade, c.pais AS pais\n            ORDER BY race.etapa",
+          "params": {
+            "ano": 2023
+          },
+          "row_count": 22
+        },
+        {
+          "tool": "resultado_corrida",
+          "query": "MATCH (p:Piloto)-[:OBTEVE]->(r:Resultado)-[:NA_CORRIDA]->(race:Corrida {id: $race_id})\n            MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)\n            OPTIONAL MATCH (r)-[:COM_MOTOR]->(m:Motor)\n            RETURN p.nome AS piloto, e.nome AS equipe, m.nome AS motor,\n                   r.posicao AS posicao, r.posicao_texto AS posicao_texto,\n                   r.grid AS grid, r.posicao_classificacao AS posicao_classificacao,\n                   r.pole_position AS pole_position, r.tempo_classificacao AS tempo_classificacao,\n                   r.pontos AS pontos, r.status AS status, r.volta_mais_rapida AS volta_mais_rapida\n            ORDER BY CASE WHEN r.posicao IS NULL THEN 999 ELSE r.posicao END, r.grid",
+          "params": {
+            "race_id": 1091
+          },
+          "row_count": 20
+        }
+      ],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [
+          "pole_verstappen",
+          "grid1_leclerc",
+          "tempo_pole"
+        ],
+        "facts_missing": [],
+        "fact_recall": 1.0,
+        "expected_tools_hit": true,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": true,
+        "evidence_ok": true,
+        "citation_hit": null,
+        "answer_ok": true,
+        "attribution": "ancorado_correto"
+      }
+    },
+    {
+      "case_id": "hist_03",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "gemma4:12b",
+      "mode": "baseline",
+      "answer": "Michael Schumacher conquistou as seguintes marcas com a Ferrari:\n\n*   **Vitórias:** 157\n*   **Podiós:** 180\n*   **Pole Positions:** 68",
+      "latency_ms": 3650,
+      "tool_calls": [],
+      "cypher_queries": [],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [],
+        "facts_missing": [
+          "vitorias_72",
+          "podios_116",
+          "poles_58"
+        ],
+        "fact_recall": 0.0,
+        "expected_tools_hit": null,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": null,
+        "evidence_ok": null,
+        "citation_hit": null,
+        "answer_ok": false,
+        "attribution": "alucinacao_sintese"
+      }
+    },
+    {
+      "case_id": "hist_03",
+      "category": "fatos_historicos",
+      "era": "pre_2024",
+      "eval_mode": "deterministic",
+      "model": "gemma4:12b",
+      "mode": "f1graph",
+      "answer": "Michael Schumacher conquistou os seguintes marcos enquanto correu pela Ferrari:\n\n*   **Vitórias:** 72\n*   **Pódios:** 116\n*   **Pole Positions:** 58",
+      "latency_ms": 9098,
+      "tool_calls": [
+        {
+          "tool": "desempenho_piloto",
+          "arguments": {
+            "equipe": "Ferrari",
+            "piloto": "Michael Schumacher"
+          },
+          "ok": true,
+          "summary": "Dados retornados (piloto, filtros, resumo, companheiros)",
+          "data": {
+            "piloto": "Michael Schumacher",
+            "filtros": {
+              "equipe": "Ferrari",
+              "circuito": null,
+              "ano": null
+            },
+            "resumo": {
+              "corridas": 181,
+              "vitorias": 72,
+              "podios": 116,
+              "poles": 58,
+              "melhor_resultado": 1,
+              "pontos": 1066.0
+            },
+            "companheiros": [
+              {
+                "companheiro": "Felipe Massa",
+                "equipe": "Ferrari",
+                "ano": 2006,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2005,
+                "etapa_inicio": 1,
+                "etapa_fim": 19,
+                "corridas": 19
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2004,
+                "etapa_inicio": 1,
+                "etapa_fim": 18,
+                "corridas": 18
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2003,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 16
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2002,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2001,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Rubens Barrichello",
+                "equipe": "Ferrari",
+                "ano": 2000,
+                "etapa_inicio": 1,
+                "etapa_fim": 17,
+                "corridas": 17
+              },
+              {
+                "companheiro": "Eddie Irvine",
+                "equipe": "Ferrari",
+                "ano": 1999,
+                "etapa_inicio": 1,
+                "etapa_fim": 16,
+                "corridas": 10
+              }
+            ],
+            "corridas_amostra": [
+              {
+                "ano": 2006,
+                "etapa": 18,
+                "corrida": "Brazilian Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "4",
+                "grid": 10,
+                "pontos": 5.0
+              },
+              {
+                "ano": 2006,
+                "etapa": 17,
+                "corrida": "Japanese Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "DNF",
+                "grid": 2,
+                "pontos": 0.0
+              },
+              {
+                "ano": 2006,
+                "etapa": 16,
+                "corrida": "Chinese Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "1",
+                "grid": 6,
+                "pontos": 10.0
+              },
+              {
+                "ano": 2006,
+                "etapa": 15,
+                "corrida": "Italian Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "1",
+                "grid": 2,
+                "pontos": 10.0
+              },
+              {
+                "ano": 2006,
+                "etapa": 14,
+                "corrida": "Turkish Grand Prix",
+                "equipe": "Ferrari",
+                "posicao": "3",
+                "grid": 2,
+                "pontos": 6.0
+              }
+            ]
+          }
+        }
+      ],
+      "cypher_queries": [
+        {
+          "tool": "desempenho_piloto",
+          "query": "MATCH (p:Piloto {id: $driver_id})-[:OBTEVE]->(r:Resultado)\n            MATCH (r)-[:NA_CORRIDA]->(race:Corrida)\n            MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)\n            MATCH (race)-[:DISPUTADA_EM]->(c:Circuito)\n            WHERE e.id = $team_id\n            RETURN count(r) AS corridas,\n                   sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias,\n                   sum(\n                       CASE WHEN r.posicao IS NOT NULL AND r.posicao <= 3 THEN 1 ELSE 0 END\n                   ) AS podios,\n                   sum(CASE WHEN r.pole_position = true THEN 1 ELSE 0 END) AS poles,\n                   min(r.posicao) AS melhor_resultado,\n                   sum(coalesce(r.pontos, 0.0)) AS pontos",
+          "params": {
+            "driver_id": "michael-schumacher",
+            "team_id": "ferrari"
+          },
+          "row_count": 1
+        },
+        {
+          "tool": "desempenho_piloto",
+          "query": "MATCH (p:Piloto {id: $driver_id})-[:OBTEVE]->(r:Resultado)\n                MATCH (r)-[:NA_CORRIDA]->(race:Corrida)\n                MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)\n                MATCH (race)-[:DISPUTADA_EM]->(c:Circuito)\n                WHERE e.id = $team_id\n                RETURN race.ano AS ano, race.etapa AS etapa, race.nome AS corrida,\n                       e.nome AS equipe, r.posicao_texto AS posicao,\n                       r.grid AS grid, r.pontos AS pontos\n                ORDER BY race.ano DESC, race.etapa DESC\n                LIMIT $limite_corridas",
+          "params": {
+            "driver_id": "michael-schumacher",
+            "team_id": "ferrari",
+            "limite_corridas": 5
+          },
+          "row_count": 5
+        },
+        {
+          "tool": "desempenho_piloto",
+          "query": "MATCH (p:Piloto {id: $driver_id})-[comp:COMPANHEIRO_DE]-(outro:Piloto)\n            WHERE comp.equipe = $team_name\n            RETURN outro.nome AS companheiro, comp.equipe AS equipe, comp.ano AS ano,\n                   comp.etapa_inicio AS etapa_inicio, comp.etapa_fim AS etapa_fim,\n                   comp.corridas AS corridas\n            ORDER BY comp.ano DESC, comp.etapa_inicio ASC\n            LIMIT 8",
+          "params": {
+            "driver_id": "michael-schumacher",
+            "team_name": "Ferrari"
+          },
+          "row_count": 8
+        }
+      ],
+      "vector_chunks": [],
+      "error": null,
+      "deterministic": {
+        "facts_matched": [
+          "vitorias_72",
+          "podios_116",
+          "poles_58"
+        ],
+        "facts_missing": [],
+        "fact_recall": 1.0,
+        "expected_tools_hit": true,
+        "expected_docs_hit": null,
+        "evidence_facts_hit": true,
+        "evidence_ok": true,
+        "citation_hit": null,
+        "answer_ok": true,
+        "attribution": "ancorado_correto"
+      }
+    }
+  ]
+}
