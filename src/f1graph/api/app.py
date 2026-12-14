@@ -11,7 +11,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import TypeAdapter
 
 from f1graph.agent.orchestrator import F1Agent
-from f1graph.config import Settings, get_settings
+from f1graph.config import PROJECT_ROOT, Settings, get_settings
 from f1graph.graph.client import MemgraphClient
 from f1graph.graph.explore import Exploration, explore
 from f1graph.graph.queries import GraphQueryService
@@ -214,6 +214,12 @@ def create_app(container: AppContainer | None = None) -> FastAPI:
             media_type="text/event-stream",
             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
+
+    frontend = PROJECT_ROOT / "frontend" / "dist"
+    if frontend.is_dir():
+        from fastapi.staticfiles import StaticFiles
+
+        application.mount("/", StaticFiles(directory=frontend, html=True))
 
     return application
 

@@ -1,0 +1,510 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  --border: #2a2b30;
+  --muted: #9a9ba6;
+  --red: #ff393d;
+  font:
+    14px "Inter Variable",
+    sans-serif;
+  color: #f6f6f8;
+  background: #0d0e11;
+}
+.app {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+button {
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+button:disabled {
+  cursor: default;
+}
+button:not(:disabled):hover,
+a:hover {
+  color: white;
+}
+:focus-visible {
+  outline: 2px solid #89afff;
+  outline-offset: 2px;
+}
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke-width: 1.8;
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  background: #131418;
+}
+nav {
+  width: 248px;
+  padding: 0 16px;
+  border-right: 1px solid var(--border);
+}
+.brand,
+header,
+.new,
+.base,
+.actions,
+.actions button,
+h3,
+.examples strong,
+.history button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  font: bold 24px "Space Grotesk Variable";
+  letter-spacing: -1px;
+  height: 77px;
+  padding: 0 6px;
+  gap: 7px;
+}
+.brand button,
+header button {
+  color: var(--muted);
+  padding: 5px;
+}
+.new {
+  background: #202126;
+  border: 1px solid #34353b;
+  border-radius: 10px;
+  padding: 13px;
+  font-weight: 550;
+}
+.new:hover,
+.actions button:hover {
+  background: #292a30;
+}
+.new svg {
+  color: #ff5456;
+}
+h4 {
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1.35px;
+  color: var(--muted);
+  margin: 32px 10px 13px;
+}
+.history {
+  flex: 1;
+  overflow: auto;
+  color: #c6c6cc;
+  font-size: 13px;
+}
+.history p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 10px;
+  color: #888994;
+}
+.history > div + div {
+  margin-top: 5px;
+}
+.history > div:hover {
+  background: #202126;
+}
+.history > div.chosen {
+  background: #2b2c32;
+  color: white;
+}
+.history > div {
+  display: flex;
+  border-radius: 7px;
+}
+.history button {
+  padding: 11px 10px;
+  min-width: 0;
+}
+.history button:first-child {
+  padding-right: 4px;
+  flex: 1;
+}
+.history svg {
+  width: 15px;
+}
+.base {
+  padding: 20px 6px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #dedee3;
+}
+.base svg {
+  color: var(--muted);
+}
+small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+main[hidden] {
+  display: none;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  height: 68px;
+  padding: 0 30px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #d6d6de;
+}
+header > svg {
+  color: var(--muted);
+}
+.welcome {
+  flex: 1;
+  display: flex;
+  overflow: auto;
+  padding: 18px 26px 7vh;
+}
+.start,
+.dock,
+article {
+  width: min(760px, 100%);
+  margin: auto;
+}
+.car {
+  width: 68%;
+  margin: 0 auto 22px;
+}
+h1 {
+  font: 650 clamp(26px, 3vw, 40px)/1.18 "Space Grotesk Variable";
+  letter-spacing: -0.04em;
+  text-align: center;
+  margin-bottom: 32px;
+}
+h1 em {
+  color: var(--red);
+  font-style: normal;
+}
+form {
+  background: #1b1c21;
+  border: 1px solid #393a42;
+  box-shadow:
+    0 8px 24px #0002,
+    inset 0 1px #ffffff05;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  border-radius: 19px;
+  padding: 14px 15px 14px 22px;
+}
+form:focus-within {
+  border-color: #797981;
+}
+textarea {
+  field-sizing: content;
+  resize: none;
+  flex: 1;
+  min-width: 0;
+  max-height: 160px;
+  font-size: 16px;
+  line-height: 24px;
+  padding: 9px 0;
+  outline: none !important;
+}
+textarea::placeholder {
+  color: #93949e;
+}
+form button {
+  background: var(--red);
+  border-radius: 13px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+form button:not(:disabled):hover {
+  background: #df2026;
+}
+form svg.lucide {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2;
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+.examples button {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #15161a;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  color: #d4d4dc;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.examples strong {
+  width: 100%;
+  font-weight: 550;
+  font-size: 13px;
+  gap: 8px;
+}
+.examples strong svg:last-child {
+  color: #81818b;
+  width: 16px;
+}
+.examples button:hover {
+  background: #1c1d22;
+  border-color: #484952;
+}
+.blue {
+  color: #79adff;
+}
+.purple {
+  color: #b596ff;
+}
+.red,
+[role="alert"] {
+  color: #ff6365;
+}
+.green {
+  color: #3ed59a;
+}
+footer {
+  text-align: center;
+  padding: 14px 12px 20px;
+  font-size: 12px;
+  color: #898a94;
+}
+.feed {
+  flex: 1;
+  overflow: auto;
+  padding: 0 28px;
+}
+article {
+  padding: 26px 0;
+  line-height: 1.75;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.bubble {
+  margin: 0 0 28px auto;
+  width: fit-content;
+  max-width: 85%;
+  background: #23242a;
+  padding: 12px 19px;
+  border-radius: 20px 20px 4px 20px;
+  white-space: pre-wrap;
+}
+h3 {
+  font-weight: 600;
+  margin: 14px 0;
+}
+.markdown > * {
+  margin: 12px 0;
+}
+.markdown :is(h1, h2, h3) {
+  font: 600 18px "Inter Variable";
+  letter-spacing: normal;
+  text-align: left;
+}
+.markdown ul,
+.markdown ol {
+  list-style: revert;
+  padding-left: 24px;
+}
+.markdown table {
+  display: block;
+  overflow: auto;
+}
+.actions {
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.actions button {
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.actions svg {
+  width: 15px;
+}
+.dock {
+  padding: 12px 0 0;
+  width: min(760px, 100% - 40px);
+}
+details {
+  border-top: 1px solid #32333b;
+  margin-top: 10px;
+}
+summary {
+  padding: 12px 0 3px;
+  cursor: pointer;
+}
+pre,
+.scroll {
+  overflow: auto;
+  max-height: 270px;
+  margin: 10px 0;
+  background: #101115;
+  border-radius: 6px;
+}
+pre {
+  padding: 10px;
+  font-size: 12px;
+}
+table {
+  font-size: 13px;
+  white-space: nowrap;
+}
+td,
+th {
+  border: 1px solid var(--border);
+  padding: 6px 9px;
+  text-align: left;
+}
+.scroll tr {
+  cursor: pointer;
+}
+.scroll tr:hover,
+.selected {
+  background: #21324f;
+}
+
+.graph .react-flow {
+  color-scheme: dark;
+}
+a {
+  color: #79adff;
+  text-decoration: underline;
+}
+.backdrop {
+  display: none;
+}
+.shade,
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 4;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(380px, 90vw);
+  background: #222328;
+  padding: 24px;
+  z-index: 5;
+  border-radius: 16px;
+}
+.modal h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.modal p {
+  color: #ccc;
+  margin: 14px 0;
+  line-height: 1.6;
+}
+.modal button {
+  padding: 10px 14px;
+}
+.spin {
+  animation: rotate 1s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 959px) {
+  nav {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 3;
+  }
+  .backdrop {
+    display: block;
+    z-index: 2;
+  }
+}
+@media (max-width: 660px) {
+  header {
+    height: 56px;
+    font-size: 12px;
+    padding: 0 12px;
+    gap: 7px;
+  }
+  .welcome {
+    padding: 18px;
+  }
+  .car {
+    width: 95%;
+    margin-bottom: 14px;
+  }
+  h1 {
+    max-width: 310px;
+    margin: 0 auto 22px;
+    font-size: 28px;
+  }
+  .examples {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .examples button {
+    gap: 6px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  form {
+    padding: 8px 9px 8px 14px;
+  }
+  footer {
+    font-size: 11px;
+    padding: 12px 22px;
+  }
+  .feed {
+    padding: 0 16px;
+  }
+}
+.scroll table {
+  width: 100%;
+}
+.graph .react-flow {
+  --xy-edge-stroke: #818ea8;
+  --xy-edge-label-color: #c5d6fa;
+  --xy-edge-label-background-color: #15161a;
+  --xy-node-background-color: #222d40;
+  --xy-node-border: 1px solid #5074b2;
+}
+.graph .react-flow__node {
+  font-size: 14px;
+  border-radius: 9px;
+}
+.graph .react-flow__edge-text {
+  font-size: 12px;
+}
