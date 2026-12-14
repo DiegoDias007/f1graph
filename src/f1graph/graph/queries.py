@@ -433,6 +433,7 @@ class GraphQueryService:
         equipe: str | None = None,
         circuito: str | None = None,
         ano: int | None = None,
+        limite_corridas: int = 5,
     ) -> ToolResult:
         p_res = self._resolver.resolve(piloto, label="Piloto")
         if p_res.entity is None:
@@ -487,30 +488,36 @@ class GraphQueryService:
         )
         traces.append(t1)
 
-        races_rows, t2 = self._run(
-            "desempenho_piloto",
-            f"""
-            MATCH (p:Piloto {{id: $driver_id}})-[:OBTEVE]->(r:Resultado)
-            MATCH (r)-[:NA_CORRIDA]->(race:Corrida)
-            MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)
-            MATCH (race)-[:DISPUTADA_EM]->(c:Circuito)
-            {where_clause}
-            RETURN race.ano AS ano, race.etapa AS etapa, race.nome AS corrida,
-                   e.nome AS equipe, c.nome AS circuito,
-                   r.posicao AS posicao, r.posicao_texto AS posicao_texto,
-                   r.grid AS grid, r.pole_position AS pole_position, r.pontos AS pontos
-            ORDER BY race.ano DESC, race.etapa DESC
-            LIMIT 25
-            """,
-            params,
-        )
-        traces.append(t2)
+        races_rows: list[dict[str, Any]] = []
+        if limite_corridas > 0:
+            race_params = {**params, "limite_corridas": limite_corridas}
+            races_rows, t2 = self._run(
+                "desempenho_piloto",
+                f"""
+                MATCH (p:Piloto {{id: $driver_id}})-[:OBTEVE]->(r:Resultado)
+                MATCH (r)-[:NA_CORRIDA]->(race:Corrida)
+                MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)
+                MATCH (race)-[:DISPUTADA_EM]->(c:Circuito)
+                {where_clause}
+                RETURN race.ano AS ano, race.etapa AS etapa, race.nome AS corrida,
+                       e.nome AS equipe, r.posicao_texto AS posicao,
+                       r.grid AS grid, r.pontos AS pontos
+                ORDER BY race.ano DESC, race.etapa DESC
+                LIMIT $limite_corridas
+                """,
+                race_params,
+            )
+            traces.append(t2)
 
         tm_params: dict[str, Any] = {"driver_id": p_res.entity.id}
-        tm_where = ""
+        tm_filters: list[str] = []
         if ano is not None:
             tm_params["ano"] = ano
-            tm_where = "WHERE comp.ano = $ano"
+            tm_filters.append("comp.ano = $ano")
+        if team_name is not None:
+            tm_params["team_name"] = team_name
+            tm_filters.append("comp.equipe = $team_name")
+        tm_where = f"WHERE {' AND '.join(tm_filters)}" if tm_filters else ""
 
         tm_rows, t3 = self._run(
             "desempenho_piloto",
@@ -521,7 +528,7 @@ class GraphQueryService:
                    comp.etapa_inicio AS etapa_inicio, comp.etapa_fim AS etapa_fim,
                    comp.corridas AS corridas
             ORDER BY comp.ano DESC, comp.etapa_inicio ASC
-            LIMIT 15
+            LIMIT 8
             """,
             tm_params,
         )

@@ -38,6 +38,15 @@ class DesempenhoPilotoArgs(BaseModel):
     equipe: str | None = Field(default=None, description="Filtrar por equipe.")
     circuito: str | None = Field(default=None, description="Filtrar por circuito.")
     ano: int | None = Field(default=None, ge=1950, le=2030, description="Filtrar por ano.")
+    limite_corridas: int = Field(
+        default=5,
+        ge=0,
+        le=25,
+        description=(
+            "Quantidade de corridas individuais recentes a listar (padrao 5; use ate 25 quando "
+            "a pergunta pedir a lista completa de corridas de uma temporada)."
+        ),
+    )
 
 
 class CompararPilotosArgs(BaseModel):
