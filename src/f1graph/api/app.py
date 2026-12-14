@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import logging
+from collections.abc import Iterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
+from pydantic import TypeAdapter
 
 from f1graph.agent.orchestrator import F1Agent
 from f1graph.config import Settings, get_settings
@@ -173,7 +177,7 @@ def create_app(container: AppContainer | None = None) -> FastAPI:
     def ask(payload: AskRequest) -> AskResponse:
         c = _get_container()
         try:
-            return c.agent.ask(payload.question)
+            return c.agent.ask(payload.question, payload.history)
         except Exception as exc:
             raise HTTPException(
                 status_code=502,
@@ -182,6 +186,25 @@ def create_app(container: AppContainer | None = None) -> FastAPI:
                     f"{c.settings.llm_base_url}: {exc}"
                 ),
             ) from exc
+
+    @application.post("/api/ask/stream")
+    def stream(payload: AskRequest) -> StreamingResponse:
+        def events() -> Iterator[bytes]:
+            encoder = TypeAdapter(dict)
+            try:
+                for event in _get_container().agent.stream(payload.question, payload.history):
+                    if isinstance(event, AskResponse):
+                        event = {"type": "done", "response": event}
+                    yield b"data: " + encoder.dump_json(event) + b"\n\n"
+            except Exception:
+                logging.exception("Falha ao consultar o agente")
+                yield b'data: {"type":"error"}\n\n'
+
+        return StreamingResponse(
+            events(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
 
     return application
 

@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import json
 import time
+from collections.abc import Iterator
 from typing import Any
 
 from openai import OpenAI
 
-from f1graph.models import AskResponse, CypherTrace, ToolCallTrace, VectorChunk
+from f1graph.models import AskResponse, CypherTrace, ToolCallTrace, Turn, VectorChunk
 from f1graph.tools.registry import ToolRegistry
 
 SYSTEM_PROMPT = """Voce e o F1Graph, um assistente especialista em Formula 1 conectado a um
@@ -60,12 +61,24 @@ class F1Agent:
         self._num_ctx = num_ctx
         self._client = llm_client or OpenAI(base_url=base_url, api_key=api_key)
 
-    def ask(self, question: str) -> AskResponse:
+    def ask(self, question: str, history: list[Turn] | None = None) -> AskResponse:
+        for event in self.stream(question, history):
+            if isinstance(event, AskResponse):
+                return event
+        raise RuntimeError("O agente encerrou a consulta sem resposta.")
+
+    def stream(
+        self, question: str, history: list[Turn] | None = None
+    ) -> Iterator[dict[str, Any] | AskResponse]:
         start = time.perf_counter()
         messages: list[dict[str, Any]] = [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": question},
         ]
+        for turn in history or []:
+            messages.append({"role": "user", "content": turn.question})
+            messages.append({"role": "assistant", "content": turn.answer})
+        messages.append({"role": "user", "content": question})
+        yield {"type": "start", "model": self._model}
 
         tools_schema = self._registry.openai_tools()
         tool_traces: list[ToolCallTrace] = []
@@ -122,6 +135,7 @@ class F1Agent:
                 except json.JSONDecodeError:
                     args = {}
 
+                yield {"type": "tool", "tool": tool_name, "arguments": args}
                 result = self._registry.execute(tool_name, args)
                 tool_traces.append(
                     ToolCallTrace(
@@ -134,6 +148,13 @@ class F1Agent:
                 )
                 cypher_traces.extend(result.cypher_traces)
                 vector_chunks.extend(result.vector_chunks)
+
+                yield {
+                    "type": "result",
+                    "call": tool_traces[-1],
+                    "queries": result.cypher_traces,
+                    "chunks": result.vector_chunks,
+                }
 
                 payload = (
                     {"ok": True, "data": result.data}
@@ -159,7 +180,7 @@ class F1Agent:
             answer = (final_resp.choices[0].message.content or "").strip()
 
         latency_ms = int((time.perf_counter() - start) * 1000)
-        return AskResponse(
+        yield AskResponse(
             question=question,
             answer=answer or "Nao foi possivel gerar uma resposta a partir dos dados consultados.",
             tool_calls=tool_traces,

@@ -157,3 +157,44 @@ def test_api_endpoints_and_agent_trace() -> None:
         assert body["tool_calls"][0]["tool"] == "resultado_corrida"
         assert body["tool_calls"][0]["data"]["pole_position_oficial"]["piloto"] == "Charles Leclerc"
         assert len(body["cypher_queries"]) == 1
+
+
+def test_stream_reports_tools_and_response() -> None:
+    app, _ = _build_test_app()
+    with TestClient(app) as client:
+        response = client.post("/api/ask/stream", json={"question": "Quem fez a pole?"})
+        assert response.headers["content-type"].startswith("text/event-stream")
+        events = [json.loads(line.removeprefix("data: ")) for line in response.iter_lines() if line]
+        assert [e["type"] for e in events] == ["start", "tool", "result", "done"]
+        assert events[1]["tool"] == "resultado_corrida"
+        assert events[2]["queries"][0]["params"] == {"ano": 2024}
+        assert "Leclerc" in events[3]["response"]["answer"]
+
+
+def test_history_is_scoped_to_each_request() -> None:
+    class Recorder:
+        def __init__(self) -> None:
+            self.prompts = []
+
+        def create(self, **kwargs: Any) -> Any:
+            self.prompts.append(kwargs["messages"][1:])
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="OK"))])
+
+    app, _ = _build_test_app()
+    recorder = Recorder()
+    with TestClient(app) as client:
+        app.state.container.agent._client.chat.completions = recorder
+        question = {"question": "E em 2023?"}
+        turn = {"question": "Quem venceu em 2024?", "answer": "Leclerc"}
+        assert client.post("/api/ask", json={**question, "history": [turn]}).is_success
+        assert client.post("/api/ask", json=question).is_success
+        assert client.post("/api/ask", json={**question, "history": [turn] * 5}).status_code == 422
+        current = {"role": "user", "content": question["question"]}
+        assert recorder.prompts == [
+            [
+                {"role": "user", "content": turn["question"]},
+                {"role": "assistant", "content": turn["answer"]},
+                current,
+            ],
+            [current],
+        ]

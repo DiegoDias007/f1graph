@@ -37,7 +37,13 @@ class ToolResult(BaseModel):
     vector_chunks: list[VectorChunk] = Field(default_factory=list)
 
 
+class Turn(BaseModel):
+    question: str = Field(min_length=3, max_length=1000)
+    answer: str = Field(min_length=1, max_length=4000)
+
+
 class AskRequest(BaseModel):
+    history: list[Turn] = Field(default_factory=list, max_length=4)
     question: str = Field(..., min_length=3, max_length=1000)
 
 
