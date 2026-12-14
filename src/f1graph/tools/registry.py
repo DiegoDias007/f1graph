@@ -11,10 +11,12 @@ from f1graph.rag.store import VectorStore
 
 
 class PerfilEntidadeArgs(BaseModel):
-    nome: str = Field(..., description="Nome do piloto, equipe, circuito ou motor.")
+    nome: str = Field(..., description="Nome do piloto, equipe, circuito, motor ou grande premio.")
     tipo: EntityLabel | None = Field(
         default=None,
-        description="Tipo opcional da entidade: Piloto, Equipe, Circuito ou Motor.",
+        description=(
+            "Tipo opcional da entidade: Piloto, Equipe, Circuito, Motor ou GrandePremio."
+        ),
     )
 
 
@@ -30,6 +32,13 @@ class ClassificacaoTemporadaArgs(BaseModel):
     tipo: Literal["pilotos", "equipes", "ambos"] = Field(
         default="ambos",
         description="Classificacao desejada: pilotos, equipes ou ambos.",
+    )
+
+
+class GridTemporadaArgs(BaseModel):
+    ano: int = Field(..., ge=1950, le=2030, description="Ano da temporada.")
+    equipe: str | None = Field(
+        default=None, description="Filtrar o grid por uma equipe especifica."
     )
 
 
@@ -103,7 +112,7 @@ class _ToolSpec:
 
 
 class ToolRegistry:
-    """Registry and Pydantic boundary validator for the 7 F1Graph agent tools."""
+    """Registry and Pydantic boundary validator for the 8 F1Graph agent tools."""
 
     def __init__(self, graph: GraphQueryService, rag: VectorStore) -> None:
         self._graph = graph
@@ -135,6 +144,16 @@ class ToolRegistry:
                 ),
                 args_model=ClassificacaoTemporadaArgs,
                 handler=lambda a: self._graph.classificacao_temporada(**a.model_dump()),
+            ),
+            "grid_temporada": _ToolSpec(
+                name="grid_temporada",
+                description=(
+                    "Retorna todos os pilotos e equipes que disputaram uma temporada, "
+                    "incluindo trocas de equipe e intervalos de etapas, com filtro opcional "
+                    "por equipe."
+                ),
+                args_model=GridTemporadaArgs,
+                handler=lambda a: self._graph.grid_temporada(**a.model_dump()),
             ),
             "desempenho_piloto": _ToolSpec(
                 name="desempenho_piloto",

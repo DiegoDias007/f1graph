@@ -13,6 +13,13 @@ def _sample_resolver() -> EntityResolver:
             EntityRecord("Circuito", "monaco", "Monaco", ("Circuit de Monaco", "Monte Carlo")),
             EntityRecord("Circuito", "interlagos", "Interlagos", ("Sao Paulo", "Brazil")),
             EntityRecord("Motor", "honda", "Honda"),
+            EntityRecord("GrandePremio", "brazil", "Brazil", ("Brazilian Grand Prix",)),
+            EntityRecord(
+                "GrandePremio",
+                "70th-anniversary",
+                "70th Anniversary",
+                ("70th Anniversary Grand Prix",),
+            ),
         ]
     )
 
@@ -29,6 +36,10 @@ def test_ptbr_aliases_and_shorthand() -> None:
     assert resolver.resolve("Mônaco", label="Circuito").entity.id == "monaco"
     assert resolver.resolve("São Paulo", label="Circuito").entity.id == "interlagos"
     assert resolver.resolve("RBR", label="Equipe").entity.id == "red-bull"
+    assert resolver.resolve("GP do Brasil", label="GrandePremio").entity.id == "brazil"
+    assert (
+        resolver.resolve("70th Anniversary", label="GrandePremio").entity.id == "70th-anniversary"
+    )
 
 
 def test_fuzzy_typo_and_unknown_suggestions() -> None:

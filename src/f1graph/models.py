@@ -2,7 +2,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-EntityLabel = Literal["Piloto", "Equipe", "Circuito", "Motor"]
+EntityLabel = Literal["Piloto", "Equipe", "Circuito", "Motor", "GrandePremio"]
 
 
 class CypherTrace(BaseModel):

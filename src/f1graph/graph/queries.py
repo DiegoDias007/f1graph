@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from textwrap import dedent
 from typing import Any, Literal
 
 from f1graph.graph.client import MemgraphClient
@@ -9,7 +8,7 @@ from f1graph.models import CypherTrace, EntityLabel, SchemaSummary, ToolResult
 
 
 class GraphQueryService:
-    """Parameterized Cypher queries backing the 6 graph tools."""
+    """Parameterized Cypher queries backing the 7 graph tools."""
 
     def __init__(self, client: MemgraphClient, resolver: EntityResolver) -> None:
         self._client = client
@@ -21,7 +20,7 @@ class GraphQueryService:
         cypher: str,
         params: dict[str, Any] | None = None,
     ) -> tuple[list[dict[str, Any]], CypherTrace]:
-        clean_cypher = "\n".join(line.rstrip() for line in dedent(cypher).strip().splitlines())
+        clean_cypher = "\n".join(line.rstrip() for line in cypher.strip().splitlines())
         rows = self._client.query(clean_cypher, params or {})
         trace = CypherTrace(
             tool=tool,
@@ -73,16 +72,23 @@ class GraphQueryService:
                 "perfil_entidade",
                 """
                 MATCH (p:Piloto {id: $id})
-                OPTIONAL MATCH (p)-[:OBTEVE]->(r:Resultado)
+                OPTIONAL MATCH (p)-[:OBTEVE]->(r:Resultado)-[:NA_CORRIDA]->(race:Corrida)
                 RETURN p.nome AS nome,
                        p.nacionalidade AS nacionalidade,
                        p.data_nascimento AS data_nascimento,
-                       count(r) AS corridas,
-                       sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias,
-                       sum(
-                           CASE WHEN r.posicao IS NOT NULL AND r.posicao <= 3 THEN 1 ELSE 0 END
+                       count(
+                           DISTINCT CASE WHEN r.largou = true THEN race.id ELSE NULL END
+                       ) AS corridas,
+                       count(
+                           DISTINCT CASE WHEN r.posicao = 1 THEN race.id ELSE NULL END
+                       ) AS vitorias,
+                       count(
+                           DISTINCT CASE WHEN r.posicao IS NOT NULL AND r.posicao <= 3
+                                         THEN race.id ELSE NULL END
                        ) AS podios,
-                       sum(CASE WHEN r.pole_position = true THEN 1 ELSE 0 END) AS poles,
+                       count(
+                           DISTINCT CASE WHEN r.pole_position = true THEN race.id ELSE NULL END
+                       ) AS poles,
                        sum(coalesce(r.pontos, 0.0)) AS pontos_corridas
                 """,
                 {"id": ent.id},
@@ -98,22 +104,28 @@ class GraphQueryService:
             teams_rows, t3 = self._run(
                 "perfil_entidade",
                 """
-                MATCH (p:Piloto {id: $id})-[cp:CORREU_POR]->(e:Equipe)
-                RETURN e.nome AS equipe, cp.ano AS ano, cp.etapa_inicio AS etapa_inicio,
-                       cp.etapa_fim AS etapa_fim, cp.corridas AS corridas
-                ORDER BY cp.ano, cp.etapa_inicio
+                MATCH (p:Piloto {id: $id})-[:TEVE_PASSAGEM]->(pa:Passagem)
+                MATCH (pa)-[:PELA_EQUIPE]->(e:Equipe)
+                MATCH (pa)-[:NA_TEMPORADA]->(t:Temporada)
+                RETURN e.nome AS equipe, t.ano AS ano, pa.etapa_inicio AS etapa_inicio,
+                       pa.etapa_fim AS etapa_fim, pa.corridas AS corridas
+                ORDER BY t.ano, pa.etapa_inicio
                 """,
                 {"id": ent.id},
             )
             teammates_rows, t4 = self._run(
                 "perfil_entidade",
                 """
-                MATCH (p:Piloto {id: $id})-[c:COMPANHEIRO_DE]-(outro:Piloto)
-                RETURN outro.nome AS companheiro, c.equipe AS equipe, c.ano AS ano,
+                MATCH (p:Piloto {id: $id})-[:TEVE_PASSAGEM]->(pa:Passagem)
+                MATCH (pa)-[c:COMPANHEIRO_DE]-(pa2:Passagem)
+                MATCH (outro:Piloto)-[:TEVE_PASSAGEM]->(pa2)
+                MATCH (pa)-[:PELA_EQUIPE]->(e:Equipe)
+                MATCH (pa)-[:NA_TEMPORADA]->(t:Temporada)
+                RETURN outro.nome AS companheiro, e.nome AS equipe, t.ano AS ano,
                        c.etapa_inicio AS etapa_inicio,
                        c.etapa_fim AS etapa_fim,
                        c.corridas AS corridas
-                ORDER BY c.ano, c.etapa_inicio
+                ORDER BY t.ano, c.etapa_inicio
                 """,
                 {"id": ent.id},
             )
@@ -134,15 +146,22 @@ class GraphQueryService:
                 """
                 MATCH (e:Equipe {id: $id})
                 OPTIONAL MATCH (r:Resultado)-[:PELA_EQUIPE]->(e)
+                OPTIONAL MATCH (r)-[:NA_CORRIDA]->(race:Corrida)
                 RETURN e.nome AS nome,
                        e.nome_completo AS nome_completo,
                        e.nacionalidade AS nacionalidade,
-                       count(r) AS participacoes,
-                       sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias,
+                       count(
+                           DISTINCT CASE WHEN r.largou = true THEN r.id ELSE NULL END
+                       ) AS participacoes,
+                       count(
+                           DISTINCT CASE WHEN r.posicao = 1 THEN race.id ELSE NULL END
+                       ) AS vitorias,
                        sum(
                            CASE WHEN r.posicao IS NOT NULL AND r.posicao <= 3 THEN 1 ELSE 0 END
                        ) AS podios,
-                       sum(CASE WHEN r.pole_position = true THEN 1 ELSE 0 END) AS poles
+                       count(
+                           DISTINCT CASE WHEN r.pole_position = true THEN race.id ELSE NULL END
+                       ) AS poles
                 """,
                 {"id": ent.id},
             )
@@ -158,9 +177,13 @@ class GraphQueryService:
                 "perfil_entidade",
                 """
                 MATCH (p:Piloto)-[:OBTEVE]->(r:Resultado)-[:PELA_EQUIPE]->(e:Equipe {id: $id})
+                MATCH (r)-[:NA_CORRIDA]->(race:Corrida)
+                WHERE r.largou = true
                 RETURN p.nome AS piloto,
-                       count(r) AS corridas,
-                       sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias
+                       count(DISTINCT race.id) AS corridas,
+                       count(
+                           DISTINCT CASE WHEN r.posicao = 1 THEN race.id ELSE NULL END
+                       ) AS vitorias
                 ORDER BY vitorias DESC, corridas DESC
                 LIMIT 10
                 """,
@@ -171,13 +194,32 @@ class GraphQueryService:
                 """
                 MATCH (r:Resultado)-[:PELA_EQUIPE]->(e:Equipe {id: $id})
                 MATCH (r)-[:COM_MOTOR]->(m:Motor)
+                WHERE r.largou = true
                 RETURN m.nome AS motor, count(r) AS participacoes
                 ORDER BY participacoes DESC
                 LIMIT 8
                 """,
                 {"id": ent.id},
             )
-            traces.extend([t1, t2, t3, t4])
+            pred_rows, t5 = self._run(
+                "perfil_entidade",
+                """
+                MATCH (e:Equipe {id: $id})-[rel:SUCEDEU*1..10]->(ant:Equipe)
+                RETURN ant.nome AS equipe, size(rel) AS passos
+                ORDER BY passos ASC
+                """,
+                {"id": ent.id},
+            )
+            succ_rows, t6 = self._run(
+                "perfil_entidade",
+                """
+                MATCH (suc:Equipe)-[rel:SUCEDEU*1..10]->(e:Equipe {id: $id})
+                RETURN suc.nome AS equipe, size(rel) AS passos
+                ORDER BY passos ASC
+                """,
+                {"id": ent.id},
+            )
+            traces.extend([t1, t2, t3, t4, t5, t6])
             data = {
                 "tipo": "Equipe",
                 **(stats_rows[0] if stats_rows else {}),
@@ -185,6 +227,10 @@ class GraphQueryService:
                 "total_titulos": len(titles_rows),
                 "principais_pilotos": drivers_rows,
                 "motores_utilizados": motors_rows,
+                "linhagem": {
+                    "antecessoras": [r["equipe"] for r in pred_rows],
+                    "sucessoras": [r["equipe"] for r in succ_rows],
+                },
             }
             return ToolResult(ok=True, data=data, cypher_traces=traces)
 
@@ -207,7 +253,7 @@ class GraphQueryService:
                 """
                 MATCH (p:Piloto)-[:OBTEVE]->(r:Resultado {posicao: 1})-[:NA_CORRIDA]->(race:Corrida)
                 MATCH (race)-[:DISPUTADA_EM]->(c:Circuito {id: $id})
-                RETURN p.nome AS piloto, count(r) AS vitorias
+                RETURN p.nome AS piloto, count(DISTINCT race.id) AS vitorias
                 ORDER BY vitorias DESC, piloto ASC
                 LIMIT 8
                 """,
@@ -221,16 +267,57 @@ class GraphQueryService:
             }
             return ToolResult(ok=True, data=data, cypher_traces=traces)
 
+        if ent.label == "GrandePremio":
+            info_rows, t1 = self._run(
+                "perfil_entidade",
+                """
+                MATCH (gp:GrandePremio {id: $id})
+                OPTIONAL MATCH (race:Corrida)-[:EDICAO_DE]->(gp)
+                OPTIONAL MATCH (race)-[:DISPUTADA_EM]->(c:Circuito)
+                RETURN gp.nome AS nome, gp.nome_completo AS nome_completo, gp.pais AS pais,
+                       count(DISTINCT race.id) AS total_edicoes,
+                       min(race.ano) AS primeiro_ano,
+                       max(race.ano) AS ultimo_ano,
+                       collect(DISTINCT c.nome) AS circuitos
+                """,
+                {"id": ent.id},
+            )
+            winners_rows, t2 = self._run(
+                "perfil_entidade",
+                """
+                MATCH (p:Piloto)-[:OBTEVE]->(r:Resultado {posicao: 1})-[:NA_CORRIDA]->(race:Corrida)
+                MATCH (race)-[:EDICAO_DE]->(gp:GrandePremio {id: $id})
+                RETURN p.nome AS piloto, count(DISTINCT race.id) AS vitorias
+                ORDER BY vitorias DESC, piloto ASC
+                LIMIT 8
+                """,
+                {"id": ent.id},
+            )
+            traces.extend([t1, t2])
+            data = {
+                "tipo": "GrandePremio",
+                **(info_rows[0] if info_rows else {}),
+                "maiores_vencedores": winners_rows,
+            }
+            return ToolResult(ok=True, data=data, cypher_traces=traces)
+
         # Motor
         info_rows, t1 = self._run(
             "perfil_entidade",
             """
             MATCH (m:Motor {id: $id})
             OPTIONAL MATCH (r:Resultado)-[:COM_MOTOR]->(m)
+            OPTIONAL MATCH (r)-[:NA_CORRIDA]->(race:Corrida)
             RETURN m.nome AS nome, m.nacionalidade AS nacionalidade,
-                   count(r) AS participacoes,
-                   sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias,
-                   sum(CASE WHEN r.pole_position = true THEN 1 ELSE 0 END) AS poles
+                   count(
+                       DISTINCT CASE WHEN r.largou = true THEN r.id ELSE NULL END
+                   ) AS participacoes,
+                   count(
+                       DISTINCT CASE WHEN r.posicao = 1 THEN race.id ELSE NULL END
+                   ) AS vitorias,
+                   count(
+                       DISTINCT CASE WHEN r.pole_position = true THEN race.id ELSE NULL END
+                   ) AS poles
             """,
             {"id": ent.id},
         )
@@ -239,8 +326,10 @@ class GraphQueryService:
             """
             MATCH (r:Resultado)-[:COM_MOTOR]->(m:Motor {id: $id})
             MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)
+            MATCH (r)-[:NA_CORRIDA]->(race:Corrida)
+            WHERE r.largou = true
             RETURN e.nome AS equipe,
-                   sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias,
+                   count(DISTINCT CASE WHEN r.posicao = 1 THEN race.id ELSE NULL END) AS vitorias,
                    count(r) AS participacoes
             ORDER BY vitorias DESC, participacoes DESC
             LIMIT 8
@@ -261,9 +350,12 @@ class GraphQueryService:
         races_rows, t1 = self._run(
             "resultado_corrida",
             """
-            MATCH (race:Corrida {ano: $ano})-[:DISPUTADA_EM]->(c:Circuito)
+            MATCH (race:Corrida)-[:PERTENCE_A]->(t:Temporada {ano: $ano})
+            MATCH (race)-[:DISPUTADA_EM]->(c:Circuito)
+            MATCH (race)-[:EDICAO_DE]->(gp:GrandePremio)
             RETURN race.id AS id, race.nome AS nome, race.nome_oficial AS nome_oficial,
                    race.etapa AS etapa, race.data AS data, race.voltas AS voltas,
+                   gp.id AS gp_id, gp.nome AS gp_nome,
                    c.id AS circuit_id, c.nome AS circuito, c.cidade AS cidade, c.pais AS pais
             ORDER BY race.etapa
             """,
@@ -278,21 +370,39 @@ class GraphQueryService:
                 cypher_traces=traces,
             )
 
+        gp_match = self._resolver.resolve(gp_ou_circuito, label="GrandePremio", min_score=80.0)
         circuit_match = self._resolver.resolve(gp_ou_circuito, label="Circuito", min_score=80.0)
         norm_query = normalize_text(gp_ou_circuito)
         selected: dict[str, Any] | None = None
 
-        if circuit_match.entity is not None:
+        if gp_match.entity is not None:
             for row in races_rows:
-                if row["circuit_id"] == circuit_match.entity.id:
+                if row["gp_id"] == gp_match.entity.id:
                     selected = row
                     break
+
+        if selected is None and circuit_match.entity is not None:
+            circuit_candidates = [
+                row for row in races_rows if row["circuit_id"] == circuit_match.entity.id
+            ]
+            if len(circuit_candidates) == 1:
+                selected = circuit_candidates[0]
+            elif len(circuit_candidates) > 1:
+                for row in circuit_candidates:
+                    haystack = normalize_text(
+                        f"{row['nome']} {row['nome_oficial']} {row['gp_nome']}"
+                    )
+                    if norm_query in haystack:
+                        selected = row
+                        break
+                if selected is None:
+                    selected = circuit_candidates[0]
 
         if selected is None:
             for row in races_rows:
                 haystack = normalize_text(
-                    f"{row['nome']} {row['nome_oficial']} {row['circuito']} "
-                    f"{row['cidade'] or ''} {row['pais'] or ''}"
+                    f"{row['nome']} {row['nome_oficial']} {row['gp_nome']} "
+                    f"{row['circuito']} {row['cidade'] or ''} {row['pais'] or ''}"
                 )
                 if norm_query in haystack:
                     selected = row
@@ -319,23 +429,40 @@ class GraphQueryService:
                    r.posicao AS posicao, r.posicao_texto AS posicao_texto,
                    r.grid AS grid, r.posicao_classificacao AS posicao_classificacao,
                    r.pole_position AS pole_position, r.tempo_classificacao AS tempo_classificacao,
-                   r.pontos AS pontos, r.status AS status, r.volta_mais_rapida AS volta_mais_rapida
+                   r.pontos AS pontos, r.status AS status,
+                   r.categoria_status AS categoria_status,
+                   r.motivo_abandono AS motivo_abandono,
+                   r.volta_mais_rapida AS volta_mais_rapida
             ORDER BY CASE WHEN r.posicao IS NULL THEN 999 ELSE r.posicao END, r.grid
             """,
             {"race_id": selected["id"]},
         )
         traces.append(t2)
 
-        pole_official = next(
-            (r for r in res_rows if r.get("pole_position") or r.get("posicao_classificacao") == 1),
-            None,
+        sprint_rows, t3 = self._run(
+            "resultado_corrida",
+            """
+            MATCH (p:Piloto)-[:OBTEVE_SPRINT]->(s:ResultadoSprint)
+            MATCH (s)-[:NA_CORRIDA]->(race:Corrida {id: $race_id})
+            MATCH (s)-[:PELA_EQUIPE]->(e:Equipe)
+            RETURN p.nome AS piloto, e.nome AS equipe,
+                   s.posicao AS posicao, s.pontos AS pontos, s.status AS status
+            ORDER BY CASE WHEN s.posicao IS NULL THEN 999 ELSE s.posicao END
+            LIMIT 8
+            """,
+            {"race_id": selected["id"]},
         )
+        if sprint_rows:
+            traces.append(t3)
+
+        pole_official = next((r for r in res_rows if r.get("pole_position")), None)
         started_p1 = next((r for r in res_rows if r.get("grid") == 1), None)
         fastest = next((r for r in res_rows if r.get("volta_mais_rapida")), None)
 
-        data = {
+        data: dict[str, Any] = {
             "corrida": {
                 "nome": selected["nome"],
+                "grande_premio": selected["gp_nome"],
                 "ano": ano,
                 "etapa": selected["etapa"],
                 "data": selected["data"],
@@ -367,6 +494,8 @@ class GraphQueryService:
             ),
             "top_10": res_rows[:10],
         }
+        if sprint_rows:
+            data["sprint"] = sprint_rows
         return ToolResult(ok=True, data=data, cypher_traces=traces)
 
     # 3. classificacao_temporada
@@ -378,7 +507,10 @@ class GraphQueryService:
         traces: list[CypherTrace] = []
         count_rows, t0 = self._run(
             "classificacao_temporada",
-            "MATCH (race:Corrida {ano: $ano}) RETURN count(race) AS total_corridas",
+            """
+            MATCH (race:Corrida)-[:PERTENCE_A]->(t:Temporada {ano: $ano})
+            RETURN count(race) AS total_corridas
+            """,
             {"ano": ano},
         )
         traces.append(t0)
@@ -416,6 +548,7 @@ class GraphQueryService:
                 MATCH (e:Equipe)-[c:CLASSIFICOU_EM]->(t:Temporada {ano: $ano})
                 RETURN c.posicao AS posicao,
                        e.nome AS equipe,
+                       c.motor_id AS motor_id,
                        c.pontos AS pontos,
                        c.campeao AS campeao
                 ORDER BY CASE WHEN c.posicao IS NULL THEN 999 ELSE c.posicao END
@@ -428,7 +561,55 @@ class GraphQueryService:
 
         return ToolResult(ok=True, data=data, cypher_traces=traces)
 
-    # 4. desempenho_piloto
+    # 4. grid_temporada
+    def grid_temporada(self, ano: int, equipe: str | None = None) -> ToolResult:
+        params: dict[str, Any] = {"ano": ano}
+        team_name: str | None = None
+        team_filter = ""
+
+        if equipe:
+            e_res = self._resolver.resolve(equipe, label="Equipe")
+            if e_res.entity is None:
+                return self._not_found(equipe, "Equipe", e_res.suggestions)
+            params["team_id"] = e_res.entity.id
+            team_name = e_res.entity.nome
+            team_filter = "WHERE e.id = $team_id"
+
+        rows, trace = self._run(
+            "grid_temporada",
+            f"""
+            MATCH (t:Temporada {{ano: $ano}})<-[:NA_TEMPORADA]-(pa:Passagem)
+            MATCH (p:Piloto)-[:TEVE_PASSAGEM]->(pa)
+            MATCH (pa)-[:PELA_EQUIPE]->(e:Equipe)
+            {team_filter}
+            RETURN p.nome AS piloto, e.nome AS equipe,
+                   pa.etapa_inicio AS etapa_inicio,
+                   pa.etapa_fim AS etapa_fim,
+                   pa.corridas AS corridas
+            ORDER BY e.nome ASC, pa.etapa_inicio ASC, p.nome ASC
+            """,
+            params,
+        )
+        if not rows:
+            alvo = f" pela equipe {team_name}" if team_name else ""
+            return ToolResult(
+                ok=False,
+                error=f"Nenhuma passagem encontrada na temporada {ano}{alvo}.",
+                cypher_traces=[trace],
+            )
+
+        pilotos_unicos = sorted({str(r["piloto"]) for r in rows})
+        equipes_unicas = sorted({str(r["equipe"]) for r in rows})
+        data = {
+            "ano": ano,
+            "filtro_equipe": team_name,
+            "total_pilotos": len(pilotos_unicos),
+            "total_equipes": len(equipes_unicas),
+            "passagens": rows,
+        }
+        return ToolResult(ok=True, data=data, cypher_traces=[trace])
+
+    # 5. desempenho_piloto
     def desempenho_piloto(
         self,
         piloto: str,
@@ -445,11 +626,13 @@ class GraphQueryService:
         filters: list[str] = []
 
         team_name: str | None = None
+        team_id: str | None = None
         if equipe:
             e_res = self._resolver.resolve(equipe, label="Equipe")
             if e_res.entity is None:
                 return self._not_found(equipe, "Equipe", e_res.suggestions)
-            params["team_id"] = e_res.entity.id
+            team_id = e_res.entity.id
+            params["team_id"] = team_id
             team_name = e_res.entity.nome
             filters.append("e.id = $team_id")
 
@@ -477,12 +660,15 @@ class GraphQueryService:
             MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)
             MATCH (race)-[:DISPUTADA_EM]->(c:Circuito)
             {where_clause}
-            RETURN count(r) AS corridas,
-                   sum(CASE WHEN r.posicao = 1 THEN 1 ELSE 0 END) AS vitorias,
-                   sum(
-                       CASE WHEN r.posicao IS NOT NULL AND r.posicao <= 3 THEN 1 ELSE 0 END
+            RETURN count(DISTINCT CASE WHEN r.largou = true THEN race.id ELSE NULL END) AS corridas,
+                   count(DISTINCT CASE WHEN r.posicao = 1 THEN race.id ELSE NULL END) AS vitorias,
+                   count(
+                       DISTINCT CASE WHEN r.posicao IS NOT NULL AND r.posicao <= 3
+                                     THEN race.id ELSE NULL END
                    ) AS podios,
-                   sum(CASE WHEN r.pole_position = true THEN 1 ELSE 0 END) AS poles,
+                   count(
+                       DISTINCT CASE WHEN r.pole_position = true THEN race.id ELSE NULL END
+                   ) AS poles,
                    min(r.posicao) AS melhor_resultado,
                    sum(coalesce(r.pontos, 0.0)) AS pontos
             """,
@@ -503,7 +689,7 @@ class GraphQueryService:
                 {where_clause}
                 RETURN race.ano AS ano, race.etapa AS etapa, race.nome AS corrida,
                        e.nome AS equipe, r.posicao_texto AS posicao,
-                       r.grid AS grid, r.pontos AS pontos
+                       r.grid AS grid, r.pontos AS pontos, r.status AS status
                 ORDER BY race.ano DESC, race.etapa DESC
                 LIMIT $limite_corridas
                 """,
@@ -515,21 +701,25 @@ class GraphQueryService:
         tm_filters: list[str] = []
         if ano is not None:
             tm_params["ano"] = ano
-            tm_filters.append("comp.ano = $ano")
-        if team_name is not None:
-            tm_params["team_name"] = team_name
-            tm_filters.append("comp.equipe = $team_name")
+            tm_filters.append("t.ano = $ano")
+        if team_id is not None:
+            tm_params["team_id"] = team_id
+            tm_filters.append("e.id = $team_id")
         tm_where = f"WHERE {' AND '.join(tm_filters)}" if tm_filters else ""
 
         tm_rows, t3 = self._run(
             "desempenho_piloto",
             f"""
-            MATCH (p:Piloto {{id: $driver_id}})-[comp:COMPANHEIRO_DE]-(outro:Piloto)
+            MATCH (p:Piloto {{id: $driver_id}})-[:TEVE_PASSAGEM]->(pa:Passagem)
+            MATCH (pa)-[comp:COMPANHEIRO_DE]-(pa2:Passagem)
+            MATCH (outro:Piloto)-[:TEVE_PASSAGEM]->(pa2)
+            MATCH (pa)-[:PELA_EQUIPE]->(e:Equipe)
+            MATCH (pa)-[:NA_TEMPORADA]->(t:Temporada)
             {tm_where}
-            RETURN outro.nome AS companheiro, comp.equipe AS equipe, comp.ano AS ano,
+            RETURN outro.nome AS companheiro, e.nome AS equipe, t.ano AS ano,
                    comp.etapa_inicio AS etapa_inicio, comp.etapa_fim AS etapa_fim,
                    comp.corridas AS corridas
-            ORDER BY comp.ano DESC, comp.etapa_inicio ASC
+            ORDER BY t.ano DESC, comp.etapa_inicio ASC
             LIMIT 8
             """,
             tm_params,
@@ -545,7 +735,7 @@ class GraphQueryService:
         }
         return ToolResult(ok=True, data=data, cypher_traces=traces)
 
-    # 5. comparar_pilotos (head-to-head)
+    # 6. comparar_pilotos (head-to-head)
     def comparar_pilotos(
         self,
         piloto_a: str,
@@ -561,12 +751,12 @@ class GraphQueryService:
             return self._not_found(piloto_b, "Piloto", res_b.suggestions)
 
         params: dict[str, Any] = {"id_a": res_a.entity.id, "id_b": res_b.entity.id}
-        ano_filter = ""
+        ano_filter = "WHERE ra.largou = true AND rb.largou = true"
         tm_filter = ""
         if ano is not None:
             params["ano"] = ano
-            ano_filter = "WHERE race.ano = $ano"
-            tm_filter = "WHERE c.ano = $ano"
+            ano_filter += " AND race.ano = $ano"
+            tm_filter = "WHERE t.ano = $ano"
 
         traces: list[CypherTrace] = []
         h2h_rows, t1 = self._run(
@@ -575,41 +765,42 @@ class GraphQueryService:
             MATCH (pa:Piloto {{id: $id_a}})-[:OBTEVE]->(ra:Resultado)-[:NA_CORRIDA]->(race:Corrida)
             MATCH (pb:Piloto {{id: $id_b}})-[:OBTEVE]->(rb:Resultado)-[:NA_CORRIDA]->(race)
             {ano_filter}
+            WITH race,
+                 min(ra.posicao) AS a_pos,
+                 min(rb.posicao) AS b_pos,
+                 min(ra.posicao_classificacao) AS a_qual,
+                 min(rb.posicao_classificacao) AS b_qual,
+                 max(CASE WHEN ra.pole_position = true THEN 1 ELSE 0 END) AS a_pole,
+                 max(CASE WHEN rb.pole_position = true THEN 1 ELSE 0 END) AS b_pole,
+                 max(coalesce(ra.pontos, 0.0)) AS a_pts,
+                 max(coalesce(rb.pontos, 0.0)) AS b_pts
             RETURN count(race) AS corridas_em_comum,
                    min(race.ano) AS primeiro_ano,
                    max(race.ano) AS ultimo_ano,
                    sum(
-                       CASE WHEN ra.posicao IS NOT NULL AND rb.posicao IS NOT NULL
-                            AND ra.posicao < rb.posicao THEN 1 ELSE 0 END
+                       CASE WHEN a_pos IS NOT NULL AND b_pos IS NOT NULL AND a_pos < b_pos
+                            THEN 1 ELSE 0 END
                    ) AS a_frente_corrida,
                    sum(
-                       CASE WHEN ra.posicao IS NOT NULL AND rb.posicao IS NOT NULL
-                            AND rb.posicao < ra.posicao THEN 1 ELSE 0 END
+                       CASE WHEN a_pos IS NOT NULL AND b_pos IS NOT NULL AND b_pos < a_pos
+                            THEN 1 ELSE 0 END
                    ) AS b_frente_corrida,
                    sum(
-                       CASE WHEN ra.posicao_classificacao IS NOT NULL
-                            AND rb.posicao_classificacao IS NOT NULL
-                            AND ra.posicao_classificacao < rb.posicao_classificacao
+                       CASE WHEN a_qual IS NOT NULL AND b_qual IS NOT NULL AND a_qual < b_qual
                             THEN 1 ELSE 0 END
                    ) AS a_frente_classificacao,
                    sum(
-                       CASE WHEN ra.posicao_classificacao IS NOT NULL
-                            AND rb.posicao_classificacao IS NOT NULL
-                            AND rb.posicao_classificacao < ra.posicao_classificacao
+                       CASE WHEN a_qual IS NOT NULL AND b_qual IS NOT NULL AND b_qual < a_qual
                             THEN 1 ELSE 0 END
                    ) AS b_frente_classificacao,
-                   sum(CASE WHEN ra.posicao = 1 THEN 1 ELSE 0 END) AS a_vitorias,
-                   sum(CASE WHEN rb.posicao = 1 THEN 1 ELSE 0 END) AS b_vitorias,
-                   sum(
-                       CASE WHEN ra.posicao IS NOT NULL AND ra.posicao <= 3 THEN 1 ELSE 0 END
-                   ) AS a_podios,
-                   sum(
-                       CASE WHEN rb.posicao IS NOT NULL AND rb.posicao <= 3 THEN 1 ELSE 0 END
-                   ) AS b_podios,
-                   sum(CASE WHEN ra.pole_position = true THEN 1 ELSE 0 END) AS a_poles,
-                   sum(CASE WHEN rb.pole_position = true THEN 1 ELSE 0 END) AS b_poles,
-                   sum(coalesce(ra.pontos, 0.0)) AS a_pontos,
-                   sum(coalesce(rb.pontos, 0.0)) AS b_pontos
+                   sum(CASE WHEN a_pos = 1 THEN 1 ELSE 0 END) AS a_vitorias,
+                   sum(CASE WHEN b_pos = 1 THEN 1 ELSE 0 END) AS b_vitorias,
+                   sum(CASE WHEN a_pos IS NOT NULL AND a_pos <= 3 THEN 1 ELSE 0 END) AS a_podios,
+                   sum(CASE WHEN b_pos IS NOT NULL AND b_pos <= 3 THEN 1 ELSE 0 END) AS b_podios,
+                   sum(a_pole) AS a_poles,
+                   sum(b_pole) AS b_poles,
+                   sum(a_pts) AS a_pontos,
+                   sum(b_pts) AS b_pontos
             """,
             params,
         )
@@ -618,11 +809,15 @@ class GraphQueryService:
         tm_rows, t2 = self._run(
             "comparar_pilotos",
             f"""
-            MATCH (pa:Piloto {{id: $id_a}})-[c:COMPANHEIRO_DE]-(pb:Piloto {{id: $id_b}})
+            MATCH (pa:Piloto {{id: $id_a}})-[:TEVE_PASSAGEM]->(pa_s:Passagem)
+            MATCH (pa_s)-[c:COMPANHEIRO_DE]-(pb_s:Passagem)
+            MATCH (pb:Piloto {{id: $id_b}})-[:TEVE_PASSAGEM]->(pb_s)
+            MATCH (pa_s)-[:PELA_EQUIPE]->(e:Equipe)
+            MATCH (pa_s)-[:NA_TEMPORADA]->(t:Temporada)
             {tm_filter}
-            RETURN c.ano AS ano, c.equipe AS equipe,
+            RETURN t.ano AS ano, e.nome AS equipe,
                    c.etapa_inicio AS etapa_inicio, c.etapa_fim AS etapa_fim, c.corridas AS corridas
-            ORDER BY c.ano, c.etapa_inicio
+            ORDER BY t.ano, c.etapa_inicio
             """,
             params,
         )
@@ -663,7 +858,7 @@ class GraphQueryService:
         }
         return ToolResult(ok=True, data=data, cypher_traces=traces)
 
-    # 6. ranking
+    # 7. ranking
     def ranking(
         self,
         alvo: Literal["pilotos", "equipes", "motores"],
@@ -738,12 +933,15 @@ class GraphQueryService:
         if alvo == "pilotos":
             target_expr = "p.nome"
             match_extra = "MATCH (p:Piloto)-[:OBTEVE]->(r)"
+            count_expr = "count(DISTINCT race.id)"
         elif alvo == "equipes":
             target_expr = "e.nome"
             match_extra = ""
+            count_expr = "count(r)" if metrica == "podios" else "count(DISTINCT race.id)"
         else:
             target_expr = "m.nome"
             match_extra = "MATCH (r)-[:COM_MOTOR]->(m:Motor)"
+            count_expr = "count(r)" if metrica == "podios" else "count(DISTINCT race.id)"
 
         rows, t1 = self._run(
             "ranking",
@@ -752,7 +950,7 @@ class GraphQueryService:
             MATCH (r)-[:PELA_EQUIPE]->(e:Equipe)
             {match_extra}
             {where_clause}
-            RETURN {target_expr} AS nome, count(r) AS total
+            RETURN {target_expr} AS nome, {count_expr} AS total
             ORDER BY total DESC, nome ASC
             LIMIT 10
             """,

@@ -119,11 +119,14 @@ def _build_test_app():
 
 def test_tool_registry_validates_boundary_inputs() -> None:
     _, registry = _build_test_app()
-    assert len(registry.tool_names()) == 7
+    assert len(registry.tool_names()) == 8
 
     bad = registry.execute("resultado_corrida", {"ano": 1800, "gp_ou_circuito": "Monaco"})
     assert bad.ok is False
     assert "Argumentos invalidos" in (bad.error or "")
+
+    bad_grid = registry.execute("grid_temporada", {"ano": 1900})
+    assert bad_grid.ok is False
 
     unknown = registry.execute("ferramenta_inexistente", {})
     assert unknown.ok is False
@@ -146,7 +149,7 @@ def test_api_endpoints_and_agent_trace() -> None:
 
         tools = client.get("/api/tools")
         assert tools.status_code == 200
-        assert len(tools.json()) == 7
+        assert len(tools.json()) == 8
 
         ask = client.post(
             "/api/ask",

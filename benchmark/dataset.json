@@ -171,7 +171,7 @@
       {"label": "mercedes", "patterns": ["\\bmercedes\\b"]},
       {"label": "vitorias_254", "patterns": ["(?<!\\d)254(?!\\d)"]},
       {"label": "ferrari", "patterns": ["\\bferrari\\b"]},
-      {"label": "vitorias_252", "patterns": ["(?<!\\d)252(?!\\d)"]},
+      {"label": "vitorias_251", "patterns": ["(?<!\\d)251(?!\\d)"]},
       {"label": "ford", "patterns": ["\\bford\\b"]},
       {"label": "vitorias_176", "patterns": ["(?<!\\d)176(?!\\d)"]}
     ],
@@ -179,11 +179,11 @@
       {"label": "mercedes", "patterns": ["\\bmercedes\\b"]},
       {"label": "vitorias_254", "patterns": ["(?<!\\d)254(?!\\d)"]},
       {"label": "ferrari", "patterns": ["\\bferrari\\b"]},
-      {"label": "vitorias_252", "patterns": ["(?<!\\d)252(?!\\d)"]},
+      {"label": "vitorias_251", "patterns": ["(?<!\\d)251(?!\\d)"]},
       {"label": "ford", "patterns": ["\\bford\\b"]},
       {"label": "vitorias_176", "patterns": ["(?<!\\d)176(?!\\d)"]}
     ],
-    "ground_truth": "1o Mercedes (254 vitorias), 2o Ferrari (252 vitorias), 3o Ford (176 vitorias)."
+    "ground_truth": "1o Mercedes (254 vitorias), 2o Ferrari (251 vitorias), 3o Ford (176 vitorias)."
   },
   {
     "id": "rank_03",

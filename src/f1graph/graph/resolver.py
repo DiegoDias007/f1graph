@@ -76,8 +76,7 @@ CURATED_ALIASES: dict[EntityLabel, dict[str, str]] = {
         "interlagos": "interlagos",
         "sao paulo": "interlagos",
         "brasil": "interlagos",
-        "gp do brasil": "interlagos",
-        "gp de sao paulo": "interlagos",
+        "jacarepagua": "jacarepagua",
         "spa": "spa-francorchamps",
         "belgica": "spa-francorchamps",
         "silverstone": "silverstone",
@@ -122,6 +121,47 @@ CURATED_ALIASES: dict[EntityLabel, dict[str, str]] = {
         "red bull powertrains": "red-bull-powertrains",
         "tag": "tag-porsche",
     },
+    "GrandePremio": {
+        "gp do brasil": "brazil",
+        "gp de sao paulo": "sao-paulo",
+        "gp de monaco": "monaco",
+        "gp da belgica": "belgium",
+        "gp da italia": "italy",
+        "gp da gra bretanha": "great-britain",
+        "gp da inglaterra": "great-britain",
+        "gp da australia": "australia",
+        "gp do 70 aniversario": "70th-anniversary",
+        "70th anniversary": "70th-anniversary",
+        "gp de sakhir": "sakhir",
+        "sakhir": "sakhir",
+        "gp da estiria": "styria",
+        "estiria": "styria",
+        "gp da emilia romagna": "emilia-romagna",
+        "emilia romagna": "emilia-romagna",
+        "gp de san marino": "san-marino",
+        "gp do bahrein": "bahrain",
+        "gp da austria": "austria",
+        "gp da espanha": "spain",
+        "gp do japao": "japan",
+        "gp da franca": "france",
+        "gp da alemanha": "germany",
+        "gp dos estados unidos": "united-states",
+        "gp do canada": "canada",
+        "gp do mexico": "mexico",
+        "gp da cidade do mexico": "mexico-city",
+        "gp da hungria": "hungary",
+        "gp de abu dhabi": "abu-dhabi",
+        "gp de singapura": "singapore",
+        "gp da china": "china",
+        "gp da holanda": "netherlands",
+        "gp dos paises baixos": "netherlands",
+        "gp do catar": "qatar",
+        "gp do qatar": "qatar",
+        "gp da arabia saudita": "saudi-arabia",
+        "gp de miami": "miami",
+        "gp de las vegas": "las-vegas",
+        "gp do azerbaijao": "azerbaijan",
+    },
 }
 
 
@@ -141,6 +181,7 @@ class EntityResolver:
             "Equipe": [],
             "Circuito": [],
             "Motor": [],
+            "GrandePremio": [],
         }
         self._by_label_id: dict[tuple[EntityLabel, str], EntityRecord] = {}
         self._exact_lookup: dict[tuple[EntityLabel, str], EntityRecord] = {}
@@ -172,6 +213,11 @@ class EntityResolver:
                 "n.cidade AS cidade, n.pais AS pais",
             ),
             ("Motor", "MATCH (n:Motor) RETURN n.id AS id, n.nome AS nome"),
+            (
+                "GrandePremio",
+                "MATCH (n:GrandePremio) "
+                "RETURN n.id AS id, n.nome AS nome, n.nome_completo AS extra, n.pais AS pais",
+            ),
         ]
         for label, cypher in queries:
             for row in client.query(cypher):
@@ -200,7 +246,9 @@ class EntityResolver:
         if not norm:
             return ResolutionResult(entity=None)
 
-        labels: list[EntityLabel] = [label] if label else ["Piloto", "Equipe", "Circuito", "Motor"]
+        labels: list[EntityLabel] = (
+            [label] if label else ["Piloto", "Equipe", "Circuito", "Motor", "GrandePremio"]
+        )
 
         # 1. Exact name / id match always wins over aliases.
         for lbl in labels:
