@@ -49,3 +49,25 @@ def test_fuzzy_typo_and_unknown_suggestions() -> None:
     miss = resolver.resolve("Piloto Inexistente XYZ", label="Piloto")
     assert miss.entity is None
     assert len(miss.suggestions) > 0
+
+
+def test_canonical_name_beats_earlier_record_alias_and_2026_aliases() -> None:
+    resolver = EntityResolver(
+        [
+            EntityRecord("Equipe", "rb", "RB", ("Racing Bulls",)),
+            EntityRecord("Equipe", "racing-bulls", "Racing Bulls", ("Visa Cash App Racing Bulls",)),
+            EntityRecord("Circuito", "madring", "Madring", ("Madrid",)),
+            EntityRecord("GrandePremio", "barcelona-catalunya", "Barcelona-Catalunya"),
+            EntityRecord("Piloto", "kimi-antonelli", "Kimi Antonelli"),
+            EntityRecord("Piloto", "isack-hadjar", "Isack Hadjar"),
+        ]
+    )
+    assert resolver.resolve("Racing Bulls", label="Equipe").entity.id == "racing-bulls"
+    assert resolver.resolve("VCARB", label="Equipe").entity.id == "racing-bulls"
+    assert resolver.resolve("Madri", label="Circuito").entity.id == "madring"
+    assert (
+        resolver.resolve("GP de Barcelona", label="GrandePremio").entity.id
+        == "barcelona-catalunya"
+    )
+    assert resolver.resolve("Antonelli", label="Piloto").entity.id == "kimi-antonelli"
+    assert resolver.resolve("Hadjar", label="Piloto").entity.id == "isack-hadjar"

@@ -7,6 +7,40 @@ from f1graph.graph.resolver import EntityResolver, normalize_text
 from f1graph.models import CypherTrace, EntityLabel, SchemaSummary, ToolResult
 
 
+def _compact_race_row(row: dict[str, Any]) -> dict[str, Any]:
+    compact: dict[str, Any] = {}
+    has_pos = row.get("posicao") is not None
+    grid = row.get("grid")
+    for key, value in row.items():
+        if value is None or value is False:
+            continue
+        if key in ("categoria_status", "motor", "tempo_classificacao"):
+            continue
+        if key == "posicao_texto" and has_pos:
+            continue
+        if key == "status" and value == "Completou":
+            continue
+        if key == "pontos" and value == 0:
+            continue
+        if key == "posicao_classificacao" and value == grid:
+            continue
+        compact[key] = value
+    return compact
+
+
+def _compact_sprint_row(row: dict[str, Any]) -> dict[str, Any]:
+    compact: dict[str, Any] = {}
+    for key, value in row.items():
+        if value is None:
+            continue
+        if key == "status" and value == "Completou":
+            continue
+        if key == "pontos" and value == 0:
+            continue
+        compact[key] = value
+    return compact
+
+
 class GraphQueryService:
     """Parameterized Cypher queries backing the 7 graph tools."""
 
@@ -136,7 +170,7 @@ class GraphQueryService:
                 "titulos_mundiais": [r["ano"] for r in titles_rows],
                 "total_titulos": len(titles_rows),
                 "equipes_por_temporada": teams_rows,
-                "companheiros_de_equipe": teammates_rows[:30],
+                "companheiros_de_equipe": teammates_rows,
             }
             return ToolResult(ok=True, data=data, cypher_traces=traces)
 
@@ -448,7 +482,6 @@ class GraphQueryService:
             RETURN p.nome AS piloto, e.nome AS equipe,
                    s.posicao AS posicao, s.pontos AS pontos, s.status AS status
             ORDER BY CASE WHEN s.posicao IS NULL THEN 999 ELSE s.posicao END
-            LIMIT 8
             """,
             {"race_id": selected["id"]},
         )
@@ -456,6 +489,7 @@ class GraphQueryService:
             traces.append(t3)
 
         pole_official = next((r for r in res_rows if r.get("pole_position")), None)
+        fastest_qual = next((r for r in res_rows if r.get("posicao_classificacao") == 1), None)
         started_p1 = next((r for r in res_rows if r.get("grid") == 1), None)
         fastest = next((r for r in res_rows if r.get("volta_mais_rapida")), None)
 
@@ -492,10 +526,19 @@ class GraphQueryService:
             "volta_mais_rapida": (
                 {"piloto": fastest["piloto"], "equipe": fastest["equipe"]} if fastest else None
             ),
-            "top_10": res_rows[:10],
+            "resultados": [_compact_race_row(row) for row in res_rows],
         }
+        if fastest_qual and (
+            pole_official is None or fastest_qual["piloto"] != pole_official["piloto"]
+        ):
+            data["mais_rapido_classificacao"] = {
+                "piloto": fastest_qual["piloto"],
+                "equipe": fastest_qual["equipe"],
+                "tempo_classificacao": fastest_qual["tempo_classificacao"],
+                "grid_largada": fastest_qual["grid"],
+            }
         if sprint_rows:
-            data["sprint"] = sprint_rows
+            data["sprint"] = [_compact_sprint_row(row) for row in sprint_rows]
         return ToolResult(ok=True, data=data, cypher_traces=traces)
 
     # 3. classificacao_temporada
@@ -534,7 +577,6 @@ class GraphQueryService:
                        c.pontos AS pontos,
                        c.campeao AS campeao
                 ORDER BY CASE WHEN c.posicao IS NULL THEN 999 ELSE c.posicao END
-                LIMIT 10
                 """,
                 {"ano": ano},
             )
@@ -552,7 +594,6 @@ class GraphQueryService:
                        c.pontos AS pontos,
                        c.campeao AS campeao
                 ORDER BY CASE WHEN c.posicao IS NULL THEN 999 ELSE c.posicao END
-                LIMIT 10
                 """,
                 {"ano": ano},
             )
@@ -720,19 +761,22 @@ class GraphQueryService:
                    comp.etapa_inicio AS etapa_inicio, comp.etapa_fim AS etapa_fim,
                    comp.corridas AS corridas
             ORDER BY t.ano DESC, comp.etapa_inicio ASC
-            LIMIT 8
             """,
             tm_params,
         )
         traces.append(t3)
 
-        data = {
+        summary = summary_rows[0] if summary_rows else {}
+        data: dict[str, Any] = {
             "piloto": p_res.entity.nome,
             "filtros": {"equipe": team_name, "circuito": circuit_name, "ano": ano},
-            "resumo": summary_rows[0] if summary_rows else {},
+            "resumo": summary,
             "companheiros": tm_rows,
             "corridas_amostra": races_rows,
         }
+        total_races = summary.get("corridas")
+        if limite_corridas > 0 and isinstance(total_races, int) and total_races > len(races_rows):
+            data["corridas_amostra_truncada"] = True
         return ToolResult(ok=True, data=data, cypher_traces=traces)
 
     # 6. comparar_pilotos (head-to-head)
@@ -831,25 +875,25 @@ class GraphQueryService:
             "corridas_em_comum": row.get("corridas_em_comum", 0),
             "periodo": [row.get("primeiro_ano"), row.get("ultimo_ano")],
             "foram_companheiros_de_equipe": tm_rows,
-            "confronto_direto": {
-                "corrida": {
+            "placar_confronto_direto_quem_ficou_a_frente": {
+                "corrida_vezes_a_frente": {
                     res_a.entity.nome: row.get("a_frente_corrida", 0),
                     res_b.entity.nome: row.get("b_frente_corrida", 0),
                 },
-                "classificacao": {
+                "classificacao_vezes_a_frente": {
                     res_a.entity.nome: row.get("a_frente_classificacao", 0),
                     res_b.entity.nome: row.get("b_frente_classificacao", 0),
                 },
             },
-            "numeros_nas_corridas_em_comum": {
+            "totais_individuais_nas_corridas_em_comum": {
                 res_a.entity.nome: {
-                    "vitorias": row.get("a_vitorias", 0),
+                    "vitorias_em_gp": row.get("a_vitorias", 0),
                     "podios": row.get("a_podios", 0),
                     "poles": row.get("a_poles", 0),
                     "pontos": row.get("a_pontos", 0.0),
                 },
                 res_b.entity.nome: {
-                    "vitorias": row.get("b_vitorias", 0),
+                    "vitorias_em_gp": row.get("b_vitorias", 0),
                     "podios": row.get("b_podios", 0),
                     "poles": row.get("b_poles", 0),
                     "pontos": row.get("b_pontos", 0.0),
@@ -866,6 +910,7 @@ class GraphQueryService:
         circuito: str | None = None,
         equipe: str | None = None,
         ano: int | None = None,
+        limite: int = 10,
     ) -> ToolResult:
         traces: list[CypherTrace] = []
 
@@ -876,7 +921,7 @@ class GraphQueryService:
                     error="Ranking de títulos está disponível para 'pilotos' ou 'equipes'.",
                 )
             label = "Piloto" if alvo == "pilotos" else "Equipe"
-            params: dict[str, Any] = {}
+            params: dict[str, Any] = {"limite": limite}
             where = "WHERE c.campeao = true"
             if ano is not None:
                 params["ano"] = ano
@@ -889,7 +934,7 @@ class GraphQueryService:
                 {where}
                 RETURN x.nome AS nome, count(DISTINCT t.ano) AS total
                 ORDER BY total DESC, nome ASC
-                LIMIT 10
+                LIMIT $limite
                 """,
                 params,
             )
@@ -900,7 +945,7 @@ class GraphQueryService:
                 cypher_traces=traces,
             )
 
-        params = {}
+        params = {"limite": limite}
         conditions: list[str] = []
 
         if metrica == "vitorias":
@@ -952,7 +997,7 @@ class GraphQueryService:
             {where_clause}
             RETURN {target_expr} AS nome, {count_expr} AS total
             ORDER BY total DESC, nome ASC
-            LIMIT 10
+            LIMIT $limite
             """,
             params,
         )

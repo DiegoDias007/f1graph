@@ -54,6 +54,19 @@ CURATED_ALIASES: dict[EntityLabel, dict[str, str]] = {
         "checo": "sergio-perez",
         "russell": "george-russell",
         "bortoleto": "gabriel-bortoleto",
+        "antonelli": "kimi-antonelli",
+        "hadjar": "isack-hadjar",
+        "bearman": "oliver-bearman",
+        "lawson": "liam-lawson",
+        "colapinto": "franco-colapinto",
+        "lindblad": "arvid-lindblad",
+        "hulkenberg": "nico-hulkenberg",
+        "bottas": "valtteri-bottas",
+        "albon": "alexander-albon",
+        "gasly": "pierre-gasly",
+        "ocon": "esteban-ocon",
+        "stroll": "lance-stroll",
+        "tsunoda": "yuki-tsunoda",
     },
     "Equipe": {
         "rbr": "red-bull",
@@ -62,7 +75,8 @@ CURATED_ALIASES: dict[EntityLabel, dict[str, str]] = {
         "mercedes amg": "mercedes",
         "aston": "aston-martin",
         "rb": "rb",
-        "racing bulls": "rb",
+        "racing bulls": "racing-bulls",
+        "vcarb": "racing-bulls",
         "toro rosso": "toro-rosso",
         "alphatauri": "alphatauri",
         "alpha tauri": "alphatauri",
@@ -115,6 +129,9 @@ CURATED_ALIASES: dict[EntityLabel, dict[str, str]] = {
         "xangai": "shanghai",
         "catar": "lusail",
         "qatar": "lusail",
+        "madri": "madring",
+        "madrid": "madring",
+        "madring": "madring",
     },
     "Motor": {
         "rbpt": "honda-rbpt",
@@ -161,6 +178,8 @@ CURATED_ALIASES: dict[EntityLabel, dict[str, str]] = {
         "gp de miami": "miami",
         "gp de las vegas": "las-vegas",
         "gp do azerbaijao": "azerbaijan",
+        "gp de barcelona": "barcelona-catalunya",
+        "gp de barcelona catalunya": "barcelona-catalunya",
     },
 }
 
@@ -189,8 +208,14 @@ class EntityResolver:
         for rec in records:
             self._by_label[rec.label].append(rec)
             self._by_label_id[(rec.label, rec.id)] = rec
-            for candidate in (rec.id, rec.nome, *rec.aliases):
+            for candidate in (rec.id, rec.nome):
                 key = normalize_text(candidate)
+                if key:
+                    self._exact_lookup.setdefault((rec.label, key), rec)
+
+        for rec in records:
+            for alias in rec.aliases:
+                key = normalize_text(alias)
                 if key:
                     self._exact_lookup.setdefault((rec.label, key), rec)
 
