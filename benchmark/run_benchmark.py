@@ -10,8 +10,6 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from openai import OpenAI
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -23,6 +21,7 @@ from benchmark.scorer import (  # noqa: E402
     render_markdown_report,
     score_run,
 )
+from f1graph.agent.llm_client import build_chat_kwargs, create_llm_client  # noqa: E402
 from f1graph.agent.orchestrator import F1Agent  # noqa: E402
 from f1graph.api.app import build_container  # noqa: E402
 from f1graph.config import get_settings  # noqa: E402
@@ -37,14 +36,10 @@ BASELINE_SYSTEM_PROMPT = (
 
 
 def _warmup_model(
-    client: OpenAI, model: str, reasoning_effort: str | None, num_ctx: int | None
+    client: Any, model: str, reasoning_effort: str | None, num_ctx: int | None
 ) -> None:
     """Load model weights into Ollama memory before timing benchmark runs."""
-    extra: dict[str, Any] = {}
-    if reasoning_effort:
-        extra["reasoning_effort"] = reasoning_effort
-    if num_ctx is not None:
-        extra["extra_body"] = {"options": {"num_ctx": num_ctx}}
+    extra = build_chat_kwargs(client, reasoning_effort=reasoning_effort, num_ctx=num_ctx)
     client.chat.completions.create(
         model=model,
         messages=[{"role": "user", "content": "Responda apenas OK."}],
@@ -54,8 +49,32 @@ def _warmup_model(
     )
 
 
+def _extract_response_diagnostics(
+    resp: Any,
+) -> tuple[str | None, int | None, int | None, float | None]:
+    choices = getattr(resp, "choices", None) or []
+    finish_reason = getattr(choices[0], "finish_reason", None) if choices else None
+    usage = getattr(resp, "usage", None)
+    if usage is None:
+        return finish_reason, None, None, None
+    pt = getattr(usage, "prompt_tokens", None)
+    ct = getattr(usage, "completion_tokens", None)
+    ed = getattr(usage, "eval_duration_ns", None)
+    prompt_tokens = pt if isinstance(pt, int) and not isinstance(pt, bool) else None
+    completion_tokens = ct if isinstance(ct, int) and not isinstance(ct, bool) else None
+    tokens_per_s = (
+        round(completion_tokens / (ed / 1e9), 2)
+        if completion_tokens is not None
+        and isinstance(ed, int)
+        and not isinstance(ed, bool)
+        and ed > 0
+        else None
+    )
+    return finish_reason, prompt_tokens, completion_tokens, tokens_per_s
+
+
 def _run_baseline(
-    client: OpenAI,
+    client: Any,
     model: str,
     question: str,
     temperature: float,
@@ -63,11 +82,11 @@ def _run_baseline(
     num_ctx: int | None,
 ) -> dict[str, Any]:
     start = time.perf_counter()
-    extra: dict[str, Any] = {}
-    if reasoning_effort:
-        extra["reasoning_effort"] = reasoning_effort
-    if num_ctx is not None:
-        extra["extra_body"] = {"options": {"num_ctx": num_ctx}}
+    extra = build_chat_kwargs(client, reasoning_effort=reasoning_effort, num_ctx=num_ctx)
+    finish_reason: str | None = None
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    tokens_per_s: float | None = None
     try:
         resp = client.chat.completions.create(
             model=model,
@@ -79,6 +98,9 @@ def _run_baseline(
             **extra,
         )
         answer = (resp.choices[0].message.content or "").strip()
+        finish_reason, prompt_tokens, completion_tokens, tokens_per_s = (
+            _extract_response_diagnostics(resp)
+        )
         error = None if answer else "Resposta vazia do modelo."
     except Exception as exc:
         answer = ""
@@ -87,6 +109,10 @@ def _run_baseline(
     return {
         "answer": answer,
         "latency_ms": latency_ms,
+        "finish_reason": finish_reason,
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "tokens_per_s": tokens_per_s,
         "tool_calls": [],
         "cypher_queries": [],
         "vector_chunks": [],
@@ -101,6 +127,10 @@ def _run_f1graph(agent: F1Agent, question: str) -> dict[str, Any]:
         return {
             "answer": resp.answer,
             "latency_ms": resp.latency_ms,
+            "finish_reason": resp.finish_reason,
+            "prompt_tokens": resp.prompt_tokens,
+            "completion_tokens": resp.completion_tokens,
+            "tokens_per_s": resp.tokens_per_s,
             "tool_calls": [tc.model_dump() for tc in resp.tool_calls],
             "cypher_queries": [cq.model_dump() for cq in resp.cypher_queries],
             "vector_chunks": [vc.model_dump() for vc in resp.vector_chunks],
@@ -110,6 +140,10 @@ def _run_f1graph(agent: F1Agent, question: str) -> dict[str, Any]:
         return {
             "answer": "",
             "latency_ms": int((time.perf_counter() - start) * 1000),
+            "finish_reason": None,
+            "prompt_tokens": None,
+            "completion_tokens": None,
+            "tokens_per_s": None,
             "tool_calls": [],
             "cypher_queries": [],
             "vector_chunks": [],
@@ -132,10 +166,11 @@ def run_benchmark(
     raw_path = out_dir / f"run_{stamp}.json"
 
     runs: list[dict[str, Any]] = []
-    client = OpenAI(
+    client = create_llm_client(
         base_url=settings.llm_base_url,
         api_key=settings.llm_api_key,
         timeout=timeout_s,
+        num_ctx=settings.llm_num_ctx,
     )
 
     try:
@@ -193,9 +228,16 @@ def run_benchmark(
                         "attribution": det.attribution,
                     }
                     runs.append(record)
+                    tok_info = (
+                        f" | ctx={record['prompt_tokens']}"
+                        if record.get("prompt_tokens") is not None
+                        else ""
+                    )
+                    trunc_info = " | TRUNCATED" if record.get("finish_reason") == "length" else ""
                     print(
                         f"[{idx:02d}/{len(cases):02d}] {model} | {mode:8s} | {case.id:8s} | "
-                        f"{det.attribution:24s} | {record['latency_ms']:5d} ms",
+                        f"{det.attribution:24s} | {record['latency_ms']:5d} ms"
+                        f"{tok_info}{trunc_info}",
                         flush=True,
                     )
                 # Checkpoint after every case so partial runs are never lost.
@@ -214,6 +256,8 @@ def run_benchmark(
                     encoding="utf-8",
                 )
     finally:
+        if hasattr(client, "close"):
+            client.close()
         container.close()
 
     blind_full = build_blinded_judge_pack(cases, runs)

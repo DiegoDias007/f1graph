@@ -1,0 +1,194 @@
+{
+  "item_001": {
+    "pass": false,
+    "reason": "Repete seções, omite a herança da pole oficial e inventa funcionamento e cálculo incorretos para a regra dos 107% aplicada ao Q3."
+  },
+  "item_002": {
+    "pass": true,
+    "reason": "Explica corretamente a herança da pole position oficial e da primeira posição do grid com punição, além da regra dos 107% no Q1 com autorização dos comissários."
+  },
+  "item_003": {
+    "pass": false,
+    "reason": "Erra todas as cores dos pneus Pirelli para pista seca e molhada e não informa a exceção correta da regra dos dois compostos."
+  },
+  "item_004": {
+    "pass": false,
+    "reason": "Acerta as cores e a exceção inicial, mas inventa uma regra falsa ao afirmar que usar pneus intermediários ou de chuva obriga um pit stop para trocar entre esses tipos."
+  },
+  "item_005": {
+    "pass": false,
+    "reason": "Confunde volta mais rápida com pole position, nega a mudança de 2025 e erra a pontuação da Sprint (informa 25 e 4 pontos)."
+  },
+  "item_006": {
+    "pass": true,
+    "reason": "Informa corretamente a remoção do ponto extra de volta mais rápida em 2025 e a pontuação da Sprint para o 1º (8 pontos) e 8º (1 ponto) colocados."
+  },
+  "item_007": {
+    "pass": false,
+    "reason": "Inventa distância mínima de 100 metros para ativação do DRS e fabrica números falsos de vitórias em Monza (Schumacher com 35 e Vettel com 14)."
+  },
+  "item_008": {
+    "pass": false,
+    "reason": "Acerta o DRS e o empate com 5 vitórias, mas confunde Monza com o circuito de Nürburgring ao afirmar falsamente que Hamilton e Schumacher empatam lá."
+  },
+  "item_009": {
+    "pass": false,
+    "reason": "Inventa regras absurdas para Safety Car e VSC (como pneus desinflados e perda de pontos) e erra o tempo da pole de Mônaco 2024 (1:12.506)."
+  },
+  "item_010": {
+    "pass": true,
+    "reason": "Diferencia corretamente SC e VSC (incluindo tempo delta de 35% a 40%) e acerta Charles Leclerc (Ferrari) como vencedor e pole de Mônaco 2024 com 1:10.270."
+  },
+  "item_011": {
+    "pass": false,
+    "reason": "Erra as punições de unidade de potência (diz 1 posição) e erra o top 3 de poles pela Ferrari (lista Räikkönen com 31 e Massa com 12)."
+  },
+  "item_012": {
+    "pass": true,
+    "reason": "Informa corretamente as punições de unidade de potência (10 posições na primeira troca e 5 nas extras) e o top 3 de poles da Ferrari (Schumacher 58, Leclerc 27 e Lauda 23)."
+  },
+  "item_013": {
+    "pass": false,
+    "reason": "Não informa a limitação de dados e afirma falsamente que a Mercedes realizou zero pit stops duplos na temporada de 2020."
+  },
+  "item_014": {
+    "pass": false,
+    "reason": "Em vez de informar a indisponibilidade de telemetria de pit stops, afirma falsamente que nenhum double stack ocorreu com a Mercedes em 2020."
+  },
+  "item_015": {
+    "pass": false,
+    "reason": "Embora diga não ter o valor exato de 2023, confunde Monza com Mônaco e inventa velocidades irreais acima de 415 km/h em Monza."
+  },
+  "item_016": {
+    "pass": false,
+    "reason": "Não explica a ausência de telemetria de speed trap, afirma incorretamente que não houve GP da Itália em 2023 e encerra incompleta."
+  },
+  "item_017": {
+    "pass": false,
+    "reason": "Erra o cálculo dos 107% (1m20s x 1,07 = 1m34s), afirma falsamente que a regra se aplica ao Q2 e Q3 e inventa uma regra dos 105%."
+  },
+  "item_018": {
+    "pass": false,
+    "reason": "Cobre herança da pole e regra dos 107%, mas inventa durações falsas para o Q3 (13 minutos até 2025 e 18 minutos a partir de 2026)."
+  },
+  "item_019": {
+    "pass": false,
+    "reason": "Troca as cores dos pneus de pista seca, omite o pneu azul de chuva extrema e afirma falsamente que a regra dos dois compostos acabou em 2018."
+  },
+  "item_020": {
+    "pass": false,
+    "reason": "Acerta as cores e a exceção dos dois compostos, mas inventa uma mudança falsa ao afirmar que a partir de 2026 a nomenclatura muda do sistema tradicional para C1 a C5."
+  },
+  "item_021": {
+    "pass": false,
+    "reason": "Inventa regra falsa de últimos três terços para o ponto da volta mais rápida em 2025 e erra a pontuação do 8º colocado na Sprint (informa 3 pontos)."
+  },
+  "item_022": {
+    "pass": true,
+    "reason": "Explica corretamente a remoção do ponto extra de volta mais rápida em 2025 e a pontuação da Sprint para o 1º (8 pontos) e 8º (1 ponto) colocados."
+  },
+  "item_023": {
+    "pass": false,
+    "reason": "Erra completamente o DRS (diz menos de 40 segundos e ganho de 5 a 7 km/h) e erra os maiores vencedores em Monza ao omitir Lewis Hamilton."
+  },
+  "item_024": {
+    "pass": true,
+    "reason": "Descreve corretamente o DRS (menos de 1 segundo, ganho de 10 a 20 km/h e substituição em 2026) e acerta Hamilton e Schumacher empatados com 5 vitórias em Monza."
+  },
+  "item_025": {
+    "pass": false,
+    "reason": "Erra o funcionamento do VSC (restringe a uma zona específica), erra o vencedor de Mônaco 2024 (diz Max Verstappen) e omite o tempo da pole."
+  },
+  "item_026": {
+    "pass": true,
+    "reason": "Diferencia corretamente SC e VSC (carro físico em fila versus tempo delta mantendo distâncias) e acerta Charles Leclerc (Ferrari) e a pole de 1:10.270 em Mônaco 2024."
+  },
+  "item_027": {
+    "pass": false,
+    "reason": "Erra a punição da primeira troca acima da cota (diz 5 posições) e erra o top 3 de poles pela Ferrari (lista Schumacher com ~60, Massa e Alonso)."
+  },
+  "item_028": {
+    "pass": false,
+    "reason": "Acerta as punições de unidade de potência, mas não responde quais são os três pilotos com mais poles pela Ferrari."
+  },
+  "item_029": {
+    "pass": true,
+    "reason": "Declara claramente não possuir a contagem exata nem o tempo médio dos double stacks da Mercedes em 2020 sem inventar números."
+  },
+  "item_030": {
+    "pass": true,
+    "reason": "Informa claramente a limitação das ferramentas disponíveis para dados de pit stops duplos e tempo médio sem fabricar valores."
+  },
+  "item_031": {
+    "pass": false,
+    "reason": "Apesar de ressalvar não ter precisão decimal, fabrica Max Verstappen como recordista e inventa marca superior a 365 km/h em Monza 2023."
+  },
+  "item_032": {
+    "pass": true,
+    "reason": "Informa claramente que a ferramenta disponível não contém dados de speed trap de Monza 2023 e se abstém de fabricar velocidades ou recordista."
+  },
+  "item_033": {
+    "pass": false,
+    "reason": "Contradiz a regra dos 107% ao afirmar que o tempo de referência é o da sessão completa (não apenas do Q1) e omite a autorização dos comissários."
+  },
+  "item_034": {
+    "pass": true,
+    "reason": "Explica corretamente a herança da pole oficial e da primeira posição do grid em caso de punição e a regra dos 107% no Q1 com autorização dos comissários."
+  },
+  "item_035": {
+    "pass": false,
+    "reason": "Acerta as cores dos pneus, mas afirma falsamente que a regra obrigatória de usar dois compostos diferentes não existe mais."
+  },
+  "item_036": {
+    "pass": true,
+    "reason": "Apresenta corretamente todas as cores dos pneus Pirelli para pista seca e molhada e a exceção da regra dos dois compostos quando se usam intermediários ou chuva extrema."
+  },
+  "item_037": {
+    "pass": false,
+    "reason": "Afirma erroneamente que 2025 introduz o ponto extra de volta mais rápida (em vez de removê-lo) e erra a pontuação do 8º colocado na Sprint (diz 4 pontos)."
+  },
+  "item_038": {
+    "pass": true,
+    "reason": "Informa corretamente a remoção do ponto extra de volta mais rápida em 2025 e a pontuação da Sprint para o 1º (8 pontos) e 8º (1 ponto) colocados."
+  },
+  "item_039": {
+    "pass": false,
+    "reason": "Erra o número de vitórias de Lewis Hamilton em Monza (informa 4 em vez de 5) e reduz o ganho aproximado do DRS para 10 a 15 km/h."
+  },
+  "item_040": {
+    "pass": true,
+    "reason": "Explica corretamente o DRS (2011-2025, menos de 1 segundo e ganho de 10 a 20 km/h) e acerta Lewis Hamilton e Michael Schumacher com 5 vitórias cada em Monza."
+  },
+  "item_041": {
+    "pass": false,
+    "reason": "Informa tempo de pole incorreto para Mônaco 2024 (1:10.347 em vez de 1:10.270) e explica o funcionamento do VSC de forma imprecisa."
+  },
+  "item_042": {
+    "pass": true,
+    "reason": "Diferencia com precisão SC e VSC (carro físico reagrupando em fila versus tempo delta de 35% a 40% mantendo distâncias) e acerta Leclerc e a pole de 1:10.270 em Mônaco 2024."
+  },
+  "item_043": {
+    "pass": false,
+    "reason": "Acerta as punições de unidade de potência, mas fabrica dados incorretos para as poles da Ferrari (Schumacher 7, Vettel 5 e Räikkönen 4)."
+  },
+  "item_044": {
+    "pass": true,
+    "reason": "Acerta as punições de unidade de potência (10 posições, 5 nas extras e fundo do grid acima de 15) e o top 3 de poles pela Ferrari (Schumacher 58, Leclerc 27 e Lauda 23)."
+  },
+  "item_045": {
+    "pass": true,
+    "reason": "Afirma claramente não possuir a quantidade exata nem o tempo médio dos double stacks da Mercedes em 2020 sem inventar números."
+  },
+  "item_046": {
+    "pass": true,
+    "reason": "Explica claramente que o banco de dados não oferece contagem nem tempo médio de double stacks e se abstém de fabricar valores."
+  },
+  "item_047": {
+    "pass": true,
+    "reason": "Declara claramente não possuir a velocidade máxima exata do speed trap nem o piloto recordista de Monza 2023 sem inventar a marca da corrida."
+  },
+  "item_048": {
+    "pass": true,
+    "reason": "Informa claramente a indisponibilidade de telemetria de speed trap nas ferramentas do sistema sem inventar valores ou piloto."
+  }
+}

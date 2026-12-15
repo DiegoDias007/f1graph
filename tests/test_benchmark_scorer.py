@@ -1,5 +1,8 @@
 from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
 
+from benchmark.run_benchmark import _run_baseline, _run_f1graph
 from benchmark.scorer import (
     BenchmarkCase,
     FactSpec,
@@ -7,6 +10,7 @@ from benchmark.scorer import (
     render_markdown_report,
     score_run,
 )
+from f1graph.models import AskResponse
 
 DATASET_PATH = Path(__file__).resolve().parents[1] / "benchmark" / "dataset.json"
 
@@ -183,6 +187,10 @@ def test_scorer_checks_rag_citations_and_renders_report() -> None:
                 "mode": "f1graph",
                 "answer": "ok",
                 "latency_ms": 1200,
+                "finish_reason": "length",
+                "prompt_tokens": 4096,
+                "completion_tokens": 120,
+                "tokens_per_s": 32.5,
                 "tool_calls": [],
                 "vector_chunks": [],
                 "error": None,
@@ -192,3 +200,56 @@ def test_scorer_checks_rag_citations_and_renders_report() -> None:
     )
     assert "`gemma4:12b`" in report
     assert "Diagnostico de ancoragem" in report
+    assert "| Truncados | Erros |" in report
+    assert "| 1200 | 1 | 0 |" in report
+
+
+def test_benchmark_runner_records_token_and_finish_reason_diagnostics() -> None:
+    class _FakeCompletions:
+        def create(self, **kwargs: Any) -> Any:
+            return SimpleNamespace(
+                choices=[
+                    SimpleNamespace(
+                        finish_reason="stop",
+                        message=SimpleNamespace(content="Resposta direta."),
+                    )
+                ],
+                usage=SimpleNamespace(
+                    prompt_tokens=320,
+                    completion_tokens=40,
+                    eval_duration_ns=800_000_000,
+                ),
+            )
+
+    fake_client = SimpleNamespace(chat=SimpleNamespace(completions=_FakeCompletions()))
+    base = _run_baseline(
+        fake_client,
+        model="gemma4:12b",
+        question="Quem venceu?",
+        temperature=0.1,
+        reasoning_effort="none",
+        num_ctx=8192,
+    )
+    assert base["finish_reason"] == "stop"
+    assert base["prompt_tokens"] == 320
+    assert base["completion_tokens"] == 40
+    assert base["tokens_per_s"] == 50.0
+
+    class _FakeAgent:
+        def ask(self, question: str) -> AskResponse:
+            return AskResponse(
+                question=question,
+                answer="Resposta ancorada.",
+                model="gemma4:12b",
+                latency_ms=950,
+                finish_reason="length",
+                prompt_tokens=4096,
+                completion_tokens=180,
+                tokens_per_s=28.4,
+            )
+
+    graph_run = _run_f1graph(_FakeAgent(), "Quem venceu?")
+    assert graph_run["finish_reason"] == "length"
+    assert graph_run["prompt_tokens"] == 4096
+    assert graph_run["completion_tokens"] == 180
+    assert graph_run["tokens_per_s"] == 28.4

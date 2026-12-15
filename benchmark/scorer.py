@@ -274,9 +274,10 @@ def render_markdown_report(
         "",
         (
             "| Modelo | Modo | Acerto geral | Pre-2024 | Recente 2025-2026 | "
-            "Regras + Hibridas | Fora de escopo | Citacao RAG | Latencia mediana (ms) | Erros |"
+            "Regras + Hibridas | Fora de escopo | Citacao RAG | Latencia mediana (ms) | "
+            "Truncados | Erros |"
         ),
-        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
 
     def _pct(rows: list[tuple[BenchmarkCase, dict[str, Any], DeterministicScore]]) -> str:
@@ -303,10 +304,12 @@ def render_markdown_report(
             )
             latencies = [x[1]["latency_ms"] for x in subset if not x[1].get("error")]
             med_lat = f"{int(median(latencies))}" if latencies else "-"
+            truncated = sum(1 for x in subset if x[1].get("finish_reason") == "length")
             errors = sum(1 for x in subset if x[1].get("error"))
             lines.append(
                 f"| `{model}` | `{mode}` | {_pct(subset)} | {_pct(pre)} | {_pct(rec)} | "
-                f"{_pct(rules_hyb)} | {_pct(oos)} | {cit_str} | {med_lat} | {errors} |"
+                f"{_pct(rules_hyb)} | {_pct(oos)} | {cit_str} | {med_lat} | "
+                f"{truncated} | {errors} |"
             )
 
     lines.extend(

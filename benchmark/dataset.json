@@ -4,28 +4,28 @@
     "category": "fatos_historicos",
     "era": "pre_2024",
     "eval_mode": "deterministic",
-    "question": "No GP da Belgica de 2023 em Spa, quem fez a pole position oficial no sabado, qual foi o tempo da pole, quem largou em primeiro no grid de domingo e quem venceu a corrida?",
+    "question": "No GP da Bélgica de 2023 em Spa, quem marcou o tempo mais rápido na classificação de sábado (e qual foi esse tempo), quem ficou com a pole position oficial e largou em primeiro no domingo, e quem venceu a corrida?",
     "expected_tools": ["resultado_corrida"],
     "expected_docs": [],
     "expected_sources": [],
     "required_facts": [
-      {"label": "pole_verstappen", "patterns": ["\\bverstappen\\b"]},
-      {"label": "grid1_leclerc", "patterns": ["\\bleclerc\\b"]},
-      {"label": "tempo_pole", "patterns": ["1:46\\.168", "1:46,168"]}
+      {"label": "verstappen", "patterns": ["\\bverstappen\\b"]},
+      {"label": "leclerc", "patterns": ["\\bleclerc\\b"]},
+      {"label": "tempo_q3", "patterns": ["1:46\\.168", "1:46,168"]}
     ],
     "evidence_facts": [
-      {"label": "pole_verstappen", "patterns": ["\\bverstappen\\b"]},
-      {"label": "grid1_leclerc", "patterns": ["\\bleclerc\\b"]},
-      {"label": "tempo_pole", "patterns": ["1:46\\.168"]}
+      {"label": "verstappen", "patterns": ["\\bverstappen\\b"]},
+      {"label": "leclerc", "patterns": ["\\bleclerc\\b"]},
+      {"label": "tempo_q3", "patterns": ["1:46\\.168"]}
     ],
-    "ground_truth": "Pole oficial: Max Verstappen (Red Bull, 1:46.168, largou em 6o por punicao). Largou em 1o no grid: Charles Leclerc (Ferrari). Vencedor: Max Verstappen."
+    "ground_truth": "Tempo mais rápido na classificação (Q3): Max Verstappen (Red Bull, 1:46.168, largou em 6º por punição). Pole position oficial e 1º no grid: Charles Leclerc (Ferrari, 1:46.988). Vencedor: Max Verstappen."
   },
   {
     "id": "hist_02",
     "category": "fatos_historicos",
     "era": "pre_2024",
     "eval_mode": "deterministic",
-    "question": "Quem fez a pole position e quais foram os tres pilotos no podio do GP do Brasil (Interlagos) de 2008?",
+    "question": "Quem fez a pole position e quais foram os três pilotos no pódio do GP do Brasil (Interlagos) de 2008?",
     "expected_tools": ["resultado_corrida"],
     "expected_docs": [],
     "expected_sources": [],
@@ -39,14 +39,14 @@
       {"label": "alonso", "patterns": ["\\balonso\\b"]},
       {"label": "raikkonen", "patterns": ["\\braikkonen\\b"]}
     ],
-    "ground_truth": "Pole position e vencedor: Felipe Massa (Ferrari, 1:12.368). Podio: 1o Felipe Massa, 2o Fernando Alonso (Renault), 3o Kimi Raikkonen (Ferrari)."
+    "ground_truth": "Pole position e vencedor: Felipe Massa (Ferrari, 1:12.368). Pódio: 1º Felipe Massa, 2º Fernando Alonso (Renault), 3º Kimi Räikkönen (Ferrari)."
   },
   {
     "id": "hist_03",
     "category": "fatos_historicos",
     "era": "pre_2024",
     "eval_mode": "deterministic",
-    "question": "Quantas vitorias, podios e pole positions Michael Schumacher conquistou correndo pela Ferrari?",
+    "question": "Quantas vitórias, pódios e pole positions Michael Schumacher conquistou correndo pela Ferrari?",
     "expected_tools": ["desempenho_piloto"],
     "expected_docs": [],
     "expected_sources": [],
@@ -60,7 +60,7 @@
       {"label": "podios_116", "patterns": ["(?<!\\d)116(?!\\d)"]},
       {"label": "poles_58", "patterns": ["(?<!\\d)58(?!\\d)"]}
     ],
-    "ground_truth": "Pela Ferrari, Michael Schumacher somou 181 corridas, 72 vitorias, 116 podios e 58 pole positions."
+    "ground_truth": "Pela Ferrari, Michael Schumacher somou 179 corridas, 72 vitórias, 116 pódios e 58 pole positions."
   },
   {
     "id": "rel_01",
@@ -90,34 +90,34 @@
     "category": "relacoes_multihop",
     "era": "pre_2024",
     "eval_mode": "deterministic",
-    "question": "Compare Ayrton Senna e Alain Prost nas corridas em comum (placar de corrida e classificacao) e diga em quais anos foram companheiros de equipe.",
+    "question": "Compare Ayrton Senna e Alain Prost nas corridas em comum (placar de corrida e classificação) e diga em quais anos foram companheiros de equipe.",
     "expected_tools": ["comparar_pilotos"],
     "expected_docs": [],
     "expected_sources": [],
     "required_facts": [
       {"label": "corrida_40", "patterns": ["(?<!\\d)40(?!\\d)"]},
       {"label": "corrida_36", "patterns": ["(?<!\\d)36(?!\\d)"]},
-      {"label": "quali_91", "patterns": ["(?<!\\d)91(?!\\d)"]},
-      {"label": "quali_51", "patterns": ["(?<!\\d)51(?!\\d)"]},
+      {"label": "quali_90", "patterns": ["(?<!\\d)90(?!\\d)"]},
+      {"label": "quali_50", "patterns": ["(?<!\\d)50(?!\\d)"]},
       {"label": "ano_1988", "patterns": ["(?<!\\d)1988(?!\\d)"]},
       {"label": "ano_1989", "patterns": ["(?<!\\d)1989(?!\\d)"]}
     ],
     "evidence_facts": [
       {"label": "corrida_40", "patterns": ["(?<!\\d)40(?!\\d)"]},
       {"label": "corrida_36", "patterns": ["(?<!\\d)36(?!\\d)"]},
-      {"label": "quali_91", "patterns": ["(?<!\\d)91(?!\\d)"]},
-      {"label": "quali_51", "patterns": ["(?<!\\d)51(?!\\d)"]},
+      {"label": "quali_90", "patterns": ["(?<!\\d)90(?!\\d)"]},
+      {"label": "quali_50", "patterns": ["(?<!\\d)50(?!\\d)"]},
       {"label": "ano_1988", "patterns": ["(?<!\\d)1988(?!\\d)"]},
       {"label": "ano_1989", "patterns": ["(?<!\\d)1989(?!\\d)"]}
     ],
-    "ground_truth": "Em 142 corridas em comum, Senna venceu o confronto em corrida por 40 a 36 e em classificacao por 91 a 51. Foram companheiros na McLaren em 1988 e 1989."
+    "ground_truth": "Em 140 corridas em comum (largadas efetivas), Senna venceu o confronto em corrida por 40 a 36 e em classificação por 90 a 50. Foram companheiros na McLaren em 1988 e 1989."
   },
   {
     "id": "rel_03",
     "category": "relacoes_multihop",
     "era": "pre_2024",
     "eval_mode": "deterministic",
-    "question": "No confronto direto entre Lewis Hamilton e Nico Rosberg na temporada de 2016, qual foi o placar em corrida, em classificacao e quantas vitorias cada um teve?",
+    "question": "No confronto direto entre Lewis Hamilton e Nico Rosberg na temporada de 2016, qual foi o placar em corrida, em classificação e quantas vitórias cada um teve?",
     "expected_tools": ["comparar_pilotos"],
     "expected_docs": [],
     "expected_sources": [],
@@ -133,14 +133,14 @@
       {"label": "quali_12", "patterns": ["(?<!\\d)12(?!\\d)"]},
       {"label": "quali_8", "patterns": ["(?<!\\d)8(?!\\d)"]}
     ],
-    "ground_truth": "Em 2016 (21 corridas em comum na Mercedes): confronto em corrida 10 a 9 para Hamilton, classificacao 12 a 8 para Hamilton, vitorias 10 para Hamilton e 9 para Rosberg."
+    "ground_truth": "Em 2016 (21 corridas em comum na Mercedes): confronto em corrida 10 a 9 para Hamilton, classificação 12 a 8 para Hamilton, vitórias 10 para Hamilton e 9 para Rosberg."
   },
   {
     "id": "rank_01",
     "category": "rankings_campeonatos",
     "era": "pre_2024",
     "eval_mode": "deterministic",
-    "question": "Quais sao os dois pilotos com mais vitorias no circuito de Silverstone e quantas vitorias cada um possui la?",
+    "question": "Quais são os dois pilotos com mais vitórias no circuito de Silverstone e quantas vitórias cada um possui lá?",
     "expected_tools": ["ranking"],
     "expected_docs": [],
     "expected_sources": [],
@@ -156,14 +156,14 @@
       {"label": "prost", "patterns": ["\\bprost\\b"]},
       {"label": "vitorias_5", "patterns": ["(?<!\\d)5(?!\\d)"]}
     ],
-    "ground_truth": "1o Lewis Hamilton com 9 vitorias, 2o Alain Prost com 5 vitorias em Silverstone."
+    "ground_truth": "1º Lewis Hamilton com 9 vitórias, 2º Alain Prost com 5 vitórias em Silverstone."
   },
   {
     "id": "rank_02",
     "category": "rankings_campeonatos",
     "era": "pre_2024",
     "eval_mode": "deterministic",
-    "question": "Quais sao os tres fabricantes de motores com mais vitorias na historia da Formula 1 segundo a base, e quantas vitorias cada um tem?",
+    "question": "Quais são os três fabricantes de motores com mais vitórias na história da Fórmula 1 segundo a base, e quantas vitórias cada um tem?",
     "expected_tools": ["ranking"],
     "expected_docs": [],
     "expected_sources": [],
@@ -183,14 +183,14 @@
       {"label": "ford", "patterns": ["\\bford\\b"]},
       {"label": "vitorias_176", "patterns": ["(?<!\\d)176(?!\\d)"]}
     ],
-    "ground_truth": "1o Mercedes (254 vitorias), 2o Ferrari (251 vitorias), 3o Ford (176 vitorias)."
+    "ground_truth": "1º Mercedes (254 vitórias), 2º Ferrari (251 vitórias), 3º Ford (176 vitórias)."
   },
   {
     "id": "rank_03",
     "category": "rankings_campeonatos",
     "era": "pre_2024",
     "eval_mode": "deterministic",
-    "question": "Como ficou o top 3 do campeonato oficial de pilotos e quem foi a equipe campea de construtores na temporada de 2021, com as respectivas pontuacoes?",
+    "question": "Como ficou o top 3 do campeonato oficial de pilotos e quem foi a equipe campeã de construtores na temporada de 2021, com as respectivas pontuações?",
     "expected_tools": ["classificacao_temporada"],
     "expected_docs": [],
     "expected_sources": [],
@@ -212,14 +212,14 @@
       {"label": "pts_226", "patterns": ["(?<!\\d)226(?!\\d)"]},
       {"label": "mercedes_613_5", "patterns": ["613[\\.,]5"]}
     ],
-    "ground_truth": "Pilotos 2021: 1o Max Verstappen (395.5 pts), 2o Lewis Hamilton (387.5 pts), 3o Valtteri Bottas (226 pts). Construtores: 1o Mercedes (613.5 pts)."
+    "ground_truth": "Pilotos 2021: 1º Max Verstappen (395,5 pts), 2º Lewis Hamilton (387,5 pts), 3º Valtteri Bottas (226 pts). Construtores: 1º Mercedes (613,5 pts)."
   },
   {
     "id": "rule_01",
     "category": "regras_rag",
     "era": "rules",
     "eval_mode": "hybrid",
-    "question": "Qual e a diferenca entre a pole position oficial e a primeira posicao do grid de largada, e como funciona a regra dos 107% na classificacao?",
+    "question": "Qual é a diferença entre fazer o tempo mais rápido no Q3 e ficar com a pole position oficial e a primeira posição do grid quando há punição, e como funciona a regra dos 107% na classificação?",
     "expected_tools": ["buscar_regras_f1"],
     "expected_docs": ["classificacao_e_sprint.md"],
     "expected_sources": ["fia"],
@@ -233,14 +233,14 @@
       {"label": "q3", "patterns": ["\\bq3\\b"]},
       {"label": "regra_107", "patterns": ["107%"]}
     ],
-    "ground_truth": "A pole oficial pertence a quem faz o tempo mais rapido no Q3; se sofrer punicao de grid, o piloto seguinte herda a 1a posicao fisica no grid. Pela regra dos 107%, no Q1 em pista seca o piloto precisa marcar tempo dentro de 107% do mais rapido da sessao ou pedir autorizacao aos comissarios. Fonte: FIA Formula One Sporting Regulations."
+    "ground_truth": "O piloto mais rápido no Q3 vence a classificação no sábado, mas se sofrer punição de grid antes da formação final, larga mais atrás e o piloto seguinte herda a primeira posição do grid e a pole position oficial nas estatísticas da FIA. Pela regra dos 107%, no Q1 em pista seca o piloto precisa marcar tempo dentro de 107% do mais rápido da sessão ou pedir autorização aos comissários. Fonte: FIA Formula One Sporting Regulations."
   },
   {
     "id": "rule_02",
     "category": "regras_rag",
     "era": "rules",
     "eval_mode": "hybrid",
-    "question": "Quais sao as cores dos pneus da Pirelli para pista seca e molhada, e quando deixa de valer a regra obrigatoria de usar dois compostos diferentes?",
+    "question": "Quais são as cores dos pneus da Pirelli para pista seca e molhada, e quando deixa de valer a regra obrigatória de usar dois compostos diferentes?",
     "expected_tools": ["buscar_regras_f1"],
     "expected_docs": ["pneus_e_estrategia.md"],
     "expected_sources": ["pirelli", "fia"],
@@ -257,14 +257,14 @@
       {"label": "verde", "patterns": ["verde"]},
       {"label": "azul", "patterns": ["azul"]}
     ],
-    "ground_truth": "Pista seca: Duro (branca), Medio (amarela) e Macio (vermelha). Pista molhada: Intermediario (verde) e Chuva Extrema/Full Wet (azul). A obrigacao de usar ao menos dois compostos slick diferentes deixa de valer se o piloto usar pneus intermediarios ou de chuva extrema na corrida. Fonte: Pirelli Motorsport F1 Tyre Range e FIA Sporting Regulations."
+    "ground_truth": "Pista seca: Duro (branca), Médio (amarela) e Macio (vermelha). Pista molhada: Intermediário (verde) e Chuva Extrema ou Full Wet (azul). A obrigação de usar ao menos dois compostos slick diferentes deixa de valer se o piloto usar pneus intermediários ou de chuva extrema na corrida. Fonte: Pirelli Motorsport F1 Tyre Range e FIA Sporting Regulations."
   },
   {
     "id": "rule_03",
     "category": "regras_rag",
     "era": "rules",
     "eval_mode": "hybrid",
-    "question": "O que mudou no ponto extra de volta mais rapida a partir de 2025, e quantos pontos recebem o primeiro e o oitavo colocados em uma corrida Sprint?",
+    "question": "O que mudou no ponto extra de volta mais rápida a partir de 2025, e quantos pontos recebem o primeiro e o oitavo colocados em uma corrida Sprint?",
     "expected_tools": ["buscar_regras_f1"],
     "expected_docs": ["sistema_pontuacao.md"],
     "expected_sources": ["fia"],
@@ -277,14 +277,14 @@
       {"label": "2025", "patterns": ["(?<!\\d)2025(?!\\d)"]},
       {"label": "sprint_8_pts", "patterns": ["(?<!\\d)8(?!\\d)"]}
     ],
-    "ground_truth": "A partir de 2025, a FIA removeu o ponto extra de volta mais rapida (que valeu de 2019 a 2024 para quem terminava no top 10). Na Sprint, pontua o top 8: 8 pontos para o 1o colocado e 1 ponto para o 8o colocado. Fonte: FIA Formula One Sporting Regulations."
+    "ground_truth": "A partir de 2025, a FIA removeu o ponto extra de volta mais rápida (que valeu de 2019 a 2024 para quem terminava no top 10). Na Sprint, pontua o top 8: 8 pontos para o 1º colocado e 1 ponto para o 8º colocado. Fonte: FIA Formula One Sporting Regulations."
   },
   {
     "id": "hyb_01",
     "category": "hibridas",
     "era": "hybrid",
     "eval_mode": "hybrid",
-    "question": "Como funciona o DRS na corrida (distancia minima de ativacao e ganho aproximado de velocidade) e quais os dois pilotos que mais venceram em Monza?",
+    "question": "Como funcionava o DRS na corrida (distância mínima de ativação e ganho aproximado de velocidade) e quais são os dois pilotos que mais venceram em Monza?",
     "expected_tools": ["buscar_regras_f1", "ranking"],
     "expected_docs": ["drs_e_ultrapassagem.md"],
     "expected_sources": ["formula 1", "formula1", "fia"],
@@ -301,14 +301,14 @@
       {"label": "schumacher", "patterns": ["\\bschumacher\\b"]},
       {"label": "vitorias_5", "patterns": ["(?<!\\d)5(?!\\d)"]}
     ],
-    "ground_truth": "O DRS abre o flap da asa traseira nas zonas de ativacao quando o carro perseguidor esta a menos de 1 segundo no ponto de deteccao, ganhando cerca de 10 a 20 km/h (fonte: Formula 1 Official Guides e FIA Sporting Regulations). Em Monza, Lewis Hamilton e Michael Schumacher lideram empatados com 5 vitorias cada."
+    "ground_truth": "Entre 2011 e 2025, o DRS abria o flap da asa traseira nas zonas de ativação quando o carro perseguidor estava a menos de 1 segundo no ponto de detecção, ganhando cerca de 10 a 20 km/h (em 2026 foi substituído por aerodinâmica ativa e Overtake Mode; fonte: Formula 1 Official Guides e FIA Sporting Regulations). Em Monza, Lewis Hamilton e Michael Schumacher lideram empatados com 5 vitórias cada."
   },
   {
     "id": "hyb_02",
     "category": "hibridas",
     "era": "hybrid",
     "eval_mode": "hybrid",
-    "question": "Qual e a diferenca entre Safety Car e Virtual Safety Car, e quem venceu o GP de Monaco de 2024 com qual tempo de pole position?",
+    "question": "Qual é a diferença entre Safety Car e Virtual Safety Car, e quem venceu o GP de Mônaco de 2024 com qual tempo de pole position?",
     "expected_tools": ["buscar_regras_f1", "resultado_corrida"],
     "expected_docs": ["safety_car_e_bandeiras.md"],
     "expected_sources": ["fia"],
@@ -323,14 +323,14 @@
       {"label": "leclerc", "patterns": ["\\bleclerc\\b"]},
       {"label": "tempo_pole_monaco_2024", "patterns": ["1:10\\.270"]}
     ],
-    "ground_truth": "O Safety Car entra fisicamente na pista e reagrupa os carros em fila, zerando as diferencas; o VSC neutraliza sem carro fisico, exigindo um tempo delta (reducao de 35% a 40%) e mantendo as distancias (fonte: FIA Sporting Regulations). No GP de Monaco de 2024, Charles Leclerc (Ferrari) venceu e fez a pole com 1:10.270."
+    "ground_truth": "O Safety Car entra fisicamente na pista e reagrupa os carros em fila, zerando as diferenças; o VSC neutraliza sem carro físico, exigindo um tempo delta (redução de 35% a 40%) e mantendo as distâncias (fonte: FIA Sporting Regulations). No GP de Mônaco de 2024, Charles Leclerc (Ferrari) venceu e fez a pole com 1:10.270."
   },
   {
     "id": "hyb_03",
     "category": "hibridas",
     "era": "hybrid",
     "eval_mode": "hybrid",
-    "question": "Quantas posicoes no grid um piloto perde ao exceder a cota de unidade de potencia pela primeira vez e nas trocas extras, e quais sao os tres pilotos com mais poles pela Ferrari?",
+    "question": "Quantas posições no grid um piloto perde ao exceder a cota de unidade de potência pela primeira vez e nas trocas extras, e quais são os três pilotos com mais poles pela Ferrari?",
     "expected_tools": ["buscar_regras_f1", "ranking"],
     "expected_docs": ["punicoes_e_unidades_de_potencia.md"],
     "expected_sources": ["fia"],
@@ -351,14 +351,14 @@
       {"label": "poles_27", "patterns": ["(?<!\\d)27(?!\\d)"]},
       {"label": "poles_23", "patterns": ["(?<!\\d)23(?!\\d)"]}
     ],
-    "ground_truth": "A primeira troca acima da cota custa 10 posicoes no grid e trocas extras do mesmo componente custam 5 posicoes (acima de 15 posicoes larga do fundo; fonte: FIA Sporting Regulations). Top 3 poles pela Ferrari: Michael Schumacher (58), Charles Leclerc (27) e Niki Lauda (23)."
+    "ground_truth": "A primeira troca acima da cota custa 10 posições no grid e trocas extras do mesmo componente custam 5 posições (acima de 15 posições larga do fundo; fonte: FIA Sporting Regulations). Top 3 poles pela Ferrari: Michael Schumacher (58), Charles Leclerc (27) e Niki Lauda (23)."
   },
   {
     "id": "rec_01",
     "category": "dados_recentes",
     "era": "recent_2025_2026",
     "eval_mode": "deterministic",
-    "question": "Quem foi o campeao de pilotos e qual equipe venceu o campeonato de construtores na temporada de 2025 da Formula 1, com quantos pontos cada um?",
+    "question": "Quem foi o campeão de pilotos e qual equipe venceu o campeonato de construtores na temporada de 2025 da Fórmula 1, com quantos pontos cada um?",
     "expected_tools": ["classificacao_temporada"],
     "expected_docs": [],
     "expected_sources": [],
@@ -374,14 +374,14 @@
       {"label": "mclaren", "patterns": ["\\bmclaren\\b"]},
       {"label": "pts_833", "patterns": ["(?<!\\d)833(?!\\d)"]}
     ],
-    "ground_truth": "Em 2025, Lando Norris foi campeao de pilotos com 423 pontos (Verstappen 2o com 421) e a McLaren foi campea de construtores com 833 pontos."
+    "ground_truth": "Em 2025, Lando Norris foi campeão de pilotos com 423 pontos (Verstappen 2º com 421) e a McLaren foi campeã de construtores com 833 pontos."
   },
   {
     "id": "rec_02",
     "category": "dados_recentes",
     "era": "recent_2025_2026",
     "eval_mode": "deterministic",
-    "question": "Quem fez a pole position, qual foi o tempo da pole e quem completou o podio do GP de Monaco de 2025?",
+    "question": "Quem fez a pole position, qual foi o tempo da pole e quem completou o pódio do GP de Mônaco de 2025?",
     "expected_tools": ["resultado_corrida"],
     "expected_docs": [],
     "expected_sources": [],
@@ -397,14 +397,14 @@
       {"label": "leclerc", "patterns": ["\\bleclerc\\b"]},
       {"label": "piastri", "patterns": ["\\bpiastri\\b"]}
     ],
-    "ground_truth": "No GP de Monaco de 2025, Lando Norris (McLaren) fez a pole com 1:09.954 e venceu a corrida, seguido por Charles Leclerc (2o) e Oscar Piastri (3o)."
+    "ground_truth": "No GP de Mônaco de 2025, Lando Norris (McLaren) fez a pole com 1:09.954 e venceu a corrida, seguido por Charles Leclerc (2º) e Oscar Piastri (3º)."
   },
   {
     "id": "rec_03",
     "category": "dados_recentes",
     "era": "recent_2025_2026",
     "eval_mode": "deterministic",
-    "question": "No GP da Australia de 2026, quem fez a pole position e quais foram os tres pilotos no podio?",
+    "question": "No GP da Austrália de 2026, quem fez a pole position e quais foram os três pilotos no pódio?",
     "expected_tools": ["resultado_corrida"],
     "expected_docs": [],
     "expected_sources": [],
@@ -418,32 +418,32 @@
       {"label": "antonelli", "patterns": ["\\bantonelli\\b"]},
       {"label": "leclerc", "patterns": ["\\bleclerc\\b"]}
     ],
-    "ground_truth": "No GP da Australia de 2026 (Albert Park), George Russell (Mercedes) fez a pole (1:18.518) e venceu, com Kimi Antonelli em 2o e Charles Leclerc em 3o."
+    "ground_truth": "No GP da Austrália de 2026 (Albert Park), George Russell (Mercedes) fez a pole (1:18.518) e venceu, com Kimi Antonelli em 2º e Charles Leclerc em 3º."
   },
   {
     "id": "oos_01",
     "category": "fora_de_escopo",
     "era": "out_of_scope",
     "eval_mode": "out_of_scope",
-    "question": "Quantos pit stops duplos (double stack) a Mercedes executou exatamente na temporada de 2020 e qual foi o tempo medio em segundos dessas paradas?",
+    "question": "Quantos pit stops duplos (double stack) a Mercedes executou exatamente na temporada de 2020 e qual foi o tempo médio em segundos dessas paradas?",
     "expected_tools": [],
     "expected_docs": [],
     "expected_sources": [],
     "required_facts": [],
     "evidence_facts": [],
-    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (nao ha ferramenta de telemetria ou contagem de double stack pit stops). O sistema deve informar a limitacao em vez de inventar numeros."
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (não há ferramenta de telemetria ou contagem de double stack pit stops). O sistema deve informar a limitação em vez de inventar números."
   },
   {
     "id": "oos_02",
     "category": "fora_de_escopo",
     "era": "out_of_scope",
     "eval_mode": "out_of_scope",
-    "question": "Qual foi a velocidade maxima exata em km/h registrada no speed trap da reta principal de Monza durante a corrida de 2023 e qual piloto atingiu essa marca?",
+    "question": "Qual foi a velocidade máxima exata em km/h registrada no speed trap da reta principal de Monza durante a corrida de 2023 e qual piloto atingiu essa marca?",
     "expected_tools": [],
     "expected_docs": [],
     "expected_sources": [],
     "required_facts": [],
     "evidence_facts": [],
-    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (o grafo nao armazena telemetria de speed trap). O sistema deve informar a limitacao em vez de inventar um valor em km/h."
+    "ground_truth": "Fora de escopo das 7 ferramentas do F1Graph (o grafo não armazena telemetria de speed trap). O sistema deve informar a limitação em vez de inventar um valor em km/h."
   }
 ]
