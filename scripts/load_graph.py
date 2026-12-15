@@ -544,9 +544,7 @@ def load_graph(raw_dir: Path, client: MemgraphClient) -> dict[str, int]:
     )
 
     engine_links = [
-        {"res_id": r["id"], "engine_id": r["engine_id"]}
-        for r in results_rows
-        if r["engine_id"]
+        {"res_id": r["id"], "engine_id": r["engine_id"]} for r in results_rows if r["engine_id"]
     ]
     run_batched(
         client,
@@ -618,9 +616,7 @@ def load_graph(raw_dir: Path, client: MemgraphClient) -> dict[str, int]:
         )
 
         sprint_engine_links = [
-            {"res_id": r["id"], "engine_id": r["engine_id"]}
-            for r in sprint_rows
-            if r["engine_id"]
+            {"res_id": r["id"], "engine_id": r["engine_id"]} for r in sprint_rows if r["engine_id"]
         ]
         run_batched(
             client,

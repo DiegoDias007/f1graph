@@ -14,9 +14,7 @@ class PerfilEntidadeArgs(BaseModel):
     nome: str = Field(..., description="Nome do piloto, equipe, circuito, motor ou Grande Prêmio.")
     tipo: EntityLabel | None = Field(
         default=None,
-        description=(
-            "Tipo opcional da entidade: Piloto, Equipe, Circuito, Motor ou GrandePremio."
-        ),
+        description=("Tipo opcional da entidade: Piloto, Equipe, Circuito, Motor ou GrandePremio."),
     )
 
 

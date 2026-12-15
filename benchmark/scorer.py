@@ -151,9 +151,7 @@ def score_run(
     vector_chunks: list[dict[str, Any]] = run.get("vector_chunks") or []
 
     matched, missing = _match_facts(answer, case.required_facts)
-    fact_recall = (
-        len(matched) / len(case.required_facts) if case.required_facts else None
-    )
+    fact_recall = len(matched) / len(case.required_facts) if case.required_facts else None
 
     expected_tools_hit: bool | None = None
     expected_docs_hit: bool | None = None
@@ -186,9 +184,7 @@ def score_run(
 
     if case.expected_sources:
         norm_answer = normalize_text(answer)
-        citation_hit = any(
-            normalize_text(src) in norm_answer for src in case.expected_sources
-        )
+        citation_hit = any(normalize_text(src) in norm_answer for src in case.expected_sources)
 
     answer_ok: bool | None = None
     if error:
@@ -336,9 +332,7 @@ def render_markdown_report(
         tool_flags = [
             s.expected_tools_hit for _, _, s in subset if s.expected_tools_hit is not None
         ]
-        doc_flags = [
-            s.expected_docs_hit for _, _, s in subset if s.expected_docs_hit is not None
-        ]
+        doc_flags = [s.expected_docs_hit for _, _, s in subset if s.expected_docs_hit is not None]
         tool_str = f"{sum(tool_flags)}/{len(tool_flags)}" if tool_flags else "-"
         doc_str = f"{sum(doc_flags)}/{len(doc_flags)}" if doc_flags else "-"
         lines.append(

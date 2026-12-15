@@ -66,8 +66,7 @@ def test_canonical_name_beats_earlier_record_alias_and_2026_aliases() -> None:
     assert resolver.resolve("VCARB", label="Equipe").entity.id == "racing-bulls"
     assert resolver.resolve("Madri", label="Circuito").entity.id == "madring"
     assert (
-        resolver.resolve("GP de Barcelona", label="GrandePremio").entity.id
-        == "barcelona-catalunya"
+        resolver.resolve("GP de Barcelona", label="GrandePremio").entity.id == "barcelona-catalunya"
     )
     assert resolver.resolve("Antonelli", label="Piloto").entity.id == "kimi-antonelli"
     assert resolver.resolve("Hadjar", label="Piloto").entity.id == "isack-hadjar"
