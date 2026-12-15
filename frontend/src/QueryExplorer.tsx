@@ -31,12 +31,7 @@ function Results({
   return (
     <>
       <div className="result-head" ref={heading}>
-        <h3 className="inspector-label">
-          Resultado{" "}
-          <small>
-            {query.row_count} {query.row_count === 1 ? "linha" : "linhas"}
-          </small>
-        </h3>
+        <h3 className="inspector-label">Resultado</h3>
         <div className="inspector-tabs">
           {tabs.map((label) => (
             <button
@@ -109,7 +104,6 @@ function Results({
                 ))}
               </select>
             </label>
-            <span>Consulta complementar · Não enviada ao modelo</span>
           </div>
           <div className="graph-space">
             <Suspense fallback="Carregando grafo…">

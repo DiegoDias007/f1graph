@@ -24,7 +24,7 @@ function VectorResults({ step }: { step: Step }) {
   return (
     <>
       <div className="search-info">
-        <div className="code-heading">Busca vetorial · FAISS</div>
+        <div className="code-heading">Busca híbrida (FAISS + BM25)</div>
         <dl className="search-meta">
           <div>
             <dt>Consulta semântica</dt>

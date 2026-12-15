@@ -122,7 +122,7 @@ test("explora evidências, recupera o histórico e envia contexto", async ({
     });
   });
   await trace.getByRole("button", { name: "Michael Schumacher" }).click();
-  await expect(trace.getByText(/Consulta complementar/)).toBeVisible();
+  await expect(trace.locator(".react-flow__node")).toBeVisible();
   await trace.locator(".react-flow__node").click();
   await expect(trace.locator("pre").filter({ hasText: "MSC" })).toBeVisible();
   await trace.getByRole("button", { name: "buscar_regras_f1" }).click();

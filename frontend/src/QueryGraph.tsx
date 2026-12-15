@@ -105,8 +105,6 @@ function Diagram({
   return (
     <>
       <div className="graph-summary">
-        {nodes.length} nós · {edges.length} relações{" "}
-        {graph.truncated && " · Amostra de 10 correspondências"}
         {driverRanking && hasTeams && (
           <label className="flex items-center gap-2">
             <input
@@ -131,6 +129,7 @@ function Diagram({
             <option key={label}>{label}</option>
           ))}
         </select>
+        {graph.truncated && <span>Amostra de 10 correspondências</span>}
       </div>
       <div className="graph">
         <ReactFlow
