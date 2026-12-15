@@ -15,4 +15,6 @@ A linha branca delimita oficialmente a pista. Um carro excede os limites quando 
 
 ## Punições de grid por troca de unidade de potência
 
-Cada piloto tem uma cota limitada de componentes da unidade de potência por temporada (motor a combustão interna, turbo, MGU-H, MGU-K, bateria e central eletrônica), além de uma cota para caixas de câmbio. Ao ultrapassar o limite anual de um componente pela primeira vez, o piloto perde 10 posições no grid de largada; trocas extras do mesmo componente custam 5 posições. Quando a soma passa de 15 posições de punição, o piloto é obrigado a largar do fundo do grid.
+Cada piloto tem uma cota limitada de componentes da unidade de potência por temporada. A partir de 2026, a FIA eliminou o MGU-H da unidade de potência, que passou a ser composta por motor a combustão interna, turbo, MGU-K ampliado para 350 kW, bateria (armazenador de energia) e central eletrônica, com divisão aproximada de 50% de potência a combustão e 50% elétrica. Também a partir de 2026, foram extintas as cotas sazonais com punição de grid para caixas de câmbio. Até 2025, o limite anual incluía o MGU-H e as caixas de câmbio.
+
+Ao ultrapassar o limite anual de um componente pela primeira vez, o piloto perde 10 posições no grid de largada, e trocas extras do mesmo componente custam 5 posições. Quando a soma passa de 15 posições de punição, o piloto é obrigado a largar do fundo do grid.

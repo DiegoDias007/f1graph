@@ -7,7 +7,7 @@ source: Formula 1 Official Circuit Guides (https://www.formula1.com)
 
 Circuitos permanentes (como Silverstone, Spa-Francorchamps, Suzuka, Monza e Interlagos) são autódromos construídos para automobilismo, com áreas de escape amplas, curvas de média e alta velocidade e maior fluidez.
 
-Circuitos de rua (como Mônaco, Singapura, Baku e Jeddah) utilizam vias urbanas fechadas, com muros próximos à pista, asfalto menos abrasivo e alta evolução de aderência ao longo do fim de semana. Erros em circuitos de rua frequentemente provocam Safety Car ou bandeira vermelha.
+Circuitos de rua (como Mônaco, Singapura, Baku, Jeddah e Madri) utilizam vias urbanas fechadas, com muros próximos à pista, asfalto menos abrasivo e alta evolução de aderência ao longo do fim de semana. Erros em circuitos de rua frequentemente provocam Safety Car ou bandeira vermelha.
 
 ## Carga aerodinâmica (downforce)
 
@@ -23,3 +23,4 @@ Cada pista exige um compromisso diferente entre aderência em curvas e velocidad
 - Spa-Francorchamps: pista longa com grandes variações de elevação, curvas de alta velocidade como Eau Rouge e clima frequentemente imprevisível.
 - Interlagos (São Paulo): circuito anti-horário de volta curta, com subida de potência para a reta principal, boas oportunidades de ultrapassagem no S do Senna e histórico de corridas decididas pela chuva.
 - Silverstone: circuito muito rápido com sequências de curvas de alta velocidade (Maggotts e Becketts) que exigem estabilidade aerodinâmica e castigam os pneus.
+- Madri (Madring): circuito de rua introduzido em 2026 como sede do Grande Prêmio da Espanha, combinando trechos urbanos com setores permanentes rápidos.

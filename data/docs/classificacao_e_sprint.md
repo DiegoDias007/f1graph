@@ -5,11 +5,11 @@ source: FIA Formula One Sporting Regulations (https://www.fia.com/regulation/cat
 
 ## Formato da classificação (Q1, Q2 e Q3)
 
-A sessão de classificação define a ordem de largada do Grande Prêmio e é dividida em três partes eliminatórias. No Q1, com duração de 18 minutos, todos os carros vão à pista e os cinco mais lentos são eliminados, ocupando as últimas posições do grid. No Q2, com 15 minutos, os pilotos restantes disputam as dez vagas finais e mais cinco são eliminados. No Q3, com 12 minutos, os dez mais rápidos disputam a pole position.
+A sessão de classificação define a ordem de largada do Grande Prêmio e é dividida em três partes eliminatórias. A partir de 2026, com 11 equipes e 22 carros no grid após a entrada da Cadillac, o Q1 tem duração de 18 minutos e elimina os 6 carros mais lentos, que ocupam as últimas posições do grid. No Q2, com 15 minutos, os 16 pilotos restantes disputam as 10 vagas finais e mais 6 são eliminados. No Q3, com 13 minutos, os 10 mais rápidos disputam a pole position. Até 2025, com 20 carros no grid, eram eliminados 5 carros no Q1 e 5 no Q2, e o Q3 tinha duração de 12 minutos.
 
-## Diferença entre pole position oficial e primeira posição do grid
+## Diferença entre melhor tempo no Q3, pole position oficial e primeira posição do grid
 
-A pole position oficial nas estatísticas da FIA pertence ao piloto que marca o tempo mais rápido no Q3. Entretanto, se esse piloto receber uma punição de grid (por exemplo, por troca de componentes da unidade de potência ou por atrapalhar outro carro), ele larga mais atrás no domingo e o piloto seguinte herda a primeira posição física no grid de largada. Por isso, o dono da pole oficial nem sempre é quem larga em primeiro.
+O piloto que marca o tempo mais rápido no Q3 vence a classificação no sábado, mas nem sempre fica com a pole position oficial nem larga em primeiro no domingo. Pelas estatísticas oficiais da FIA, se o mais rápido do Q3 sofrer uma punição de grid antes da formação do grid final (por exemplo, por troca de componentes da unidade de potência ou por atrapalhar outro carro), ele larga mais atrás e o piloto seguinte herda a primeira posição do grid e a pole position oficial. Apenas em casos excepcionais, como punições após a publicação do grid ou largada do pit lane, o dono da pole oficial difere de quem larga fisicamente na frente.
 
 ## Regra dos 107%
 

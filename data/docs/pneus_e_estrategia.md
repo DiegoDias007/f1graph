@@ -5,7 +5,7 @@ source: Pirelli Motorsport F1 Tyre Range (https://www.pirelli.com/tyres/en-ww/mo
 
 ## Gama de compostos da Pirelli
 
-Para pista seca, a Pirelli leva três compostos diferentes a cada Grande Prêmio, escolhidos de uma gama numerada do C1 (mais duro) ao C5 ou C6 (mais macio), de acordo com a abrasividade e as exigências de cada circuito. Em todo fim de semana, os três compostos selecionados recebem sempre os mesmos nomes e cores na lateral: Duro (faixa branca), Médio (faixa amarela) e Macio (faixa vermelha).
+Para pista seca, a Pirelli leva três compostos diferentes a cada Grande Prêmio, escolhidos de acordo com a abrasividade e as exigências de cada circuito. A partir de 2026, a gama slick vai do C1 (mais duro) ao C5 (mais macio), pois a Pirelli descontinuou o composto C6 usado em 2025, e os pneus de 18 polegadas ficaram mais estreitos e ligeiramente menores para os carros mais leves do novo regulamento. Em todo fim de semana, os três compostos selecionados recebem sempre os mesmos nomes e cores na lateral: Duro (faixa branca), Médio (faixa amarela) e Macio (faixa vermelha).
 
 Compostos mais macios oferecem maior aderência e voltas mais rápidas, mas se degradam mais depressa. Compostos mais duros têm menos aderência inicial, porém suportam stints mais longos com desgaste menor.
 

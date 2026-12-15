@@ -1,20 +1,22 @@
 ---
-title: DRS e Mecânicas de Ultrapassagem
+title: DRS, Aerodinâmica Ativa e Overtake Mode
 source: Formula 1 Official Guides (https://www.formula1.com) e FIA Sporting Regulations
 ---
 
-## Como funciona o DRS
+## Aerodinâmica ativa e Overtake Mode (a partir de 2026)
 
-O DRS (Drag Reduction System) é um mecanismo móvel na asa traseira que permite ao piloto abrir o flap superior, reduzindo o arrasto aerodinâmico em retas e aumentando a velocidade final em cerca de 10 a 20 km/h. O sistema foi introduzido em 2011 para facilitar ultrapassagens em carros com alta carga aerodinâmica.
+A partir de 2026, a FIA eliminou o DRS e adotou aerodinâmica ativa nas asas dianteira e traseira: Straight Mode (Modo Reta) abre os flaps nas retas demarcadas para reduzir arrasto de todos os carros, e Corner Mode (Modo Curva) fecha os flaps nas curvas para alta carga aerodinâmica.
 
-## Regras de ativação do DRS
+No lugar do DRS para ultrapassagens, entrou o Overtake Mode (Modo Ultrapassagem). Quando o carro perseguidor está a menos de 1 segundo do carro à frente no ponto de detecção, ele recebe energia elétrica extra mantendo o MGU-K em até 350 kW em velocidades maiores.
 
-Durante a corrida, o DRS só pode ser acionado em trechos demarcados chamados zonas de ativação. Para ter direito ao uso, o carro perseguidor precisa estar a menos de 1 segundo de distância do carro imediatamente à frente ao cruzar o ponto de detecção, posicionado antes da zona de DRS. O sistema fecha automaticamente assim que o piloto pisa no freio ou solta o comando.
+## Regras de ativação e funcionamento do DRS (2011 a 2025)
 
-Em condições normais de pista seca, o DRS é liberado após a primeira volta completada na largada ou após uma relargada de Safety Car (em temporadas anteriores eram duas voltas). Em pista molhada ou sob bandeira amarela, a direção de prova desabilita o DRS por segurança. Nos treinos livres e na classificação, o piloto pode abrir o DRS livremente em todas as zonas autorizadas.
+Entre 2011 e 2025, o DRS (Drag Reduction System) abria o flap móvel da asa traseira em retas, reduzindo o arrasto com ganho de 10 a 20 km/h. Na corrida, o DRS só podia ser acionado nas zonas de ativação quando o carro perseguidor estava a menos de 1 segundo do carro à frente no ponto de detecção, fechando ao frear ou soltar o comando.
 
-## Onde o DRS é mais decisivo
+O DRS era liberado após a primeira volta na largada ou relargada de Safety Car, ficava desabilitado em pista molhada ou bandeira amarela e tinha uso livre em treinos e classificação. A partir de 2026, o DRS foi encerrado e substituído pela aerodinâmica ativa e pelo Overtake Mode.
 
-O impacto do DRS depende diretamente do comprimento das retas e do tipo de curva que as antecede. Em circuitos com retas muito longas e frenagens fortes ao final, como Baku, Bahrein, Xangai, Monza, Interlagos, Spa-Francorchamps e Canadá, o DRS costuma ser decisivo para concretizar ultrapassagens.
+## Onde a velocidade em reta e os auxílios de ultrapassagem são mais decisivos
 
-Em circuitos estreitos, travados e com retas curtas, como Mônaco e Hungaroring, o ganho de velocidade do DRS é limitado, tornando a posição de classificação e a estratégia de pit stop muito mais determinantes do que a velocidade em reta.
+Tanto na era do DRS (2011 a 2025) quanto na era da aerodinâmica ativa e do Overtake Mode (a partir de 2026), o efeito dos auxílios de ultrapassagem depende diretamente do comprimento das retas e do tipo de curva que as antecede. Em circuitos com retas longas e frenagens fortes ao final, como Baku, Bahrein, Xangai, Monza, Interlagos, Spa-Francorchamps e Canadá, o ganho em reta costuma ser decisivo para concretizar ultrapassagens.
+
+Em circuitos estreitos, travados e com retas curtas, como Mônaco e Hungaroring, o ganho de velocidade em reta é limitado. Nessas pistas, a posição de classificação e a estratégia de pit stop pesam mais do que o DRS ou o Overtake Mode.

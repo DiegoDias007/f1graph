@@ -44,3 +44,71 @@ def test_vectorstore_save_load_and_search(tmp_path: Path) -> None:
     hits = reloaded.search("Como funciona o DRS?", top_k=2)
     assert len(hits) == 2
     assert hits[0].doc_id == "drs_e_ultrapassagem.md"
+
+
+def test_hybrid_search_recalls_exact_terms_like_107_percent() -> None:
+    class _UniformEmbedder:
+        """Simulates a dense embedder with flat similarity so BM25 drives exact-term recall."""
+
+        def embed_passages(self, texts: list[str]) -> np.ndarray:
+            return np.tile(np.array([1.0, 0.0], dtype=np.float32), (len(texts), 1))
+
+        def embed_query(self, text: str) -> np.ndarray:
+            return np.array([[1.0, 0.0]], dtype=np.float32)
+
+    store = VectorStore.build_from_docs(PROJECT_ROOT / "data" / "docs", _UniformEmbedder())
+
+    hits = store.search("regra dos 107%", top_k=3)
+    assert len(hits) == 3
+    assert hits[0].doc_id == "classificacao_e_sprint.md"
+    assert "107%" in hits[0].section
+
+    compound = store.search(
+        "diferença entre tempo mais rápido no Q3 e pole position com punição e regra dos 107%",
+        top_k=3,
+    )
+    sections = [h.section for h in compound]
+    assert any("Q3" in s for s in sections)
+    assert any("107%" in s for s in sections)
+
+
+def test_hybrid_search_falls_back_to_dense_when_no_lexical_overlap() -> None:
+    class _FixedDenseEmbedder:
+        def embed_passages(self, texts: list[str]) -> np.ndarray:
+            vecs = np.zeros((len(texts), 2), dtype=np.float32)
+            for idx in range(len(texts)):
+                vecs[idx, 0] = 1.0 if idx == 1 else 0.1
+                vecs[idx, 1] = 0.0 if idx == 1 else 0.99
+            return vecs
+
+        def embed_query(self, text: str) -> np.ndarray:
+            return np.array([[1.0, 0.0]], dtype=np.float32)
+
+    embedder = _FixedDenseEmbedder()
+    chunks = [
+        {
+            "doc_id": "a.md",
+            "title": "Titulo A",
+            "section": "Secao A",
+            "source": "FIA",
+            "content": "Conteudo sobre motores.",
+        },
+        {
+            "doc_id": "b.md",
+            "title": "Titulo B",
+            "section": "Secao B",
+            "source": "FIA",
+            "content": "Conteudo sobre aerodinamica.",
+        },
+    ]
+    import faiss
+
+    embeddings = embedder.embed_passages([c["content"] for c in chunks])
+    index = faiss.IndexFlatIP(embeddings.shape[1])
+    index.add(embeddings)
+    store = VectorStore(index=index, chunks=chunks, embedder=embedder)
+
+    hits = store.search("termo_inexistente_xyz", top_k=2)
+    assert [h.doc_id for h in hits] == ["b.md", "a.md"]
+    assert hits[0].score == 1.0
+    assert hits[0].score > hits[1].score
