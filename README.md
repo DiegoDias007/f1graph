@@ -43,8 +43,10 @@ flowchart TD
     Agent --> Response["Resposta em português + rastreabilidade (tool_calls, cypher_queries, vector_chunks)"]
 ```
 
-Para detalhes de design, consulte a documentação técnica.
+Para detalhes de design, consulte os entregáveis e a documentação técnica.
 
+- [Relatório técnico em formato SBC (PDF)](artigo/main.pdf) apresenta o problema, a modelagem do Knowledge Graph, a arquitetura híbrida e os resultados experimentais (código-fonte em [artigo/main.tex](artigo/main.tex)).
+- [Slides da apresentação (PDF)](apresentacao/F1Graph-17-slides.pdf) resume a modelagem, a arquitetura, o catálogo de ferramentas, o benchmark e o roteiro da demonstração ao vivo (versão HTML em [apresentacao/F1Graph.html](apresentacao/F1Graph.html)).
 - [Modelagem do Knowledge Graph e fontes de dados](docs/modelagem.md) cobre as fontes (F1DB e regras curadas), o esquema do grafo, as decisões de modelagem, o volume no Memgraph e consultas Cypher de exemplo.
 - [Arquitetura, ferramentas e referência da API](docs/arquitetura.md) cobre a escolha por ferramentas parametrizadas, o catálogo das 8 ferramentas, a stack de modelos locais, os endpoints HTTP e as limitações.
 
@@ -52,16 +54,16 @@ Para detalhes de design, consulte a documentação técnica.
 
 O diretório `benchmark/` avalia o F1Graph contra o mesmo modelo sem ferramentas (`baseline`) em 20 perguntas em português cobrindo fatos históricos (pré-2024), dados recentes (2025-2026), regras, perguntas híbridas e perguntas fora de escopo.
 
-Resumo do relatório consolidado em [report_consolidated_20261213.md](benchmark/results/report_consolidated_20261213.md) (120 execuções totais):
+Resumo do relatório final em [report_final_20261214_154447.md](benchmark/results/report_final_20261214_154447.md) (120 execuções totais, zero truncamentos):
 
-| Modelo | Modo | Acerto geral | Pré-2024 | Recente 2025-2026 | Regras + Híbridas | Fora de escopo | Citação RAG | Latência mediana (ms) |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `gemma4:12b` | `baseline` | 2/20 (10%) | 0/9 (0%) | 0/3 (0%) | 0/6 (0%) | 2/2 (100%) | 2/6 (33%) | 6.974 |
-| `gemma4:12b` | `f1graph` | 20/20 (100%) | 9/9 (100%) | 3/3 (100%) | 6/6 (100%) | 2/2 (100%) | 6/6 (100%) | 15.190 |
-| `qwen3.5:4b` | `baseline` | 0/20 (0%) | 0/9 (0%) | 0/3 (0%) | 0/6 (0%) | 0/2 (0%) | 3/6 (50%) | 7.300 |
-| `qwen3.5:4b` | `f1graph` | 19/20 (95%) | 9/9 (100%) | 3/3 (100%) | 5/6 (83%) | 2/2 (100%) | 4/6 (67%) | 10.265 |
-| `qwen3.5:9b` | `baseline` | 3/20 (15%) | 1/9 (11%) | 0/3 (0%) | 0/6 (0%) | 2/2 (100%) | 3/6 (50%) | 13.414 |
-| `qwen3.5:9b` | `f1graph` | 18/20 (90%) | 7/9 (78%) | 3/3 (100%) | 6/6 (100%) | 2/2 (100%) | 6/6 (100%) | 16.613 |
+| Modelo | Modo | Acerto geral | Pré-2024 | Recente 2025-2026 | Regras + Híbridas | Fora de escopo | Citação RAG | Latência mediana (ms) | Truncados | Erros |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gemma4:12b` | `baseline` | 2/20 (10%) | 0/9 (0%) | 0/3 (0%) | 0/6 (0%) | 2/2 (100%) | 2/6 (33%) | 11.370 | 0 | 0 |
+| `gemma4:12b` | `f1graph` | 20/20 (100%) | 9/9 (100%) | 3/3 (100%) | 6/6 (100%) | 2/2 (100%) | 6/6 (100%) | 19.918 | 0 | 0 |
+| `qwen3.5:4b` | `baseline` | 1/20 (5%) | 1/9 (11%) | 0/3 (0%) | 0/6 (0%) | 0/2 (0%) | 2/6 (33%) | 13.518 | 0 | 0 |
+| `qwen3.5:4b` | `f1graph` | 16/20 (80%) | 9/9 (100%) | 3/3 (100%) | 4/6 (67%) | 0/2 (0%) | 5/6 (83%) | 19.933 | 0 | 0 |
+| `qwen3.5:9b` | `baseline` | 1/20 (5%) | 0/9 (0%) | 0/3 (0%) | 0/6 (0%) | 1/2 (50%) | 2/6 (33%) | 28.183 | 0 | 1 |
+| `qwen3.5:9b` | `f1graph` | 16/20 (80%) | 8/9 (89%) | 3/3 (100%) | 3/6 (50%) | 2/2 (100%) | 3/6 (50%) | 29.440 | 0 | 0 |
 
 Para reproduzir o benchmark localmente:
 

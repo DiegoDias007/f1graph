@@ -17,18 +17,18 @@ A arquitetura concentra o determinismo na camada Python.
 | # | Ferramenta | Parâmetros | Papel |
 | :--- | :--- | :--- | :--- |
 | 1 | `perfil_entidade` | `nome`, `tipo?` | Busca local no grafo (piloto, equipe com linhagem, circuito, motor ou Grande Prêmio). |
-| 2 | `resultado_corrida` | `ano`, `gp_ou_circuito` | Pódio, pole oficial, quem largou em 1º, melhor tempo, Sprint (quando houver) e top 10. |
+| 2 | `resultado_corrida` | `ano`, `gp_ou_circuito` | Classificação compactada (P1-P22 e DNFs), pole oficial, grid, Q3 e Sprint (quando houver). |
 | 3 | `classificacao_temporada` | `ano`, `tipo?` | Tabela final oficial de pilotos e/ou construtores de uma temporada. |
 | 4 | `grid_temporada` | `ano`, `equipe?` | Lista completa de pilotos e equipes de uma temporada a partir dos nós `Passagem`. |
 | 5 | `desempenho_piloto` | `piloto`, `equipe?`, `circuito?`, `ano?`, `limite_corridas?` | Estatísticas, corridas e companheiros de equipe de um piloto. |
 | 6 | `comparar_pilotos` | `piloto_a`, `piloto_b`, `ano?` | Confronto direto (`head-to-head`) nas corridas em comum e histórico como companheiros. |
-| 7 | `ranking` | `alvo`, `metrica`, `circuito?`, `equipe?`, `ano?` | Top 10 de pilotos, equipes ou motores por vitórias, pódios, poles ou títulos. |
-| 8 | `buscar_regras_f1` | `pergunta` | Busca vetorial (FAISS) nos documentos curados de regras e conceitos da F1. |
+| 7 | `ranking` | `alvo`, `metrica`, `circuito?`, `equipe?`, `ano?`, `limite?` | Ranking configurável (1-25, padrão 10) de pilotos, equipes ou motores por vitórias, pódios, poles ou títulos. |
+| 8 | `buscar_regras_f1` | `pergunta`, `top_k?` | Busca híbrida (FAISS + BM25 via RRF, 1-6 trechos, padrão 3) nos documentos curados de regras e conceitos da F1. |
 
 ## Stack de modelos locais
 
 - **LLM padrão.** `gemma4:12b` via Ollama (`~7,6 GB`, suporte nativo a tool calling). Alternativas configuráveis via `.env` incluem `qwen3.5:9b`, `qwen3.5:4b` e qualquer endpoint compatível com a API da OpenAI.
-- **Embeddings locais.** `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` via `fastembed` (ONNX em CPU) com índice de similaridade de cosseno no FAISS.
+- **Embeddings e busca híbrida.** `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` via `fastembed` (ONNX em CPU) com índice de similaridade de cosseno no FAISS combinado a um índice léxico BM25 via Reciprocal Rank Fusion (RRF, `k = 10`).
 
 ## Endpoints da API
 
