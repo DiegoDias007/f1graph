@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1Graph | Sistema especialista híbrido para Fórmula 1</title>
+<style>
+@font-face {
+  font-family: Nunito;
+  src: url("assets/fontes/NunitoSans.ttf") format("truetype");
+  font-weight: 200 1000;
+}
+:root {
+  --navy: #10244c;
+  --red: #d32238;
+  --ink: #344968;
+  --muted: #526584;
+  --pale: #edf3fb;
+  --blue: #627fa8;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: #091830; font: 500 26px/1.35 Nunito, sans-serif; color: var(--navy) }
+section { position: relative; width: 1440px; height: 810px; overflow: hidden; padding: 66px 82px; background: white }
+h1, h2, p, figure { margin: 0 }
+h1 { font-size: 49px; line-height: 1.13; font-weight: 900; letter-spacing: -1.5px }
+h2 { font-size: 28px; font-weight: 850 }
+strong { font-weight: 850 }
+em { color: var(--red); font-style: normal }
+p { color: var(--ink); text-wrap: pretty }
+.kicker { color: var(--red); font-size: 19px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 21px }
+.source { position: absolute; left: 82px; bottom: 36px; font-size: 17px; color: var(--muted) }
+.hero { position: absolute; right: -78px; top: 0; height: 100% }
+.case h1 { max-width: 700px }
+.case > p:not(.kicker,.source) { width: 610px; margin-top: 32px }
+.stints { display: grid; grid-template-columns: 1fr 1fr; width: 620px; margin-top: 50px }
+.stints div { position: relative; padding-top: 26px; border-top: 4px solid var(--navy) }
+.stints div:first-child { color: var(--red); border-color: currentColor }
+.stints div::before { content: ""; position: absolute; width: 18px; height: 18px; background: currentColor; border-radius: 50%; top: -11px }
+.stints span { font-size: 21px; font-weight: 800 }
+.stints h2 { font-size: 32px; margin: 6px 0 0 }
+.stints p { font-size: 25px }
+.case .link { font-size: 25px; font-weight: 750; padding-top: 15px }
+.flow { position: relative; height: 420px; margin: 14px 0 0 }
+.flow svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.flow article { position: absolute; text-align: center; display: grid; align-content: center }
+.flow article p { font-size: 22px; margin-top: 6px }
+.question { top: 121px; left: 0; width: 242px; height: 172px }
+.agent { top: 88px; left: 337px; width: 244px; height: 244px; background: var(--navy); color: white; border-radius: 50% }
+.agent p { color: white }
+.branch { left: 740px; width: 530px; height: 158px; border-radius: 80px; background: var(--pale) }
+.graph { top: 31px; background: #ffedf0 }
+.graph h2 { color: #bb1b31 }
+.rules { bottom: 31px }
+.results h1 { max-width: 1276px }
+.results .method { margin: 21px 0 59px; font-size: 25px }
+.evidence { display: grid; grid-template-columns: 600px 1fr; gap: 85px }
+.evidence h2 { font-size: 26px; margin-bottom: 22px }
+.legend { font-size: 19px; display: flex; gap: 29px; margin-bottom: 26px }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 9px; border-radius: 50%; background: var(--blue) }
+.legend span:last-child::before { background: var(--red) }
+.pair { display: grid; grid-template-columns: 173px 1fr; align-items: center; margin-bottom: 29px; font-size: 22px }
+.bars { display: grid; gap: 9px; padding-right: 70px }
+.bar { position: relative; background: var(--blue); height: 15px; width: var(--rate); border-radius: 12px }
+.bar:last-child { background: var(--red); height: 19px; color: var(--red) }
+.bar b { position: absolute; left: calc(100% + 11px); top: 50%; transform: translateY(-50%); font-weight: 850; font-size: 20px }
+table { width: 100%; border-collapse: collapse; font-size: 22px; font-variant-numeric: tabular-nums }
+th, td { text-align: right; padding: 13px 0 }
+th:first-child { text-align: left }
+thead th { color: var(--muted); font-size: 19px }
+tbody th { font-weight: 650 }
+tbody tr { border-top: 1.5px solid #d3deed }
+.results .finding { margin-top: 35px; font-size: 25px }
+.cover { padding-top: 91px }
+.cover h1 { font-size: 116px; letter-spacing: -5px; margin: 102px 0 16px }
+.cover h2 { font-size: 40px; max-width: 535px; line-height: 1.16 }
+.cover .author { margin-top: 100px; font-size: 24px; line-height: 1.6 }
+.cover .author strong { display: block; color: var(--navy); font-size: 28px }
+.cover .hero, .book .hero { right: 0 }
+.split { display: grid; grid-template-columns: 400px 1fr; gap: 54px; align-items: center; margin-top: 58px }
+.split img { width: 100%; border-radius: 36px }
+.split p { margin: 10px 0 36px; font-size: 25px }
+.split p:last-child { margin-bottom: 0 }
+.split h2, .detail h2, .columns h2 { color: var(--red) }
+.detail { width: 580px; margin-top: 42px }
+.detail p { margin-top: 8px; font-size: 25px }
+.book .detail { width: 514px }
+.book .source { max-width: 525px }
+.schema { padding: 80px 40px 0 }
+.schema h1 { margin-left: 42px }
+.schema img { width: 100%; margin-top: 53px }
+.lead { font-size: 27px; margin: 25px 0 0; max-width: 1210px }
+.path { display: grid; grid-template-columns: 280px 1fr 1fr; gap: 110px; align-items: center; height: 405px; position: relative }
+.path svg { position: absolute; inset: 0 }
+.path > div { position: relative; text-align: center }
+.driver { border-radius: 50%; background: var(--navy); color: white; width: 214px; height: 214px; display: grid; align-content: center }
+.passes, .peers { display: grid; gap: 65px }
+.passes article, .peers article { height: 120px; display: grid; align-content: center }
+.passes article { background: var(--pale); border-radius: 70px }
+.passes article:first-child { color: #bb1b31; background: #ffedf0 }
+.path p { font-size: 23px }
+.takeaway { font-size: 26px; font-weight: 750; max-width: 1210px }
+.split:has(.inspector) { margin-top: 33px }
+.split .inspector { height: 524px; object-fit: cover; object-position: top }
+.catalog { display: grid; grid-template-columns: 1fr 1fr; gap: 42px 65px; margin: 43px 0 0 }
+.catalog header { display: flex; align-items: center; gap: 12px; margin: 0 0 8px -9px }
+.catalog header::before {
+  content: "";
+  width: 96px;
+  height: 96px;
+  background: url("assets/ilustracoes/ferramentas.png") var(--icon) / 200% 200% no-repeat;
+}
+.catalog h2 { font-size: 29px }
+.catalog dl { margin: 0 }
+.catalog dl div { display: flex; align-items: baseline; gap: 10px; padding: 6px 0 }
+.catalog dl div::after { content: ""; flex: 1; border-bottom: 2px dotted #bfccdc }
+.catalog dt { font-size: 22px; font-weight: 700 }
+.catalog dd { order: 1; margin: 0; font: 19px Menlo, Consolas, monospace; color: var(--muted) }
+.example { display: grid; grid-template-columns: 530px 1fr; column-gap: 72px; align-items: center; margin-top: 78px }
+.example blockquote { margin: 0 0 38px; font-size: 36px; font-weight: 800; line-height: 1.25; letter-spacing: -.7px }
+.example h2 { color: var(--red); font-size: 25px; margin-bottom: 16px }
+.snippet { margin: 0; padding: 36px 40px; border-radius: 36px; background: var(--navy); color: #f7f9ff }
+.snippet code { font: 23px/1.62 Menlo, Consolas, monospace }
+.snippet b { color: #ff9c9e }
+.snippet span { color: #a9e8f2 }
+.query { margin: 32px 0 24px; padding: 23px 40px }
+.query code { font-size: 22px; line-height: 1.48 }
+.totals { display: flex; justify-content: space-between; padding: 0 38px; margin-top: 37px }
+.totals div { display: flex; align-items: center; gap: 15px }
+.totals dt { font-size: 26px; font-weight: 750 }
+.totals dd { order: -1; color: var(--red); font-size: 72px; font-weight: 950; letter-spacing: -3px; margin: 0 }
+.local .detail { margin-top: 58px; width: 580px }
+.local .detail p { font-size: 25px; margin-top: 13px }
+.metrics { display: flex; justify-content: space-between; gap: 68px; margin: 64px 0 60px }
+.metrics article { flex: 1 }
+.metrics strong { display: block; font-size: 90px; letter-spacing: -4px; font-weight: 950; line-height: 1.12 }
+.metrics p { font-size: 24px; margin-top: 12px }
+.metrics h2 { margin: 10px 0 }
+.metrics article:first-child strong { color: var(--red) }
+.ratio { display: flex; gap: 9px; margin: 65px 0 0; height: 23px }
+.ratio span { border-radius: 30px; flex: var(--count); background: var(--tone) }
+.errors .metrics { margin-top: 24px; display: grid; grid-template-columns: 1.25fr 1fr 1fr }
+.errors strong { font-size: 66px }
+.errors article:nth-child(3) strong { color: var(--blue) }
+.columns { display: grid; grid-template-columns: 1.1fr 1fr; gap: 100px; margin-top: 65px }
+.columns ol { padding: 0; list-style: none; counter-reset: item }
+.columns li { position: relative; padding-left: 58px; margin-bottom: 29px; font-size: 25px; color: var(--ink); counter-increment: item }
+.columns li::before { content: counter(item,decimal-leading-zero); position: absolute; left: 0; color: var(--red); font-weight: 900 }
+.demo .hero { right: -49px }
+.demo .detail { margin-top: 28px; width: 575px }
+.demo h2 { font-size: 23px }
+.demo .detail p { font-size: 24px; margin-top: 4px }
+@media screen {
+  body { height: 100dvh; display: grid; place-items: center; overflow: hidden }
+  section { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%)  scale(var(--scale)) }
+  section.active { display: block }
+}
+@page { size: 15in 8.4375in; margin: 0 }
+@media print {
+  body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  section:not(:last-of-type) { break-after: page }
+}
+</style>
+</head>
+<body>
+<section class="cover active">
+  <img class="hero" src="assets/ilustracoes/carro-grafo.png" alt="Carro de corrida sob um grafo">
+  <p class="kicker">Sistemas Baseados em Conhecimento</p>
+  <h1>F1<em>Graph</em></h1>
+  <h2>Sistema especialista híbrido para Fórmula 1</h2>
+  <p class="author"><strong>Diego de Carvalho Dias</strong>Matrícula 20230089696<br>15 de dezembro de 2026</p>
+</section>
+
+<section>
+  <p class="kicker">F1Graph / O sistema</p>
+  <h1>Como funcionava o DRS e <em>quem mais venceu em Monza?</em></h1>
+  <div class="split">
+    <div>
+      <h2>Uma pergunta, duas fontes</h2>
+      <p>O F1Graph é um assistente local. Ele consulta o regulamento para explicar o DRS e conta as vitórias de cada piloto em Monza.</p>
+      <h2>Como conferir a resposta?</h2>
+      <p>Em <strong>Ver execução</strong>, o usuário pode ler a regra e examinar as corridas que entraram na contagem.</p>
+    </div>
+    <img src="../img/chat-hibrido.png" alt="Resposta do F1Graph sobre o DRS e o empate entre Hamilton e Schumacher, com cinco vitórias cada">
+  </div>
+  <p class="source">Interface web do F1Graph, consulta híbrida sobre o DRS e Monza.</p>
+</section>
+
+<section class="case">
+  <img class="hero" src="assets/ilustracoes/engenheiro.png" alt="Engenheiro de corrida com prancheta">
+  <p class="kicker">F1Graph / Motivação</p>
+  <h1>Quem correu ao lado<br>de Verstappen em <em>2016?</em></h1>
+  <p>O Gemma 4 12B citou apenas Daniel Ricciardo. Sem consultar o histórico, o modelo omitiu as quatro primeiras corridas pela Toro Rosso.</p>
+  <div class="stints">
+    <div><span>Etapas 1 a 4</span><h2>Toro Rosso</h2><p>Carlos Sainz Jr.</p></div>
+    <div><span>Etapas 5 a 21</span><h2>Red Bull</h2><p>Daniel Ricciardo</p></div>
+  </div>
+  <p class="link">O F1Graph identifica os dois companheiros ao verificar quem largou pela mesma equipe em cada etapa.</p>
+  <p class="source">Fonte: F1Graph, avaliação de 14/12/2026, caso Verstappen 2016.</p>
+</section>
+<section>
+  <p class="kicker">F1Graph / Limites da busca vetorial</p>
+  <h1>Uma busca por “Monza” encontra <em>todas as vitórias?</em></h1>
+  <div class="split">
+    <div>
+      <h2>Busca por similaridade</h2>
+      <p>O RAG vetorial recupera trechos relevantes. Se uma vitória ficar fora dos trechos, a contagem pode sair errada.</p>
+      <h2>Consulta ao grafo</h2>
+      <p>O grafo liga cada resultado à corrida e ao circuito. Em Monza, a consulta encontra cinco vitórias de Hamilton.</p>
+    </div>
+    <img class="inspector" src="assets/diagramas/inspetor-monza.png" alt="Inspetor do F1Graph com os cinco resultados de Hamilton em primeiro lugar em Monza">
+  </div>
+  <p class="source">Inspetor do F1Graph com dados da F1DB e da consulta de Monza do benchmark.</p>
+</section>
+
+<section class="book">
+  <img class="hero" src="assets/ilustracoes/regulamento.png" alt="Livro de regras, capacete e pneus">
+  <p class="kicker">F1Graph / Bases de conhecimento</p>
+  <h1>Onde ficam os fatos<br>e <em>as regras?</em></h1>
+  <div class="detail">
+    <h2>Histórico no Memgraph</h2>
+    <p>A F1DB cobre 77 temporadas, de 1950 a 2026. O grafo conecta 34.349 nós por meio de 136.327 relações.</p>
+  </div>
+  <div class="detail">
+    <h2>Regulamento em português</h2>
+    <p>Sete documentos reúnem 25 seções. O FAISS busca por significado e o BM25 identifica termos exatos, como “107%”.</p>
+  </div>
+  <p class="source">Fontes: F1DB v2026.23.0 e sínteses de regulamentos e guias da FIA, da Fórmula 1 e da Pirelli.</p>
+</section>
+
+<section class="schema">
+  <h1>Modelagem do <em>grafo de conhecimento</em></h1>
+  <img src="assets/diagramas/grafo.png" alt="Diagrama dos dez tipos de nó e das treze relações do F1Graph">
+</section>
+
+<section>
+  <p class="kicker">F1Graph / Representação do conhecimento</p>
+  <h1>Como o grafo registra uma <em>troca de equipe?</em></h1>
+  <p class="lead">Cada nó <strong>Passagem</strong> registra o período em que um piloto correu por uma equipe na temporada.</p>
+  <figure class="path">
+    <svg viewBox="0 0 1276 405" aria-hidden="true">
+      <g stroke="#627fa8" fill="none" stroke-width="4">
+        <path d="M204 175C295 175 284 110 391 110M204 230C295 230 284 295 391 295"/>
+        <path d="M778 110H933M778 295H933"/>
+      </g>
+      <g fill="#627fa8"><circle cx="933" cy="110" r="7"/><circle cx="933" cy="295" r="7"/></g>
+    </svg>
+    <div class="driver"><h2>Verstappen<br>2016</h2></div>
+    <div class="passes">
+      <article><h2>Toro Rosso</h2><p>Etapas 1 a 4</p></article>
+      <article><h2>Red Bull</h2><p>Etapas 5 a 21</p></article>
+    </div>
+    <div class="peers">
+      <article><h2>Carlos Sainz Jr.</h2><p>4 largadas em comum</p></article>
+      <article><h2>Daniel Ricciardo</h2><p>17 largadas em comum</p></article>
+    </div>
+  </figure>
+  <p class="takeaway">O vínculo <em>COMPANHEIRO_DE</em> liga duas passagens apenas quando os pilotos largaram pela mesma equipe em pelo menos uma corrida.</p>
+  <p class="source">F1Graph, modelo de passagens e companheiros de equipe. Temporada de 2016.</p>
+</section>
+
+<section>
+  <p class="kicker">F1Graph / Arquitetura híbrida</p>
+  <h1>Como o agente combina <em>as duas fontes?</em></h1>
+  <p class="lead">“Como funcionava o DRS e quem mais venceu em Monza?”</p>
+  <div class="flow">
+    <svg viewBox="0 0 1276 420" aria-hidden="true">
+      <defs>
+        <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M1 1 9 5 1 9" fill="none" stroke="#627fa8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <g stroke="#627fa8" stroke-width="3.5" fill="none" marker-start="url(#tip)" marker-end="url(#tip)">
+        <path d="M247 210H324"/>
+        <path d="M581 173C647 173 658 110 728 110"/>
+        <path d="M581 247C647 247 658 310 728 310"/>
+      </g>
+    </svg>
+    <article class="question"><h2>Usuário</h2><p>Pergunta e resposta<br>pela web ou terminal</p></article>
+    <article class="agent"><h2>Agente local</h2><p>O modelo escolhe<br>as ferramentas<br>via Ollama.</p></article>
+    <article class="branch graph"><h2>Histórico no Memgraph</h2><p>A consulta em Cypher encontra cinco vitórias<br>para Hamilton e cinco para Schumacher.</p></article>
+    <article class="branch rules"><h2>Regulamento em português</h2><p>FAISS e BM25, combinados via RRF, localizam<br>a regra de menos de 1 s para ativar o DRS.</p></article>
+  </div>
+  <p class="takeaway">Em até quatro passos, o agente escolhe as ferramentas e reúne as evidências. O inspetor mostra a consulta ao grafo e os trechos usados na resposta.</p>
+</section>
+<section>
+  <p class="kicker">F1Graph / Ferramentas do agente</p>
+  <h1>O agente dispõe de <em>oito ferramentas</em></h1>
+  <p class="lead">Sete consultam o histórico no Memgraph. A oitava busca regras com FAISS e BM25.</p>
+  <div class="catalog">
+    <article style="--icon: left top">
+      <header><h2>Perfis e desempenho</h2></header>
+      <dl>
+        <div><dt>Consultar totais da carreira</dt><dd>perfil_entidade</dd></div>
+        <div><dt>Filtrar por equipe, pista ou ano</dt><dd>desempenho_piloto</dd></div>
+        <div><dt>Comparar dois pilotos</dt><dd>comparar_pilotos</dd></div>
+      </dl>
+    </article>
+    <article style="--icon: right top">
+      <header><h2>Corridas e temporadas</h2></header>
+      <dl>
+        <div><dt>Consultar o resultado de um GP</dt><dd>resultado_corrida</dd></div>
+        <div><dt>Ver a classificação final</dt><dd>classificacao_temporada</dd></div>
+        <div><dt>Listar pilotos por equipe</dt><dd>grid_temporada</dd></div>
+      </dl>
+    </article>
+    <article style="--icon: left bottom">
+      <header><h2>Rankings</h2></header>
+      <dl>
+        <div><dt>Ordenar por vitórias, pódios, poles ou títulos</dt><dd>ranking</dd></div>
+      </dl>
+    </article>
+    <article style="--icon: right bottom">
+      <header><h2>Regulamento</h2></header>
+      <dl>
+        <div><dt>Localizar uma regra e sua fonte</dt><dd>buscar_regras_f1</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">F1Graph / Schumacher na Ferrari</p>
+  <h1>Como a pergunta vira uma <em>chamada de ferramenta?</em></h1>
+  <div class="example">
+    <div>
+      <h2>Pergunta do usuário</h2>
+      <blockquote>“Quantas vitórias, pódios e pole positions Michael Schumacher conquistou <em>correndo pela Ferrari?</em>”</blockquote>
+      <p>O perfil de Schumacher traz os totais da carreira. Para contar só os resultados pela Ferrari, o modelo escolhe <strong>desempenho_piloto</strong>.</p>
+    </div>
+    <figure>
+      <h2>Chamada do Gemma 4 12B em JSON</h2>
+      <pre class="snippet"><code>{
+  <span>"tool"</span>: <b>"desempenho_piloto"</b>,
+  <span>"arguments"</span>: {
+    <span>"piloto"</span>: "Michael Schumacher",
+    <span>"equipe"</span>: <b>"Ferrari"</b>
+  }
+}</code></pre>
+    </figure>
+  </div>
+  <p class="source">Fonte: benchmark F1Graph de 14/12/2026, caso hist_03. Campos da chamada registrados pelo agente.</p>
+</section>
+
+<section>
+  <p class="kicker">F1Graph / Schumacher na Ferrari</p>
+  <h1>Como o grafo separa <em>as corridas pela Ferrari?</em></h1>
+  <p class="lead">A ferramenta converte os nomes nos identificadores <strong>michael-schumacher</strong> e <strong>ferrari</strong>. A consulta usa esses valores para selecionar os resultados do piloto pela equipe.</p>
+  <pre class="snippet query"><code><span>MATCH</span> (p:Piloto {id: <b>$driver_id</b>})-[:OBTEVE]-&gt;(r:Resultado)
+<span>MATCH</span> (r)-[:NA_CORRIDA]-&gt;(race:Corrida)
+<span>MATCH</span> (r)-[:PELA_EQUIPE]-&gt;(e:Equipe)
+<span>MATCH</span> (race)-[:DISPUTADA_EM]-&gt;(c:Circuito)
+<span>WHERE</span> e.id = <b>$team_id</b></code></pre>
+  <p>O Memgraph conta as corridas distintas para cada estatística. O modelo usa esses totais na resposta.</p>
+  <dl class="totals">
+    <div><dt>vitórias</dt><dd>72</dd></div>
+    <div><dt>pódios</dt><dd>116</dd></div>
+    <div><dt>pole positions</dt><dd>58</dd></div>
+  </dl>
+  <p class="source">Fonte: benchmark F1Graph de 14/12/2026, caso hist_03. Trecho da consulta Cypher anterior à contagem e totais retornados.</p>
+</section>
+
+<section class="local">
+  <img class="hero" src="assets/ilustracoes/volante.png" alt="Volante de Fórmula 1 com um processador">
+  <p class="kicker">F1Graph / Modelos locais de 4B a 12B</p>
+  <h1>Por que usar consultas<br><em>parametrizadas?</em></h1>
+  <div class="detail">
+    <h2>O risco do Text-to-Cypher</h2>
+    <p>Ao escrever Cypher do zero, o modelo pode inventar relações. No exemplo da Ferrari, ele só informa piloto e equipe. A ferramenta valida os valores e executa a consulta pronta.</p>
+  </div>
+  <div class="detail">
+    <h2>Como reconhecer “RBR”?</h2>
+    <p>O sistema procura primeiro o nome ou ID exato. Depois, verifica apelidos como “RBR” para Red Bull. Se a busca falhar, tenta grafias semelhantes.</p>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">F1Graph / Protocolo experimental</p>
+  <h1>O que muda quando o modelo <em>usa as ferramentas?</em></h1>
+  <p class="lead">Cada modelo respondeu às mesmas perguntas com e sem o F1Graph.</p>
+  <div class="metrics">
+    <article><strong>20</strong><h2>perguntas</h2><p>12 sobre fatos, 6 sobre regras ou consultas híbridas e 2 fora do escopo.</p></article>
+    <article><strong>3</strong><h2>modelos locais</h2><p>Gemma 4 12B e Qwen 3.5 nas versões 9B e 4B, com temperatura de 0,1.</p></article>
+    <article><strong>120</strong><h2>execuções</h2><p>O teste alternou os dois modos e manteve a mesma janela de contexto.</p></article>
+  </div>
+  <p class="takeaway">Nos 12 casos factuais, o teste conferiu os dados automaticamente. Nos 8 casos abertos, o avaliador julgou as respostas às cegas.</p>
+  <p class="source">F1Graph, protocolo de avaliação de 14/12/2026.</p>
+</section>
+
+<section class="results">
+  <p class="kicker">F1Graph / Avaliação experimental</p>
+  <h1>Com o F1Graph, o Gemma passou de <em>2 para 20 acertos</em></h1>
+  <p class="method">Cada modelo respondeu às mesmas 20 perguntas com e sem ferramentas, em uma rodada por condição.</p>
+  <div class="evidence">
+    <figure>
+      <h2>Taxa de acerto por modelo</h2>
+      <div class="legend"><span>Sem ferramentas</span><span>Com F1Graph</span></div>
+      <div id="chart"></div>
+    </figure>
+    <div>
+      <h2>Acertos com o F1Graph por categoria</h2>
+      <table>
+        <thead><tr><th>Categoria</th><th>Gemma 12B</th><th>Qwen 9B</th><th>Qwen 4B</th></tr></thead>
+        <tbody id="categories"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="finding">Os dois modelos Qwen acertaram <strong>16 de 20</strong> perguntas. Só o 4B errou os dois casos fora de escopo.</p>
+  <p class="source">Fonte: benchmark F1Graph de 14/12/2026, 120 execuções.</p>
+</section>
+<section class="errors">
+  <p class="kicker">F1Graph / Diagnóstico de erros</p>
+  <h1>Em <em>5 dos 8 erros</em>, a falha ocorreu na síntese</h1>
+  <p class="lead">Os três modelos encontraram os documentos esperados nas seis perguntas sobre regras. Mesmo assim, os dois modelos Qwen cometeram erros ao redigir a resposta.</p>
+  <div class="ratio" aria-hidden="true">
+    <span style="--count:5; --tone:var(--red)"></span>
+    <span style="--count:2; --tone:var(--navy)"></span>
+    <span style="--count:1; --tone:var(--blue)"></span>
+  </div>
+  <div class="metrics">
+    <article><strong>5</strong><h2>erros de síntese</h2><p>O Qwen 9B errou três vezes e o 4B, duas. As respostas incluíram informações incorretas apesar das evidências disponíveis.</p></article>
+    <article><strong>2</strong><h2>erros fora de escopo</h2><p>O Qwen 4B tentou responder a perguntas sobre dados que o sistema não armazena.</p></article>
+    <article><strong>1</strong><h2>erro de recuperação</h2><p>O Qwen 9B escolheu a ferramenta esperada em 17 das 18 consultas que exigiam uma busca.</p></article>
+  </div>
+  <p class="source">Fonte: benchmark F1Graph de 14/12/2026, diagnóstico das 60 execuções com ferramentas.</p>
+</section>
+
+<section>
+  <p class="kicker">F1Graph / Limitações e trabalhos futuros</p>
+  <h1>Até onde os resultados <em>se sustentam?</em></h1>
+  <div class="columns">
+    <div>
+      <h2>Limitações observadas</h2>
+      <ol>
+        <li>Os modelos Qwen podem distorcer uma regra mesmo depois de encontrar o trecho correto.</li>
+        <li>O Qwen 4B tentou inferir dados de telemetria ausentes da base.</li>
+        <li>O agente dispõe de sete consultas ao grafo. Na busca textual, o modelo de embeddings lê até 128 tokens por trecho.</li>
+        <li>O teste cobre uma versão fixa da F1DB e uma única rodada por caso.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Próximos passos</h2>
+      <ol>
+        <li>Repetir a avaliação para medir a variação dos acertos entre rodadas.</li>
+        <li>Testar a geração de Cypher com validação quando as consultas prontas não cobrirem a pergunta.</li>
+        <li>Automatizar a atualização do grafo a cada nova versão da F1DB.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="source">F1Graph, análise de erros e trabalhos futuros.</p>
+</section>
+
+<section class="demo">
+  <img class="hero" src="assets/ilustracoes/piloto.png" alt="Piloto com bandeira quadriculada">
+  <p class="kicker">F1Graph / Demonstração ao vivo</p>
+  <h1>Quatro perguntas para<br><em>testar o F1Graph</em></h1>
+  <div class="detail">
+    <h2>01 / Múltiplos saltos no grafo</h2>
+    <p>Por quais equipes Verstappen correu em 2016 e quem foram seus companheiros?</p>
+  </div>
+  <div class="detail">
+    <h2>02 / Consulta híbrida com o inspetor</h2>
+    <p>Como funcionava o DRS e quais dois pilotos mais venceram em Monza?</p>
+  </div>
+  <div class="detail">
+    <h2>03 / Após o corte de treinamento</h2>
+    <p>Quem fez a pole e quem subiu ao pódio no GP da Austrália de 2026?</p>
+  </div>
+  <div class="detail">
+    <h2>04 / Fora do escopo</h2>
+    <p>Quem atingiu a maior velocidade no speed trap de Monza em 2023 e qual foi a marca exata?</p>
+  </div>
+</section>
+<script>
+// benchmark/results/report_final_20261214_154447.md
+const categories = [['Antes de 2024', 9], ['2025 e 2026', 3], ['Regras e híbridas', 6], ['Fora de escopo', 2]];
+const models = [
+  { name: 'Gemma 4 12B', baseline: 2, scores: [9, 3, 6, 2] },
+  { name: 'Qwen 3.5 9B', baseline: 1, scores: [8, 3, 3, 2] },
+  { name: 'Qwen 3.5 4B', baseline: 1, scores: [9, 3, 4, 0] }
+];
+const total = categories.reduce((sum, [, count]) => sum + count, 0);
+function bar(score) {
+  const rate = (100 * score / total) + '%';
+  return `<div class="bar" style="--rate:${rate}"><b>${rate}</b></div>`;
+}
+document.querySelector('#chart').innerHTML = models.map(({name, baseline, scores}) =>
+  `<div class="pair"><strong>${name}</strong><div class="bars">${bar(baseline)}${bar(scores.reduce((a,b) => a+b))}</div></div>`
+).join('');
+document.querySelector('#categories').innerHTML = categories.map(([label, count], index) =>
+  `<tr><th scope="row">${label}</th>${models.map(m => `<td>${m.scores[index]}/${count}</td>`).join('')}</tr>`
+).join('');
+
+const slides = [...document.querySelectorAll('section')];
+function resize() {
+  document.body.style.setProperty('--scale', Math.min(innerWidth / 1440, innerHeight / 810));
+}
+function showSlide() {
+  const index = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+}
+addEventListener('resize', resize);
+addEventListener('hashchange', showSlide);
+addEventListener('keydown', event => {
+  const current = slides.findIndex(slide => slide.classList.contains('active'));
+  if (['ArrowRight', 'PageDown', ' '].includes(event.key)) location.hash = Math.min(current + 2, slides.length);
+  if (['ArrowLeft', 'PageUp'].includes(event.key)) location.hash = Math.max(current, 1);
+});
+resize();
+showSlide();
+</script>
+</body>
+</html>
+

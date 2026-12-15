@@ -1,0 +1,478 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\textfloatsep}{6.5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5.5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6.5pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3.5pt}
+\setlength{\belowcaptionskip}{1.5pt}
+
+\makeatletter
+\newenvironment{compactlist}{%
+  \@beginparpenalty=10000\begin{list}{\labelitemi}{%
+    \setlength{\leftmargin}{1.1em}%
+    \setlength{\itemsep}{0.6pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{1pt}%
+  }%
+}{\end{list}}
+\makeatother
+
+\sloppy
+
+\title{F1Graph: Sistema Especialista Híbrido para Fórmula 1 com Knowledge Graph, GraphRAG e RAG Vetorial}
+
+\author{Diego de Carvalho Dias\inst{1}}
+
+\address{Disciplina de Sistemas Baseados em Conhecimento (Matrícula: 20230089696)
+  \email{diegoddias007@gmail.com}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  LLMs hallucinate historical statistics, multi-hop relations, and post-cutoff
+  events, while vector-only RAG splits relational records across text chunks.
+  This paper presents F1Graph, a local Portuguese expert system for Formula 1
+  combining a Memgraph property graph (34,349 nodes and 136,327 edges from
+  F1DB, 1950--2026), seven parameterized Cypher tools with fuzzy entity
+  resolution, and hybrid FAISS/BM25 retrieval over 2026 regulations. Across 120
+  runs with three local models (\texttt{qwen3.5:4b}, \texttt{qwen3.5:9b},
+  \texttt{gemma4:12b}), F1Graph raised accuracy from 5\%--10\% to 80\%--100\%,
+  with \texttt{gemma4:12b} reaching 20/20 (100\%) and zero truncations.
+\end{abstract}
+
+\begin{resumo}
+  LLMs alucinam sobre estatísticas históricas, relações multi-salto e eventos
+  pós-corte, enquanto RAG vetorial fragmenta dados relacionais. Este artigo
+  apresenta o F1Graph, sistema especialista local em português para Fórmula 1
+  que combina um Knowledge Graph no Memgraph (34.349 nós e 136.327 arestas da
+  F1DB, 1950--2026), sete ferramentas Cypher parametrizadas com resolução difusa
+  e busca híbrida (FAISS e BM25) sobre regras de 2026. Em 120 execuções com três
+  modelos locais (\texttt{qwen3.5:4b}, \texttt{qwen3.5:9b} e
+  \texttt{gemma4:12b}), o F1Graph elevou o acerto de 5\%--10\% para 80\%--100\%,
+  com \texttt{gemma4:12b} atingindo 20/20 (100\%) e zero truncamentos.
+\end{resumo}
+
+\section{Introdução}
+
+A Fórmula 1 combina dados relacionais históricos (1950--2026) sobre pilotos,
+equipes, motores, circuitos, corridas e temporadas com regulamentos esportivos e
+técnicos que mudam entre temporadas. Consultas que cruzam entidades e normas,
+como listar companheiros de equipe em anos com troca de escuderia ou combinar
+regras de ultrapassagem com recordes de circuito, falham em abordagens isoladas.
+LLMs puros sofrem com alucinação numérica, agregações imprecisas e dados
+pós-corte (2025--2026) \cite{pan2024unifying}, enquanto RAG vetorial
+\cite{lewis2020rag} fragmenta relações ao dividir texto em blocos
+\cite{edge2024graphrag}.
+
+Este artigo apresenta o \textbf{F1Graph}, sistema especialista híbrido em
+português na trilha de Grafo de Propriedades (Memgraph e Cypher), executado
+localmente. As contribuições são:
+\begin{compactlist}
+  \item Modelagem reprodutível da Fórmula 1 (1950--2026) em grafo de
+  propriedades e corpus normativo curado em português até 2026.
+  \item Arquitetura para LLMs locais (4B--12B) com ferramentas Cypher
+  parametrizadas, resolução difusa de entidades e busca híbrida (FAISS + BM25).
+  \item Rastreabilidade das respostas via interface web com inspeção das
+  consultas Cypher, trechos recuperados e subgrafos correspondentes.
+  \item Avaliação de 120 execuções contra baseline sem ferramentas, com
+  julgamento cego dos casos abertos e separação entre erros de recuperação e
+  síntese.
+\end{compactlist}
+
+\section{Modelagem do Conhecimento} \label{sec:modelagem}
+
+A base separa fatos relacionais (Memgraph) de regras esportivas (FAISS),
+mantendo texto longo fora do grafo e agregações numéricas fora do índice
+vetorial.
+
+\subsection{Fontes de dados}
+
+Dois conjuntos públicos alimentam o sistema por meio de scripts de carga
+reprodutíveis:
+\begin{compactlist}
+  \item \textbf{F1DB (\texttt{v2026.23.0}, CC BY 4.0)} \cite{f1db2026}: base
+  tabular aberta cobrindo 77 temporadas (1950--2026), convertida e carregada em
+  lotes no Memgraph.
+  \item \textbf{Corpus normativo em português}: sete documentos Markdown (25
+  seções) com metadados de fonte, sintetizados da FIA \cite{fia2026regulations},
+  guias da F1 e Pirelli \cite{pirelli2026tyres}. A curadoria substitui o PDF da
+  FIA ($>$100 páginas em inglês jurídico), reduzindo ruído e adequando cada
+  seção aos 128 tokens do embedder.
+\end{compactlist}
+
+O corpus cobre regras históricas e o regulamento de 2026: transição do DRS
+(2011--2025) para aerodinâmica ativa e \textit{Overtake Mode}, motor sem MGU-H,
+classificação para 11 equipes (estreia da Cadillac), compostos slick C1--C5, fim
+do ponto de volta mais rápida em 2025 e inclusão de Madri (Madring).
+
+\subsection{Esquema do grafo e decisões de projeto}
+
+O Knowledge Graph \cite{hogan2021kg} no Memgraph \cite{memgraph2026} tem 10
+labels de nós (34.349 nós) e 13 tipos de arestas (136.327 relações), resumidos
+na Tabela~\ref{tab:volume} e na Figura~\ref{fig:schema}.
+
+\begin{table}[ht]
+\centering
+\caption{Volume do Knowledge Graph no Memgraph (F1DB \texttt{v2026.23.0}, 1950--2026).}
+\label{tab:volume}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+\textbf{Label de nó} & \textbf{Qtd.} & \textbf{Tipo de relação} & \textbf{Qtd.} \\
+\midrule
+\texttt{Resultado} & 27.797 & \texttt{PELA\_EQUIPE} & 31.782 \\
+\texttt{Passagem} & 3.373 & \texttt{COM\_MOTOR} / \texttt{NA\_CORRIDA} (cada) & 28.409 \\
+\texttt{Corrida} & 1.172 & \texttt{OBTEVE} & 27.797 \\
+\texttt{Piloto} & 921 & \texttt{COMPANHEIRO\_DE} & 6.613 \\
+\texttt{ResultadoSprint} & 612 & \texttt{TEVE\_PASSAGEM} / \texttt{NA\_TEMPORADA} (cada) & 3.373 \\
+\texttt{Equipe} & 187 & \texttt{CLASSIFICOU\_EM} & 2.404 \\
+\texttt{Circuito} / \texttt{Motor} (cada) & 78 & \texttt{PERTENCE\_A} / \texttt{DISPUTADA\_EM} / \texttt{EDICAO\_DE} & 1.172 \\
+\texttt{Temporada} / \texttt{GrandePremio} & 77 / 54 & \texttt{OBTEVE\_SPRINT} / \texttt{SUCEDEU} & 612 / 39 \\
+\midrule
+\textbf{Total de nós} & \textbf{34.349} & \textbf{Total de relações} & \textbf{136.327} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.86\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\sffamily\scriptsize},
+  ent/.style={draw, rounded corners=2.5pt, minimum width=2.05cm, minimum height=0.52cm, align=center, fill=gray!8},
+  reified/.style={draw, thick, rounded corners=2.5pt, minimum width=2.25cm, minimum height=0.52cm, align=center, fill=gray!20},
+  grp/.style={draw=gray!70, dashed, rounded corners=3pt, inner sep=6pt},
+  edge/.style={-{Stealth[length=2mm]}, semithick},
+  elbl/.style={font=\ttfamily\tiny, fill=white, inner sep=1pt}
+]
+  % Nodes
+  \node[ent] (piloto) at (0, 0.15) {Piloto};
+
+  \node[reified] (pass) at (4.3, 2.35) {Passagem};
+  \node[grp, minimum width=2.85cm, minimum height=1.88cm] (resgrp) at (4.3, -0.35) {};
+  \node[reified] (res) at (4.3, 0.15) {Resultado};
+  \node[reified] (sprint) at (4.3, -0.85) {ResultadoSprint};
+
+  \node[ent] (equipe) at (8.9, 1.15) {Equipe};
+  \node[ent] (corrida) at (8.9, -0.35) {Corrida};
+  \node[ent] (motor) at (8.9, -1.75) {Motor};
+
+  \node[ent] (temp) at (13.2, 2.35) {Temporada};
+  \node[ent] (circ) at (13.2, -0.35) {Circuito};
+  \node[ent] (gp) at (13.2, -1.75) {GrandePremio};
+
+  % Piloto -> Temporada (top corridor, clean right angles)
+  \draw[edge, rounded corners=4pt]
+    (piloto.north) -- (0, 3.45) -- node[elbl, pos=0.52] {CLASSIFICOU\_EM} (13.2, 3.45) -- (temp.north);
+
+  % Piloto -> Passagem, Resultado, ResultadoSprint
+  \draw[edge, rounded corners=4pt]
+    (piloto.north east) |- node[elbl, pos=0.72] {TEVE\_PASSAGEM} (pass.west);
+  \draw[edge]
+    (piloto.east) -- node[elbl, above=1pt] {OBTEVE} (res.west);
+  \draw[edge, rounded corners=4pt]
+    (piloto.south) |- node[elbl, pos=0.72, below=1pt] {OBTEVE\_SPRINT} (sprint.west);
+
+  % Passagem relations + self-loop
+  \draw[edge]
+    (pass.north west) .. controls (3.55, 3.1) and (5.05, 3.1) .. node[elbl, above=0.5pt] {COMPANHEIRO\_DE} (pass.north east);
+  \draw[edge]
+    (pass.east) -- node[elbl, above=1pt] {NA\_TEMPORADA} (temp.west);
+  \draw[edge]
+    (pass.south east) -- node[elbl, sloped, above=0.5pt, pos=0.46] {PELA\_EQUIPE} (equipe.north west);
+
+  % Equipe relations + self-loop
+  \draw[edge]
+    (equipe.north west) .. controls (8.3, 1.85) and (9.5, 1.85) .. node[elbl, above=0.5pt] {SUCEDEU} (equipe.north east);
+  \draw[edge]
+    (equipe.east) -- node[elbl, sloped, above=0.5pt, pos=0.48] {CLASSIFICOU\_EM} (temp.south west);
+
+  % Resultados group -> Equipe, Corrida, Motor (zero crossings)
+  \draw[edge]
+    ([yshift=4pt]resgrp.east) -- node[elbl, sloped, above=0.5pt, pos=0.46] {PELA\_EQUIPE} (equipe.west);
+  \draw[edge]
+    (resgrp.east) -- node[elbl, above=1pt] {NA\_CORRIDA} (corrida.west);
+  \draw[edge]
+    ([yshift=-14pt]resgrp.east) -- node[elbl, sloped, below=0.5pt, pos=0.48] {COM\_MOTOR} (motor.west);
+
+  % Corrida -> Temporada, Circuito, GrandePremio
+  \draw[edge]
+    (corrida.north east) -- node[elbl, sloped, below=0.5pt, pos=0.5] {PERTENCE\_A} (temp.south);
+  \draw[edge]
+    (corrida.east) -- node[elbl, above=1pt] {DISPUTADA\_EM} (circ.west);
+  \draw[edge]
+    (corrida.south east) -- node[elbl, sloped, below=0.5pt, pos=0.5] {EDICAO\_DE} (gp.west);
+\end{tikzpicture}%
+}
+\caption{Esquema do Knowledge Graph no Memgraph (nós reificados em destaque; moldura tracejada agrupa \texttt{Resultado} e \texttt{ResultadoSprint}).}
+\label{fig:schema}
+\end{figure}
+
+O esquema adota seis decisões de modelagem:
+\begin{compactlist}
+  \item \textbf{Reificação de \texttt{Resultado} e \texttt{ResultadoSprint}:}
+  reúne piloto, equipe, motor e corrida no mesmo nó; as propriedades
+  \texttt{largou} e \texttt{motivo\_abandono} excluem não-largadas
+  (\texttt{DNS}, \texttt{DNQ}, \texttt{DNPQ}, \texttt{DNP}, \texttt{W}).
+  \item \textbf{Separação entre Q3, pole e grid:} distingue casos com punição de
+  grid, como Spa 2023, em que o mais rápido no Q3 (Verstappen, 1:46.168,
+  6\textsuperscript{o} no grid) difere da pole oficial (Leclerc, 1:46.988).
+  \item \textbf{Tabelas oficiais em \texttt{CLASSIFICOU\_EM}:} registra a
+  pontuação final por \texttt{Temporada}, preservando descartes históricos, meia
+  pontuação e Sprints.
+  \item \textbf{Reificação de \texttt{Passagem} e \texttt{COMPANHEIRO\_DE}:}
+  modela trocas de equipe no meio do ano (como Verstappen em 2016) e liga
+  companheiros apenas em etapas comuns com \texttt{largou = true}.
+  \item \textbf{\texttt{GrandePremio} separado de \texttt{Circuito} e
+  \texttt{SUCEDEU}:} diferencia eventos que mudaram de pista (Catalunya e
+  Madring) e registra a sucessão de construtores.
+  \item \textbf{Atributos geográficos como propriedades:} mantém país e cidade
+  como propriedades de nó, evitando supernós de alto grau.
+\end{compactlist}
+
+\section{Arquitetura do Sistema} \label{sec:arquitetura}
+
+O F1Graph adota um agente com loop limitado a quatro passos: o LLM local
+interpreta a pergunta em português, seleciona ferramentas e redige a resposta
+final, enquanto toda a recuperação de dados ocorre de forma determinística
+(Figura~\ref{fig:arq}).
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.84\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\sffamily\scriptsize},
+  box/.style={draw, rounded corners=2.5pt, align=center, minimum height=0.68cm, inner sep=4pt, fill=gray!8},
+  db/.style={draw, thick, rounded corners=2.5pt, align=center, minimum height=0.68cm, inner sep=4pt, fill=gray!20},
+  edge/.style={-{Stealth[length=2mm]}, semithick},
+  elbl/.style={font=\sffamily\tiny, fill=white, inner sep=1pt}
+]
+  \node[box, text width=2.2cm] (user) at (0, 0) {Usuário\\(Web / CLI)};
+  \node[box, text width=2.8cm] (agent) at (4.1, 0) {Agente Orquestrador\\(LLM Local / Ollama)};
+  \node[box, text width=3.5cm] (layer) at (9.1, 0) {Camada de Ferramentas e\\Resolução de Entidades};
+
+  \node[box, text width=3.4cm] (gtools) at (7.0, -1.55) {7 Ferramentas GraphRAG\\(Cypher parametrizado)};
+  \node[box, text width=3.4cm] (rtool) at (11.2, -1.55) {Busca Híbrida\\(FAISS + BM25 via RRF)};
+
+  \node[db, text width=3.4cm] (mg) at (7.0, -2.9) {Memgraph (KG)\\34.349 nós / 136k arestas};
+  \node[db, text width=3.4cm] (corpus) at (11.2, -2.9) {Corpus Normativo\\25 seções curadas (2026)};
+
+  \draw[edge] (user) -- node[elbl, above=1pt] {Pergunta} (agent);
+  \draw[edge] (agent) -- node[elbl, above=1pt] {Chamada} (layer);
+  \draw[edge] (layer.south) -- (gtools.north);
+  \draw[edge] (layer.south) -- (rtool.north);
+  \draw[edge] (gtools) -- (mg);
+  \draw[edge] (rtool) -- (corpus);
+
+  \draw[edge, dashed, rounded corners=4pt]
+    (mg.west) -- (4.1, -2.9) -- node[elbl, pos=0.5] {Dados + trechos} (agent.south);
+  \draw[semithick, dashed, rounded corners=4pt]
+    (corpus.south) -- (11.2, -3.5) -- (4.1, -3.5) -- (4.1, -2.9);
+  \draw[edge, dashed, rounded corners=4pt]
+    ([xshift=-6pt]agent.south) -- (3.89, -1.25) -- node[elbl, pos=0.5] {Resposta + evidências} (0, -1.25) -- (user.south);
+\end{tikzpicture}%
+}
+\caption{Arquitetura híbrida do F1Graph separando raciocínio do LLM e recuperação determinística.}
+\label{fig:arq}
+\end{figure}
+
+\subsection{Consulta ao grafo: ferramentas parametrizadas vs.\ Text-to-Cypher}
+
+Na integração entre LLMs e grafos de propriedades, há duas estratégias
+principais: geração livre de Cypher pelo modelo (Text-to-Cypher) ou ferramentas
+parametrizadas com consultas pré-definidas. Em modelos locais compactos
+(4B--12B), a geração livre falha com frequência por diferenças entre dialetos
+Cypher (Neo4j e Memgraph), relações inventadas e desalinhamento entre nomes em
+português (``Mônaco'', ``GP da Bélgica'') e IDs em inglês (\texttt{monaco},
+\texttt{belgium}).
+
+O F1Graph adota sete ferramentas Cypher parametrizadas com validação de
+argumentos e resolução de entidades em memória em três estágios: (1) casamento
+exato por ID ou nome canônico antes de aliases secundários; (2) tabela de
+apelidos em português até 2026 (``RBR'', ``Madri'', ``Antonelli'',
+``Bortoleto''); e (3) casamento difuso para variações ortográficas, com
+sugestões quando não há correspondência direta.
+
+\subsection{Catálogo de ferramentas, busca híbrida e execução local}
+
+A Tabela~\ref{tab:tools} resume as oito ferramentas expostas ao agente. Para
+manter alta precisão em modelos locais (4B--12B), a camada de ferramentas segue
+três princípios:
+\begin{compactlist}
+  \item \textbf{Listas pequenas completas e paginação sob demanda:} tabelas de
+  classificação e companheiros retornam todos os registros sem corte fixo;
+  limites configuráveis ficam restritos a listas longas (corridas, rankings e
+  trechos).
+  \item \textbf{Saídas compactas e esquemas simples:} os retornos omitem campos
+  nulos ou redundantes e as assinaturas evitam tipos compostos complexos,
+  economizando a janela de 8.192 tokens e reduzindo erros de invocação.
+  \item \textbf{Separação de escopo:} totais globais sem filtro
+  (\texttt{perfil\_entidade}) ficam separados de consultas filtradas por equipe,
+  circuito ou ano (\texttt{desempenho\_piloto}).
+\end{compactlist}
+
+\begin{table}[ht]
+\centering
+\caption{Ferramentas expostas ao agente F1Graph e política de controle de saída.}
+\label{tab:tools}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.84}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.42cm}>{\raggedright\arraybackslash}p{4.53cm}@{}}
+\toprule
+\textbf{Ferramenta} & \textbf{Base} & \textbf{Parâmetros} & \textbf{Política de saída} \\
+\midrule
+\texttt{perfil\_entidade} & Grafo & \texttt{nome}, \texttt{tipo?} & Totais sem filtro; resumos em listas longas. \\
+\texttt{resultado\_corrida} & Grafo & \texttt{ano}, \texttt{gp\_ou\_circuito} & Saída compactada (P1--P22, DNFs), pole, Q3 e Sprint. \\
+\texttt{classificacao\_temporada} & Grafo & \texttt{ano}, \texttt{tipo?} & Tabela completa: pilotos (máx.\ 29) e equipes (máx.\ 16). \\
+\texttt{grid\_temporada} & Grafo & \texttt{ano}, \texttt{equipe?} & Todas as passagens (\texttt{Passagem}), filtro por equipe. \\
+\texttt{desempenho\_piloto} & Grafo & \texttt{piloto}, \texttt{equipe?}, \texttt{circuito?}, \texttt{ano?}, \texttt{limite\_corridas?} & Todos os companheiros; amostra de corridas ajustável (0--25, padrão 5). \\
+\texttt{comparar\_pilotos} & Grafo & \texttt{piloto\_a}, \texttt{piloto\_b}, \texttt{ano?} & Confronto direto (\textit{head-to-head}) e companheiros. \\
+\texttt{ranking} & Grafo & \texttt{alvo}, \texttt{metrica}, \texttt{circuito?}, \texttt{equipe?}, \texttt{ano?}, \texttt{limite?} & Ranking configurável (1--25, padrão 10). \\
+\texttt{buscar\_regras\_f1} & FAISS & \texttt{pergunta}, \texttt{top\_k?} & Busca densa + BM25 via RRF (1--6, padrão 3). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na busca documental, os 25 trechos normativos são indexados por embeddings
+densos (MiniLM) no FAISS \cite{johnson2019faiss} e combinados a BM25 via
+\textit{Reciprocal Rank Fusion} (RRF, $k=10$), preservando termos exatos
+(``107\%'', ``Sprint'') sem perder busca semântica e sem repetir trechos no
+contexto. A inferência roda localmente via Ollama (\texttt{gemma4:12b},
+\texttt{qwen3.5:9b}, \texttt{qwen3.5:4b}) com janela de 8.192 tokens e
+monitoramento de truncamento. Uma interface web exibe as ferramentas acionadas,
+as consultas Cypher, os trechos recuperados e o subgrafo.
+
+\section{Demonstração e Avaliação Experimental} \label{sec:resultados}
+
+\subsection{Protocolo e resultados quantitativos}
+
+O benchmark avalia 20 perguntas em português: 9 históricas/multi-salto
+pré-2024, 3 recentes (2025--2026), 3 regras (RAG), 3 híbridas e 2 fora de escopo
+(\textit{double stack} e \textit{speed trap}). Os três modelos (temperatura 0,1)
+executaram nos modos \texttt{baseline} (sem ferramentas) e \texttt{f1graph} de
+forma intercalada, somando 120 execuções (1 rodada por caso). Não houve
+truncamentos nem erros no \texttt{f1graph}, e ocorreu 1 \textit{timeout} no
+\texttt{baseline} do \texttt{qwen3.5:9b}. Os 12 casos factuais usaram avaliação
+determinística; os 8 abertos (48 respostas) passaram por julgamento cego
+(Tabela~\ref{tab:bench}).
+
+\begin{table}[ht]
+\centering
+\caption{F1Graph vs Baseline em 20 casos (120 execuções, 0 truncamentos, 0 erros no F1Graph).}
+\label{tab:bench}
+\footnotesize
+\setlength{\tabcolsep}{1.7pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Modelo} & \textbf{Modo} & \textbf{Geral} & \textbf{Pré-24} & \textbf{25--26} & \textbf{Reg.+Híb.} & \textbf{Fora esc.} & \textbf{Cit.\ RAG} & \textbf{Lat.\ (ms)} \\
+\midrule
+\texttt{gemma4:12b} & \texttt{baseline} & 2/20 (10\%) & 0/9 & 0/3 & 0/6 & 2/2 (100\%) & 2/6 (33\%) & 11.370 \\
+\texttt{gemma4:12b} & \texttt{f1graph} & \textbf{20/20 (100\%)} & \textbf{9/9} & \textbf{3/3} & \textbf{6/6 (100\%)} & \textbf{2/2 (100\%)} & \textbf{6/6 (100\%)} & 19.918 \\
+\texttt{qwen3.5:9b} & \texttt{baseline} & 1/20 (5\%) & 0/9 & 0/3 & 0/6 & 1/2 (50\%) & 2/6 (33\%) & 28.183 \\
+\texttt{qwen3.5:9b} & \texttt{f1graph} & \textbf{16/20 (80\%)} & 8/9 & \textbf{3/3} & 3/6 (50\%) & \textbf{2/2 (100\%)} & 3/6 (50\%) & 29.440 \\
+\texttt{qwen3.5:4b} & \texttt{baseline} & 1/20 (5\%) & 1/9 & 0/3 & 0/6 & 0/2 (0\%) & 2/6 (33\%) & 13.518 \\
+\texttt{qwen3.5:4b} & \texttt{f1graph} & \textbf{16/20 (80\%)} & \textbf{9/9} & \textbf{3/3} & 4/6 (67\%) & 0/2 (0\%) & 5/6 (83\%) & 19.933 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sem ferramentas, o acerto ficou entre 5\% e 10\% (apenas 1 acerto factual
+pré-2024 em 60 execuções; zero em 2025--2026 ou híbridas). Com o F1Graph, o
+\texttt{gemma4:12b} atingiu 20/20 (100\%) sem alucinações de síntese, e os
+modelos Qwen chegaram a 16/20 (80\%), com 100\% em 2025--2026 nos três modelos e
+12/12 nos casos determinísticos no 4B. A recuperação obteve 6/6 (100\%) na
+seleção de documentos RAG nos três modelos e 18/18 na seleção de ferramentas no
+\texttt{gemma4:12b} e no \texttt{qwen3.5:4b} (17/18 no \texttt{qwen3.5:9b}),
+mostrando que os erros restantes dos modelos Qwen ocorrem na síntese final, e
+não na busca.
+
+\subsection{Exemplos de execução e limitações}
+
+A Tabela~\ref{tab:exemplos} resume quatro execuções reais do \texttt{gemma4:12b},
+e a Figura~\ref{fig:ui} exibe a interface web em consulta híbrida e no inspetor
+de grafo.
+
+\begin{table}[ht]
+\centering
+\caption{Baseline vs F1Graph em quatro casos reais com \texttt{gemma4:12b}.}
+\label{tab:exemplos}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+\textbf{Tipo} & \textbf{Consulta} & \textbf{Baseline} & \textbf{F1Graph} \\
+\midrule
+Multi-salto & Verstappen 2016 (equipes/colegas) & Citou só Red Bull e Ricciardo. & Toro Rosso (etapas 1--4, Sainz Jr.) e Red Bull (5--21, Ricciardo). \\
+Híbrida & Regra do DRS e Monza & Errou vitórias de Hamilton (4 em vez de 5). & \texttt{buscar\_regras\_f1} + \texttt{ranking}: abaixo de 1~s, 10--20~km/h (2011--2025, FIA/F1); Hamilton e Schumacher (5). \\
+Pós-corte & Pole e pódio Austrália 2026 & Recusou responder (prova futura). & Pole de Russell (1:18.518); pódio Russell, Antonelli e Leclerc. \\
+Fora escopo & \textit{Speed trap} Monza 2023 & Absteve-se. & Absteve-se sem chamar ferramentas. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[t]{0.36\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figuras/chat-hibrido.png}
+\end{minipage}\hspace{0.04\textwidth}%
+\begin{minipage}[t]{0.36\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figuras/inspetor-grafo.png}
+\end{minipage}
+\caption{Interface web em consulta híbrida (esquerda) e visualização em grafo no inspetor (direita).}
+\label{fig:ui}
+\end{figure}
+
+A análise de erros identificou quatro limitações:
+\begin{compactlist}
+  \item \textbf{Síntese em modelos menores:} mesmo com contexto integral e 100\%
+  de recuperação documental, \texttt{qwen3.5:4b} e \texttt{qwen3.5:9b} inseriram
+  informações externas incorretas em perguntas sobre regras e híbridas, ou
+  omitiram filtros de equipe.
+  \item \textbf{Abstenção em 4B:} o \texttt{qwen3.5:4b} atingiu o limite de
+  quatro passos de raciocínio nas perguntas fora de escopo ao tentar inferir
+  dados de telemetria ausentes na base.
+  \item \textbf{Escopo das ferramentas e embedder:} não há Cypher ad-hoc fora
+  das sete ferramentas, e o embedder tem janela de 128 tokens (mitigada via RRF
+  com BM25).
+  \item \textbf{Base estática e amostra única:} snapshot fixo da F1DB e
+  avaliação em rodada única por caso.
+\end{compactlist}
+
+\section{Conclusão e Trabalhos Futuros}
+
+O F1Graph mostrou que um Knowledge Graph no Memgraph aliado a ferramentas
+GraphRAG parametrizadas e busca híbrida (FAISS e BM25) eleva o acerto de modelos
+locais (4B--12B) de 5\%--10\% para 80\%--100\%, atingindo 20/20 no
+\texttt{gemma4:12b} com zero truncamentos e rastreabilidade completa. Dois
+fatores explicam o ganho: modelar regras do domínio (\texttt{Passagem},
+\texttt{largou = true} e separação entre Q3 e pole) evita erros estruturais, e o
+desenho das ferramentas (saídas compactas, esquemas simples, busca híbrida e
+controle de contexto) reduz falhas em modelos menores. Como trabalhos futuros,
+prevê-se adicionar Text-to-Cypher validado como fallback, repetir o benchmark em
+múltiplas rodadas e automatizar a atualização da F1DB.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
