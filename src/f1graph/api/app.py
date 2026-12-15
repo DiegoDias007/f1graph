@@ -77,6 +77,8 @@ class AppContainer:
 
     def close(self) -> None:
         self.memgraph.close()
+        if hasattr(self.agent, "close"):
+            self.agent.close()
 
 
 def build_container(settings: Settings | None = None) -> AppContainer:

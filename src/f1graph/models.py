@@ -64,6 +64,10 @@ class AskResponse(BaseModel):
     vector_chunks: list[VectorChunk] = Field(default_factory=list)
     model: str
     latency_ms: int
+    finish_reason: str | None = None
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    tokens_per_s: float | None = None
 
 
 class SchemaSummary(BaseModel):
